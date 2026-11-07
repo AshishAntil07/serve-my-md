@@ -4,11 +4,20 @@ import dev from "@/core/dev.js";
 
 const commands = {
   async build() {
-    if (await build()) {
-      logger.log("Completed successfully.");
-    } else {
-      logger.error("Failed.");
-    }
+    return new Promise<void>(async (resolve, reject) => {
+      const didBuild = await build().catch((err) => {
+        console.log("lala lalalaaa")
+        reject(err);
+      });
+      
+      if (didBuild === true) {
+        logger.log("Completed successfully.");
+        resolve();
+      } else {
+        logger.error("Failed.");
+        reject("unknown error");
+      }
+    });
   },
   async dev() {
     dev().catch((err) => {

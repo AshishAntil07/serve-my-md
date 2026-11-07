@@ -124,7 +124,11 @@ const state: SharedState = {
 
 appState.setState(state);
 
-state.handler().catch((err) => {
-  logger.error("Error executing command: " + JSON.stringify(err));
+try {
+  console.time("handler");
+  await state.handler();
+  console.timeEnd("handler");
+} catch (err) {
+  logger.error("Unhandled exception: " + err);
   process.exit(1);
-});
+}
