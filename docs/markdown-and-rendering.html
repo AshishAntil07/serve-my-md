@@ -15,8 +15,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Serve My MD Docs">
     <title>Serve My MD Docs</title>
-    <link rel="stylesheet" href="assets/index-wmMK9utR.css" />
-             <script type="module" src="assets/index-B0QO9QU6.js"></script>
+    <link rel="stylesheet" href="/assets/index-Dxm-eZbc.css" />
+             <script type="module" src="/assets/index-n-ZRnZVH.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -61,24 +61,41 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__<h1>Markdown and Rendering</h1>
+    <div id="app">__smm_static_temp_content__<h1 id="markdown-and-rendering"><a href="#markdown-and-rendering" class="heading-anchor">Markdown and Rendering</a></h1>
 <p>The CLI uses <code>markdown-it</code> and includes:</p>
 <ul>
 <li>footnotes support</li>
 <li>task lists support</li>
 </ul>
-<p>Code highlighting is enabled through Prism with language classes like <code>language-js</code>.</p>
+<p>Code highlighting is enabled through Prism with language classes like <code>language-js</code>. Unknown languages are loaded automatically when possible.</p>
 <p>Useful notes:</p>
 <ul>
 <li><code>linkify</code> is enabled by default in config options.</li>
 <li><code>fuzzyEmail</code> linkification is disabled.</li>
 <li>You can override markdown-it behavior via <code>markdownItOptions</code> in <code>smm.config.json</code>.</li>
 </ul>
-<p>Additional rendering behavior from the web app:</p>
+<h2 id="heading-anchors"><a href="#heading-anchors" class="heading-anchor">Heading anchors</a></h2>
+<p>Every heading receives a generated <code>id</code> and an anchor link (<code>.heading-anchor</code>) so sections can be linked directly. The same slug is used in the search index.</p>
+<h2 id="internal-links"><a href="#internal-links" class="heading-anchor">Internal links</a></h2>
+<p>Markdown links that point at another <code>.md</code> file are rewritten to the final route, including <code>baseRoute</code>:</p>
+<pre><code class="undefinedmd">[Installation](./guides/installation.md)
+</code></pre>
+<p>If the target does not resolve to a file that was scanned, the rendered anchor still points at the computed route but also receives <code>data-invalid-reference</code>, making broken links easy to detect.</p>
+<p>External links (<code>http://</code>, <code>https://</code>) are left untouched and open normally.</p>
+<h2 id="images"><a href="#images" class="heading-anchor">Images</a></h2>
+<p>Images are rendered as normal markdown images. Sources that are not found under <code>publicPath</code> receive <code>data-invalid-source</code>.</p>
+<p>Remote images are not copied or transformed — host them yourself or place them under <code>publicPath</code>.</p>
+<h2 id="search-index"><a href="#search-index" class="heading-anchor">Search index</a></h2>
+<p>During parsing, the CLI builds a search index per page:</p>
 <ul>
-<li>Heading elements are assigned generated ids for anchor navigation.</li>
-<li>Other extracted elements can receive internal labels for in-page search scroll targets.</li>
+<li>page title</li>
+<li>section headings and anchors</li>
+<li>preview text (capped length)</li>
+<li>keywords collected from emphasis, inline code, and body text</li>
 </ul>
+<p>This index is written to <code>page_data/search_index.json</code> and consumed by the search UI. Search results can point directly at a section anchor.</p>
+<h2 id="client-side-navigation"><a href="#client-side-navigation" class="heading-anchor">Client-side navigation</a></h2>
+<p>Rendered pages are pre-rendered HTML. Once the SPA bundle loads, internal links are intercepted by the router for seamless transitions. See <a href="/key-behaviors">Key Behaviors</a>.</p>
 </div>
     
   </body>

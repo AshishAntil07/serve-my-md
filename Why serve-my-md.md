@@ -4,6 +4,10 @@
 
 serve-my-md generates a **completely static site** — every page is a standalone HTML file with pre-rendered content. No server, no database, no build-time backend. Deploy anywhere: CDN, GitHub Pages, Netlify, Vercel, S3, or a simple static file server.
 
+## A real development workflow
+
+The `dev` command serves your site locally, watches markdown, config, and asset files, and reloads open pages as soon as something changes. It rebuilds in memory — no stale `dist/` folder to clean up while you iterate.
+
 ## Blazing fast
 
 Static HTML means instant first paint. After load, the React SPA takes over for seamless client-side navigation with intent-based preloading.
@@ -11,8 +15,13 @@ Static HTML means instant first paint. After load, the React SPA takes over for 
 ## Rich markdown support
 
 - Full markdown-it pipeline with footnotes, task lists, and configurable options
-- Prism.js syntax highlighting for dozens of languages
+- Prism.js syntax highlighting for dozens of languages, with automatic language loading
 - Configurable markdown-it options via `smm.config.json`
+- Heading anchors generated automatically for deep links
+
+## Search built at build time
+
+Every build emits a structured search index covering page titles, section headings, previews, and keywords. The search UI uses that index to return section-level results with direct anchors — no separate indexing step or external service.
 
 ## Custom ordering
 
@@ -38,6 +47,10 @@ Every page is a full HTML document with:
 - Open Graph tags for social previews
 - Pre-rendered content in the HTML — search engines see everything
 - Semantic HTML structure
+
+## Broken references are visible
+
+Internal markdown links that point at missing pages and image sources that are not present under `publicPath` are marked with `data-invalid-reference` / `data-invalid-source` attributes. You can style those markers or check for them in CI without breaking a build.
 
 ## Great user experience
 

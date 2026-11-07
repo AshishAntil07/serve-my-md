@@ -15,8 +15,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Serve My MD Docs">
     <title>Serve My MD Docs</title>
-    <link rel="stylesheet" href="assets/index-wmMK9utR.css" />
-             <script type="module" src="assets/index-B0QO9QU6.js"></script>
+    <link rel="stylesheet" href="/assets/index-Dxm-eZbc.css" />
+             <script type="module" src="/assets/index-n-ZRnZVH.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -61,39 +61,49 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__<h1>serve-my-md Docs</h1>
-<p>Welcome to the docs for <code>serve-my-md</code>.</p>
-<p>A tiny CLI to generate a static docs website from markdown files.</p>
+    <div id="app">__smm_static_temp_content__<h1 id="serve-my-md-docs"><a href="#serve-my-md-docs" class="heading-anchor">serve-my-md Docs</a></h1>
+<p>Welcome to the docs for <code>serve-my-md</code> <strong>v2.0.0</strong>.</p>
+<p>A tiny CLI that turns markdown files into a fast, SEO-friendly static docs site.</p>
+<h2 id="start-here"><a href="#start-here" class="heading-anchor">Start here</a></h2>
 <ul>
 <li><a href="/why-serve-my-md">Why serve-my-md?</a></li>
 <li><a href="/getting-started">Getting Started</a></li>
 <li><a href="/cli-reference">CLI Reference</a></li>
+<li><a href="/migrating-to-v2">Migrating to v2</a></li>
 <li><a href="/key-behaviors">Key Behaviors</a></li>
 </ul>
-<h3>Guide</h3>
+<h3 id="guide"><a href="#guide" class="heading-anchor">Guide</a></h3>
 <ul>
 <li><a href="/routing-and-sidebar-patterns">Routing and Sidebar Patterns</a></li>
 <li><a href="/markdown-and-rendering">Markdown and Rendering</a></li>
 <li><a href="/build-output-and-assets">Build Output and Assets</a></li>
+<li><a href="/development-server">Development Server</a></li>
 </ul>
-<h3>Configuration</h3>
+<h3 id="configuration"><a href="#configuration" class="heading-anchor">Configuration</a></h3>
 <ul>
 <li><a href="/smm-config">SMM Config</a></li>
 <li><a href="/smm-ignore">SMM Ignore</a></li>
 </ul>
-<h3>Examples</h3>
+<h3 id="examples"><a href="#examples" class="heading-anchor">Examples</a></h3>
 <ul>
 <li><a href="/structure-examples">Structure Examples</a></li>
 <li><a href="/config-examples">Config Examples</a></li>
 </ul>
-<h2>Future goals</h2>
+<h2 id="whats-new-in-v2"><a href="#whats-new-in-v2" class="heading-anchor">What's new in v2</a></h2>
 <ul>
-<li><strong>Search Indexing</strong> — structured search index for smarter results</li>
+<li><strong><code>dev</code> command</strong> — local development server with file watching and live reload.</li>
+<li><strong><code>build</code> subcommand</strong> — explicit build command: <code>serve-my-md build -d .</code></li>
+<li><strong>Build-time search index</strong> — structured, section-level search data.</li>
+<li><strong>New output layout</strong> — <code>page_data/</code> artefacts alongside pre-rendered pages.</li>
+<li><strong>baseRoute-aware output</strong> — routes and files nested under your configured base.</li>
+<li><strong>Link and image validation markers</strong> — broken references surfaced as <code>data-*</code> attributes.</li>
+</ul>
+<h2 id="future-goals"><a href="#future-goals" class="heading-anchor">Future goals</a></h2>
+<ul>
 <li><strong>Config validation</strong> — Zod-based schema validation of <code>smm.config.json</code> with JSON Schema export</li>
 <li><strong>Sitemap</strong> — automatic <code>sitemap.xml</code> generation</li>
 <li><strong>Per-page Open Graph</strong> — page-level og tags from frontmatter</li>
 <li><strong>Doctor command</strong> — health checks: config validation, route discovery, broken link detection, and more</li>
-<li><strong>Link validation</strong> — flag invalid internal links at build-time</li>
 <li><strong>Optional RSS</strong> — config-enableable RSS feed for blog/changelog content</li>
 <li><strong>SchemaStore upload</strong> — publish JSON Schema to SchemaStore once stable</li>
 </ul>

@@ -1,8 +1,14 @@
 # Key Behaviors
 
-## Internal links auto-prepend `baseRoute`
+## `baseRoute` prefixes links and nests output
 
-When you set a `baseRoute` in `smm.config.json` (e.g. `/docs`), any internal markdown link (`[text](/some-page)`) automatically has that base prepended during navigation. You never need to manually prefix links with the base route — change it in one place and all links adapt.
+Set `baseRoute` in `smm.config.json` (for example `/docs`) when the site is served from a sub-path.
+
+- Internal markdown links such as `[text](/some-page)` are rewritten with the base prefix automatically.
+- Output is written under `<outDir>/<baseRoute>/`, so `outDir: "dist"` and `baseRoute: "/docs"` produces `dist/docs/`.
+- The generated HTML references assets under the base route as well.
+
+Change the base in one place and every link and output file follows.
 
 ## Sorting and indexing
 
@@ -43,7 +49,7 @@ Route path segments are automatically normalized:
 
 - Lowercased
 - Spaces and underscores become `-`
-- Punctuation (`.,;"'\\:<>`?!`) is removed
+- Punctuation (`.,;"'\\:<>`?!` and a few others) is removed
 - Grouper directory names like `(Group)` are excluded entirely
 
 No need to manually craft URL-safe filenames.
@@ -54,12 +60,15 @@ No need to manually craft URL-safe filenames.
 - It is never included in the URL pathname — internally maps to `""`.
 - If a directory contains only `index.md` and no other files, it collapses to a leaf node (no collapsible).
 
-## `publicPath` auto-copy and auto-exclude
+## `publicPath` is copied into the output
 
 If `publicPath` is set in config, that directory is:
 
-- Copied into the web app's public assets before the Vite build.
+- Copied into `<outDir>/<baseRoute>/` during the build.
 - Automatically excluded from markdown scanning — no need to also add it to `.smmignore`.
+- Served by the dev server as-is.
+
+In v1 this directory was copied into the web app before a Vite build. In v2 the CLI uses the packaged web bundle and copies public files directly into the output.
 
 ## Config merge with sensible defaults
 
@@ -71,5 +80,27 @@ Create `.smmignore` at your docs root to exclude paths during markdown traversal
 
 - Lines starting with `#` are comments.
 - Empty lines are ignored.
+- Patterns are matched with minimatch (including dotfiles).
 - Prefix with `!` to un-ignore.
-- Patterns are evaluated top-to-bottom, last match wins.
+- Rules are evaluated top-to-bottom; the last matching rule wins.
+
+## Build-time search index
+
+Every build writes `page_data/search_index.json`, containing a record per page with:
+
+- Page title and route
+- Section headings with anchors
+- Text previews and keywords
+
+The search UI queries this index locally, so no external search service is required.
+
+## Broken link and image markers
+
+- Unresolved internal `.md` links receive `data-invalid-reference`.
+- Image sources not found under `publicPath` receive `data-invalid-source`.
+
+These attributes make broken references easy to find and style without making the build fail.
+
+## Development server live reload
+
+`serve-my-md dev` rebuilds the site in memory when watched files change, then notifies connected browsers over a WebSocket to reload. A small reload script is injected before `</head>` only in dev responses — it is never written into the production build.

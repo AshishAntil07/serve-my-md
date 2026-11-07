@@ -1,8 +1,8 @@
 # smm.config.json
 
-Place `smm.config.json` at docs root.
+Place `smm.config.json` at the docs root.
 
-Defaults are merged with your overrides.
+Defaults are merged with your overrides, so you only need to specify what you want to change.
 
 Default values come from the CLI's built-in config at `cli/src/smm.config.json`.
 
@@ -41,6 +41,12 @@ export interface SmmConfig {
   };
 }
 ```
+
+## Path-related options in v2
+
+- `baseRoute` prefixes routes **and** nests the output directory.
+- `outDir` is resolved relative to the docs root.
+- `publicPath` is copied directly into the output and excluded from markdown scanning.
 
 Read next:
 

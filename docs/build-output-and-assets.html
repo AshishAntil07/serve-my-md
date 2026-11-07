@@ -15,8 +15,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Serve My MD Docs">
     <title>Serve My MD Docs</title>
-    <link rel="stylesheet" href="assets/index-wmMK9utR.css" />
-             <script type="module" src="assets/index-B0QO9QU6.js"></script>
+    <link rel="stylesheet" href="/assets/index-Dxm-eZbc.css" />
+             <script type="module" src="/assets/index-n-ZRnZVH.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -61,19 +61,50 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__<h1>Build Output and Assets</h1>
-<h2>Static site generation (SSG)</h2>
+    <div id="app">__smm_static_temp_content__<h1 id="build-output-and-assets"><a href="#build-output-and-assets" class="heading-anchor">Build Output and Assets</a></h1>
+<h2 id="static-site-generation-ssg"><a href="#static-site-generation-ssg" class="heading-anchor">Static site generation (SSG)</a></h2>
 <p>The CLI generates a fully static site. Every route gets its own <code>.html</code> file with pre-rendered markdown content baked into the DOM. The site works without JavaScript — search engines see all content, and the page is immediately readable.</p>
 <p>Once the JS bundle loads, the React SPA hydrates and takes over navigation for seamless client-side transitions.</p>
-<h2>Build flow</h2>
+<h2 id="build-flow"><a href="#build-flow" class="heading-anchor">Build flow</a></h2>
 <ol>
-<li>Markdown files are scanned and parsed into route/content JSON.</li>
-<li>Generated route data is written under <code>web/src/.generated/</code>.</li>
-<li>Vite builds the web app (CSS + JS bundles).</li>
-<li>Static HTML pages are generated for each route via <code>buildDistRoutesFromRouteTree</code>.</li>
-<li>The built <code>dist/</code> directory is copied to the target docs directory.</li>
+<li><code>smm.config.json</code> and <code>.smmignore</code> are loaded.</li>
+<li>Markdown files are scanned and parsed into routes and a search index.</li>
+<li>The packaged web bundle (CSS + JS assets) is copied into the output.</li>
+<li><code>publicPath</code> assets, if configured, are copied into the output.</li>
+<li>Runtime data is written under <code>page_data/</code>.</li>
+<li>A pre-rendered HTML file is generated for every route.</li>
 </ol>
-<h2>Generated files</h2>
+<p>The CLI ships with the web bundle, so a Vite build is not run on your machine during <code>serve-my-md build</code>.</p>
+<h2 id="output-layout"><a href="#output-layout" class="heading-anchor">Output layout</a></h2>
+<p>With the default <code>outDir: &quot;dist&quot;</code> and <code>baseRoute: &quot;/&quot;</code>:</p>
+<pre><code class="undefinedtext">dist/
+  index.html              ← home page (pre-rendered)
+  getting-started.html    ← each route gets its own .html
+  cli-reference.html
+  guides/
+    index.html
+    installation.html
+  assets/
+    index-abc123.css      ← packaged web app CSS
+    index-abc123.js       ← packaged web app JS (hydration)
+  page_data/
+    meta.json
+    paths.json
+    registry.json
+    search_index.json
+    routes/
+      a.json
+      b.json
+</code></pre>
+<p>With <code>baseRoute: &quot;/docs&quot;</code>, everything is nested one level deeper:</p>
+<pre><code class="undefinedtext">dist/
+  docs/
+    index.html
+    getting-started.html
+    assets/
+    page_data/
+</code></pre>
+<h2 id="generated-files"><a href="#generated-files" class="heading-anchor">Generated files</a></h2>
 <table>
 <thead>
 <tr>
@@ -83,32 +114,45 @@
 </thead>
 <tbody>
 <tr>
-<td><code>.generated/output.json</code></td>
-<td>Route metadata and parsed markdown content for all pages</td>
+<td><code>&lt;outDir&gt;/&lt;baseRoute&gt;/index.html</code></td>
+<td>Home page and the SPA entry</td>
 </tr>
 <tr>
-<td><code>.generated/paths.json</code></td>
-<td>Nested route tree used to render sidebar groups and collapsibles</td>
+<td><code>&lt;outDir&gt;/&lt;baseRoute&gt;/&lt;route&gt;.html</code></td>
+<td>Pre-rendered page for each route</td>
+</tr>
+<tr>
+<td><code>page_data/meta.json</code></td>
+<td>Site metadata (title, description, theme, fonts, version)</td>
+</tr>
+<tr>
+<td><code>page_data/paths.json</code></td>
+<td>Nested route tree used to render the sidebar</td>
+</tr>
+<tr>
+<td><code>page_data/registry.json</code></td>
+<td>Maps each route path to its route data file</td>
+</tr>
+<tr>
+<td><code>page_data/search_index.json</code></td>
+<td>Build-time search index (titles, sections, previews, keywords)</td>
+</tr>
+<tr>
+<td><code>page_data/routes/&lt;identifier&gt;.json</code></td>
+<td>Serialized route content, next/previous links</td>
+</tr>
+<tr>
+<td><code>assets/</code></td>
+<td>Packaged CSS and JS bundles copied from the CLI</td>
 </tr>
 </tbody>
 </table>
-<h2>Public assets</h2>
-<p>If <code>publicPath</code> is configured in <code>smm.config.json</code> and the directory exists, its contents are copied into the web app's <code>public/</code> directory before the Vite build. This is useful for images, fonts, or other static files.</p>
-<h2>Output structure</h2>
-<pre class="language-text"><code class="language-text">dist/
-  index.html              ← home page (pre-rendered)
-  getting-started.html    ← each route gets its own .html
-  cli-reference.html
-  smm-config/
-    index.html
-    defaults-and-options.html
-    trim-and-ordering.html
-  assets/
-    index-abc123.css       ← Vite-built CSS
-    index-abc123.js        ← Vite-built JS (hydration)
-</code></pre>
-<h2>Defaults</h2>
-<p>If no <code>smm.config.json</code> or <code>.smmignore</code> exists, built-in defaults are used automatically.</p>
+<p>Route identifiers are internal implementation details; consumers should go through <code>registry.json</code> rather than hard-coding names.</p>
+<h2 id="public-assets"><a href="#public-assets" class="heading-anchor">Public assets</a></h2>
+<p>If <code>publicPath</code> is configured in <code>smm.config.json</code> and the directory exists, its contents are copied into <code>&lt;outDir&gt;/&lt;baseRoute&gt;/</code> during the build. This is useful for images, fonts, or other static files.</p>
+<p><code>publicPath</code> is also excluded from markdown scanning automatically. In v2 it is copied directly to the output instead of being staged in the web app before a Vite build.</p>
+<h2 id="defaults"><a href="#defaults" class="heading-anchor">Defaults</a></h2>
+<p>If no <code>smm.config.json</code> or <code>.smmignore</code> exists, built-in defaults are used automatically. See <a href="/smm-config/defaults-and-options">Defaults and Options</a>.</p>
 </div>
     
   </body>

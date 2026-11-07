@@ -15,8 +15,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Serve My MD Docs">
     <title>Serve My MD Docs</title>
-    <link rel="stylesheet" href="assets/index-wmMK9utR.css" />
-             <script type="module" src="assets/index-B0QO9QU6.js"></script>
+    <link rel="stylesheet" href="/assets/index-Dxm-eZbc.css" />
+             <script type="module" src="/assets/index-n-ZRnZVH.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -61,7 +61,7 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__<h1>Trim and Ordering</h1>
+    <div id="app">__smm_static_temp_content__<h1 id="trim-and-ordering"><a href="#trim-and-ordering" class="heading-anchor">Trim and Ordering</a></h1>
 <p>Use numbered file names to force custom ordering:</p>
 <ul>
 <li><code>1. intro.md</code></li>
@@ -69,7 +69,7 @@
 </ul>
 <p>When <code>trimIndexFromPath</code> is <code>true</code>, the numeric prefixes are removed from emitted route names while order stays controlled by your naming.</p>
 <p>Input files:</p>
-<pre class="language-text"><code class="language-text">1. blahblah.md
+<pre><code class="undefinedtext">1. blahblah.md
 2. blhalbhablah.md
 </code></pre>
 <p>Emitted routes:</p>
@@ -82,7 +82,9 @@
 <li><code>/1-blahblah</code></li>
 <li><code>/2-blhalbhablah</code></li>
 </ul>
-<p>If route sorting is enabled, routes are sorted lexicographically, with grouped <code>(Name)</code> directories ordered after regular names at the same level. Indexing can also be used for Grouper directories(directories whose names are enclosed within parenthesis) to determine their order.</p>
+<p>When <code>baseRoute</code> is set, these paths are additionally prefixed with it (for example <code>/docs/blahblah</code>).</p>
+<p>If route sorting is enabled, routes are sorted lexicographically, with grouped <code>(Name)</code> directories ordered after regular names at the same level. Indexing can also be used for grouper directories (directories whose names are enclosed within parentheses) to determine their order.</p>
+<p>Ordering is independent of <code>outDir</code> and <code>baseRoute</code> — those only affect where the files are written and the URL prefix.</p>
 </div>
     
   </body>

@@ -15,8 +15,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Serve My MD Docs">
     <title>Serve My MD Docs</title>
-    <link rel="stylesheet" href="assets/index-wmMK9utR.css" />
-             <script type="module" src="assets/index-B0QO9QU6.js"></script>
+    <link rel="stylesheet" href="/assets/index-Dxm-eZbc.css" />
+             <script type="module" src="/assets/index-n-ZRnZVH.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -61,15 +61,19 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__<h1>Structure Examples</h1>
-<h2>Group directory (not in pathname)</h2>
-<pre class="language-text"><code class="language-text">docs/
-  (Category)/
-    tos.md
+    <div id="app">__smm_static_temp_content__<h1 id="structure-examples"><a href="#structure-examples" class="heading-anchor">Structure Examples</a></h1>
+<h2 id="root-landing-page"><a href="#root-landing-page" class="heading-anchor">Root landing page</a></h2>
+<pre><code class="undefinedtext">docs/
+  index.md
+  about.md
 </code></pre>
-<p>Route: <code>/tos</code></p>
-<h2>Normal directory with landing page</h2>
-<pre class="language-text"><code class="language-text">docs/
+<p>Routes:</p>
+<ul>
+<li><code>/</code></li>
+<li><code>/about</code></li>
+</ul>
+<h2 id="normal-directory-with-landing-page"><a href="#normal-directory-with-landing-page" class="heading-anchor">Normal directory with landing page</a></h2>
+<pre><code class="undefinedtext">docs/
   features/
     index.md
     tea.md
@@ -79,16 +83,50 @@
 <li><code>/features</code></li>
 <li><code>/features/tea</code></li>
 </ul>
-<h2>Root landing page</h2>
-<pre class="language-text"><code class="language-text">docs/
+<h2 id="group-directory-not-in-pathname"><a href="#group-directory-not-in-pathname" class="heading-anchor">Group directory (not in pathname)</a></h2>
+<pre><code class="undefinedtext">docs/
+  (Category)/
+    tos.md
+</code></pre>
+<p>Route: <code>/tos</code></p>
+<h2 id="ordered-files-and-directories"><a href="#ordered-files-and-directories" class="heading-anchor">Ordered files and directories</a></h2>
+<pre><code class="undefinedtext">docs/
+  1. Getting Started.md
+  2. CLI Reference.md
+  (1. Guide)/
+    3. Routing.md
+    4. Rendering.md
+</code></pre>
+<p>With <code>trimIndexFromPath: true</code>:</p>
+<ul>
+<li><code>/getting-started</code></li>
+<li><code>/cli-reference</code></li>
+<li><code>/routing</code></li>
+<li><code>/rendering</code></li>
+</ul>
+<h2 id="sub-path-deployment-with-baseroute"><a href="#sub-path-deployment-with-baseroute" class="heading-anchor">Sub-path deployment with <code>baseRoute</code></a></h2>
+<pre><code class="undefinedjson">{
+  &quot;baseRoute&quot;: &quot;/docs&quot;,
+  &quot;outDir&quot;: &quot;dist&quot;
+}
+</code></pre>
+<pre><code class="undefinedtext">docs/
   index.md
   about.md
 </code></pre>
 <p>Routes:</p>
 <ul>
-<li><code>/</code></li>
-<li><code>/about</code></li>
+<li><code>/docs/</code></li>
+<li><code>/docs/about</code></li>
 </ul>
+<p>Output:</p>
+<pre><code class="undefinedtext">dist/
+  docs/
+    index.html
+    about.html
+    assets/
+    page_data/
+</code></pre>
 </div>
     
   </body>

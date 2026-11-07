@@ -15,8 +15,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Serve My MD Docs">
     <title>Serve My MD Docs</title>
-    <link rel="stylesheet" href="assets/index-wmMK9utR.css" />
-             <script type="module" src="assets/index-B0QO9QU6.js"></script>
+    <link rel="stylesheet" href="/assets/index-Dxm-eZbc.css" />
+             <script type="module" src="/assets/index-n-ZRnZVH.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -61,27 +61,32 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__<h1>Why serve-my-md?</h1>
-<h2>Zero-friction static site</h2>
+    <div id="app">__smm_static_temp_content__<h1 id="why-serve-my-md"><a href="#why-serve-my-md" class="heading-anchor">Why serve-my-md?</a></h1>
+<h2 id="zero-friction-static-site"><a href="#zero-friction-static-site" class="heading-anchor">Zero-friction static site</a></h2>
 <p>serve-my-md generates a <strong>completely static site</strong> — every page is a standalone HTML file with pre-rendered content. No server, no database, no build-time backend. Deploy anywhere: CDN, GitHub Pages, Netlify, Vercel, S3, or a simple static file server.</p>
-<h2>Blazing fast</h2>
+<h2 id="a-real-development-workflow"><a href="#a-real-development-workflow" class="heading-anchor">A real development workflow</a></h2>
+<p>The <code>dev</code> command serves your site locally, watches markdown, config, and asset files, and reloads open pages as soon as something changes. It rebuilds in memory — no stale <code>dist/</code> folder to clean up while you iterate.</p>
+<h2 id="blazing-fast"><a href="#blazing-fast" class="heading-anchor">Blazing fast</a></h2>
 <p>Static HTML means instant first paint. After load, the React SPA takes over for seamless client-side navigation with intent-based preloading.</p>
-<h2>Rich markdown support</h2>
+<h2 id="rich-markdown-support"><a href="#rich-markdown-support" class="heading-anchor">Rich markdown support</a></h2>
 <ul>
 <li>Full markdown-it pipeline with footnotes, task lists, and configurable options</li>
-<li>Prism.js syntax highlighting for dozens of languages</li>
+<li>Prism.js syntax highlighting for dozens of languages, with automatic language loading</li>
 <li>Configurable markdown-it options via <code>smm.config.json</code></li>
+<li>Heading anchors generated automatically for deep links</li>
 </ul>
-<h2>Custom ordering</h2>
+<h2 id="search-built-at-build-time"><a href="#search-built-at-build-time" class="heading-anchor">Search built at build time</a></h2>
+<p>Every build emits a structured search index covering page titles, section headings, previews, and keywords. The search UI uses that index to return section-level results with direct anchors — no separate indexing step or external service.</p>
+<h2 id="custom-ordering"><a href="#custom-ordering" class="heading-anchor">Custom ordering</a></h2>
 <p>Control your page order with numeric filename prefixes:</p>
-<pre class="language-text"><code class="language-text">1. intro.md
+<pre><code class="undefinedtext">1. intro.md
 2. setup.md
 3. advanced.md
 </code></pre>
 <p>Set <code>trimIndexFromPath: true</code> in config and the prefixes are stripped from URLs while ordering is preserved.</p>
-<h2>Minimal yet powerful config</h2>
+<h2 id="minimal-yet-powerful-config"><a href="#minimal-yet-powerful-config" class="heading-anchor">Minimal yet powerful config</a></h2>
 <p>A single <code>smm.config.json</code> at your docs root is all you need. Override titles, theme, fonts, Open Graph tags, and more — or use the sensible defaults and get going immediately.</p>
-<h2>SEO built-in</h2>
+<h2 id="seo-built-in"><a href="#seo-built-in" class="heading-anchor">SEO built-in</a></h2>
 <p>Every page is a full HTML document with:</p>
 <ul>
 <li>Unique <code>&lt;title&gt;</code> and <code>&lt;meta description&gt;</code></li>
@@ -89,7 +94,9 @@
 <li>Pre-rendered content in the HTML — search engines see everything</li>
 <li>Semantic HTML structure</li>
 </ul>
-<h2>Great user experience</h2>
+<h2 id="broken-references-are-visible"><a href="#broken-references-are-visible" class="heading-anchor">Broken references are visible</a></h2>
+<p>Internal markdown links that point at missing pages and image sources that are not present under <code>publicPath</code> are marked with <code>data-invalid-reference</code> / <code>data-invalid-source</code> attributes. You can style those markers or check for them in CI without breaking a build.</p>
+<h2 id="great-user-experience"><a href="#great-user-experience" class="heading-anchor">Great user experience</a></h2>
 <ul>
 <li><strong>Site-wide search</strong> — instant full-text search with keyboard shortcut (Ctrl+Shift+F)</li>
 <li><strong>Accessibility</strong> — keyboard navigation, ARIA labels, semantic landmarks</li>

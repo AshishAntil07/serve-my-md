@@ -15,8 +15,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Serve My MD Docs">
     <title>Serve My MD Docs</title>
-    <link rel="stylesheet" href="assets/index-wmMK9utR.css" />
-             <script type="module" src="assets/index-B0QO9QU6.js"></script>
+    <link rel="stylesheet" href="/assets/index-Dxm-eZbc.css" />
+             <script type="module" src="/assets/index-n-ZRnZVH.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -61,49 +61,50 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__<h1>Getting Started</h1>
-<h2>Install</h2>
-<pre class="language-bash"><code class="language-bash"><span class="token function">npm</span> i <span class="token parameter variable">-g</span> serve-my-md
+    <div id="app">__smm_static_temp_content__<h1 id="getting-started"><a href="#getting-started" class="heading-anchor">Getting Started</a></h1>
+<h2 id="install"><a href="#install" class="heading-anchor">Install</a></h2>
+<pre><code class="undefinedbash">npm i -g serve-my-md
 </code></pre>
-<h2>Run</h2>
-<pre class="language-bash"><code class="language-bash">serve-my-md <span class="token parameter variable">--directory</span> <span class="token builtin class-name">.</span>
+<h2 id="build-your-site"><a href="#build-your-site" class="heading-anchor">Build your site</a></h2>
+<pre><code class="undefinedbash">serve-my-md build
 </code></pre>
-<p>The CLI scans markdown files in the target directory and generates a static website there. Every page is a standalone HTML file (SSG) — deploy to any static host or CDN.</p>
-<h2>What gets read automatically</h2>
+<p>Run it inside (or point it at) the folder that contains your markdown docs:</p>
+<pre><code class="undefinedbash">serve-my-md build --directory ./docs
+</code></pre>
+<p>The build scans markdown files, writes pre-rendered HTML for every route, and emits the runtime data the web app needs. The default output directory is <code>dist/</code>, configurable with <code>outDir</code> in <code>smm.config.json</code>.</p>
+<h2 id="preview-and-iterate"><a href="#preview-and-iterate" class="heading-anchor">Preview and iterate</a></h2>
+<pre><code class="undefinedbash">serve-my-md dev --directory ./docs --port 3000
+</code></pre>
+<p>The <code>dev</code> command serves the generated site from memory, watches your markdown, config, and asset files, and reloads open pages when something changes. Nothing is written to <code>outDir</code> while the dev server is running.</p>
+<p>See <a href="/development-server">Development Server</a> for details.</p>
+<h2 id="what-gets-read-automatically"><a href="#what-gets-read-automatically" class="heading-anchor">What gets read automatically</a></h2>
+<p>At the docs root:</p>
 <ul>
-<li><code>smm.config.json</code> at docs root (if present)</li>
-<li><code>.smmignore</code> at docs root (if present)</li>
-<li>fallback to built-in defaults when these files are missing</li>
+<li><code>smm.config.json</code> (optional)</li>
+<li><code>.smmignore</code> (optional)</li>
 </ul>
-<h2>Important <code>index.md</code> behavior</h2>
-<ul>
-<li><code>index.md</code> is the landing page for its directory.</li>
-<li><code>index</code> is never included in the pathname.</li>
-<li>Internally, an <code>index.md</code> entry is treated as <code>&quot;&quot;</code> (empty string) in route tree naming.</li>
-</ul>
-<p>Example:</p>
-<pre class="language-text"><code class="language-text">docs/
+<p>Both are optional. Built-in defaults are used when they are missing. See <a href="/smm-config">SMM Config</a> and <a href="/smm-ignore">SMM Ignore</a>.</p>
+<h2 id="minimal-example"><a href="#minimal-example" class="heading-anchor">Minimal example</a></h2>
+<pre><code class="undefinedtext">docs/
   index.md
   guides/
     index.md
-    install.md
+    installation.md
 </code></pre>
 <p>Routes:</p>
 <ul>
 <li><code>/</code></li>
 <li><code>/guides</code></li>
-<li><code>/guides/install</code></li>
+<li><code>/guides/installation</code></li>
 </ul>
-<h2>Future goals</h2>
+<p><code>index.md</code> is the landing page for its directory and never appears in the URL pathname. See <a href="/routing-and-sidebar-patterns">Routing and Sidebar Patterns</a> for groupers and ordering.</p>
+<h2 id="next-steps"><a href="#next-steps" class="heading-anchor">Next steps</a></h2>
 <ul>
-<li><strong>Search Indexing</strong> — structured search index for smarter results</li>
-<li><strong>Config validation</strong> — Zod-based schema validation of <code>smm.config.json</code> with JSON Schema export</li>
-<li><strong>Sitemap</strong> — automatic <code>sitemap.xml</code> generation</li>
-<li><strong>Per-page Open Graph</strong> — page-level og tags from frontmatter</li>
-<li><strong>Doctor command</strong> — health checks: config validation, route discovery, broken link detection, and more</li>
-<li><strong>Link validation</strong> — flag invalid internal links at build-time</li>
-<li><strong>Optional RSS</strong> — config-enableable RSS feed for blog/changelog content</li>
-<li><strong>SchemaStore upload</strong> — publish JSON Schema to SchemaStore once stable</li>
+<li><a href="/cli-reference">CLI Reference</a></li>
+<li><a href="/development-server">Development Server</a></li>
+<li><a href="/build-output-and-assets">Build Output and Assets</a></li>
+<li><a href="/migrating-to-v2">Migrating to v2</a></li>
+<li><a href="/smm-config">SMM Config</a></li>
 </ul>
 </div>
     

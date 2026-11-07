@@ -15,8 +15,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Serve My MD Docs">
     <title>Serve My MD Docs</title>
-    <link rel="stylesheet" href="assets/index-wmMK9utR.css" />
-             <script type="module" src="assets/index-B0QO9QU6.js"></script>
+    <link rel="stylesheet" href="/assets/index-Dxm-eZbc.css" />
+             <script type="module" src="/assets/index-n-ZRnZVH.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -61,43 +61,49 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__<h1>smm.config.json</h1>
-<p>Place <code>smm.config.json</code> at docs root.</p>
-<p>Defaults are merged with your overrides.</p>
+    <div id="app">__smm_static_temp_content__<h1 id="smmconfigjson"><a href="#smmconfigjson" class="heading-anchor">smm.config.json</a></h1>
+<p>Place <code>smm.config.json</code> at the docs root.</p>
+<p>Defaults are merged with your overrides, so you only need to specify what you want to change.</p>
 <p>Default values come from the CLI's built-in config at <code>cli/src/smm.config.json</code>.</p>
 <p>This is the complete schema:</p>
-<pre class="language-typescript"><code class="language-typescript"><span class="token keyword">export</span> <span class="token keyword">interface</span> <span class="token class-name">SmmConfig</span> <span class="token punctuation">{</span>
-  rootTitle<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
-  description<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
-  markdownItOptions<span class="token operator">?</span><span class="token operator">:</span> Record<span class="token operator">&lt;</span><span class="token builtin">string</span><span class="token punctuation">,</span> <span class="token builtin">any</span><span class="token operator">></span><span class="token punctuation">;</span>
-  baseRoute<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
-  outDir<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
-  publicPath<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
-  defaultTheme<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
-  favicon<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
-  logo<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
-  name<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
-  showNameWithLogo<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">boolean</span><span class="token punctuation">;</span>
-  og<span class="token operator">?</span><span class="token operator">:</span> OpenGraph<span class="token punctuation">;</span>
-  sortRoutes<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">boolean</span><span class="token punctuation">;</span>
-  trimIndexFromPath<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">boolean</span><span class="token punctuation">;</span>
-  version<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
-  fonts<span class="token operator">?</span><span class="token operator">:</span> <span class="token punctuation">{</span>
-    title<span class="token operator">?</span><span class="token operator">:</span> <span class="token punctuation">{</span>
-      name<span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
-      url<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
-    <span class="token punctuation">}</span><span class="token punctuation">;</span>
-    body<span class="token operator">?</span><span class="token operator">:</span> <span class="token punctuation">{</span>
-      name<span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
-      url<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
-    <span class="token punctuation">}</span><span class="token punctuation">;</span>
-    mono<span class="token operator">?</span><span class="token operator">:</span> <span class="token punctuation">{</span>
-      name<span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
-      url<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
-    <span class="token punctuation">}</span><span class="token punctuation">;</span>
-  <span class="token punctuation">}</span><span class="token punctuation">;</span>
-<span class="token punctuation">}</span>
+<pre><code class="undefinedtypescript">export interface SmmConfig {
+  rootTitle?: string;
+  description?: string;
+  markdownItOptions?: Record&lt;string, any&gt;;
+  baseRoute?: string;
+  outDir?: string;
+  publicPath?: string;
+  defaultTheme?: string;
+  favicon?: string;
+  logo?: string;
+  name?: string;
+  showNameWithLogo?: boolean;
+  og?: OpenGraph;
+  sortRoutes?: boolean;
+  trimIndexFromPath?: boolean;
+  version?: string;
+  fonts?: {
+    title?: {
+      name: string;
+      url?: string;
+    };
+    body?: {
+      name: string;
+      url?: string;
+    };
+    mono?: {
+      name: string;
+      url?: string;
+    };
+  };
+}
 </code></pre>
+<h2 id="path-related-options-in-v2"><a href="#path-related-options-in-v2" class="heading-anchor">Path-related options in v2</a></h2>
+<ul>
+<li><code>baseRoute</code> prefixes routes <strong>and</strong> nests the output directory.</li>
+<li><code>outDir</code> is resolved relative to the docs root.</li>
+<li><code>publicPath</code> is copied directly into the output and excluded from markdown scanning.</li>
+</ul>
 <p>Read next:</p>
 <ul>
 <li><a href="/smm-config/defaults-and-options">Defaults and Options</a></li>
