@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <meta name="theme-color" content="#000000" />
+    <meta
+    name="description"
+      content="A fixture for testing ghostly operations in SMM."
+      />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&display=swap" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" />
+    <meta property="og:title" content="SMM Ghostly Fixture">
+<meta property="og:description" content="A fixture for testing ghostly operations in SMM.">
+<meta property="og:site_name" content="SMM Ghostly Store">
+<meta property="og:determiner" content="the">
+<meta property="og:image" content="/og-image.png">
+    <title>SMM Ghostly Fixture</title>
+    <link rel="stylesheet" href="/assets/index-Dxm-eZbc.css" />
+             <script type="module" src="/assets/index-n-ZRnZVH.js"></script>
+    
+    <style>
+      @keyframes keep-rotating {
+        from {
+          transform: translate(-50%, -50%) rotate(0deg);
+        }
+        to {
+          transform: translate(-50%, -50%) rotate(360deg);
+        }
+      }
+
+      body.loading {
+        overflow: hidden;
+
+        &::before {
+          content: '';
+          position: fixed;
+          inset: 0;
+          z-index: 50;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background-color: rgba(255, 255, 255, 0.8);
+          backdrop-filter: blur(4px);
+        }
+
+        &::after {
+          content: '';
+          position: fixed;
+          width: 4rem;
+          height: 4rem;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          z-index: 51;
+          border: 4px solid #3498db;
+          border-top-color: transparent;
+          border-radius: 50%;
+          animation: keep-rotating 1s linear infinite;
+        }
+      }
+    </style>
+  </head>
+  <body class='loading'>
+    <div id="app">__smm_static_temp_content__<h1 id="markdown-feature-showcase"><a href="#markdown-feature-showcase" class="heading-anchor">Markdown Feature Showcase</a></h1>
+<h2 id="headings"><a href="#headings" class="heading-anchor">Headings</a></h2>
+<h1 id="h1-heading"><a href="#h1-heading" class="heading-anchor">H1 Heading</a></h1>
+<h2 id="h2-heading"><a href="#h2-heading" class="heading-anchor">H2 Heading</a></h2>
+<h3 id="h3-heading"><a href="#h3-heading" class="heading-anchor">H3 Heading</a></h3>
+<h4 id="h4-heading"><a href="#h4-heading" class="heading-anchor">H4 Heading</a></h4>
+<hr>
+<h2 id="text-styles"><a href="#text-styles" class="heading-anchor">Text Styles</a></h2>
+<ul>
+<li><em>Italic</em></li>
+<li><strong>Bold</strong></li>
+<li><em><strong>Bold Italic</strong></em></li>
+<li><s>Strikethrough</s></li>
+</ul>
+<hr>
+<h2 id="links"><a href="#links" class="heading-anchor">Links</a></h2>
+<p><a href="https://openai.com">OpenAI</a></p>
+<hr>
+<h2 id="images"><a href="#images" class="heading-anchor">Images</a></h2>
+<p><img src="https://thumbs.dreamstime.com/b/fearsome-ancient-spartan-warrior-greece-red-cloak-spartan-helmet-night-spartan-movie-scene-action-sequence-spartan-helmet-284208996.jpg?w=360" alt="Placeholder" data-invalid-source="https://thumbs.dreamstime.com/b/fearsome-ancient-spartan-warrior-greece-red-cloak-spartan-helmet-night-spartan-movie-scene-action-sequence-spartan-helmet-284208996.jpg?w=360"></p>
+<hr>
+<h2 id="blockquote"><a href="#blockquote" class="heading-anchor">Blockquote</a></h2>
+<blockquote>
+<p>This is a blockquote example.
+It spans multiple lines.</p>
+</blockquote>
+<hr>
+<h2 id="code-using-indentation-not-backticks"><a href="#code-using-indentation-not-backticks" class="heading-anchor">Code (using indentation, not backticks)</a></h2>
+<p>Inline code example: <code>print(&quot;Hello World&quot;)</code></p>
+<pre><code class="undefinedpython">    def greet(name):
+        return &quot;Hello &quot; + name
+
+    print(greet(&quot;Markdown&quot;))
+</code></pre>
+<hr>
+<h2 id="lists"><a href="#lists" class="heading-anchor">Lists</a></h2>
+<h3 id="unordered-list"><a href="#unordered-list" class="heading-anchor">Unordered List</a></h3>
+<ul>
+<li>Item A</li>
+<li>Item B
+<ul>
+<li>Subitem B1</li>
+<li>Subitem B2</li>
+</ul>
+</li>
+</ul>
+<h3 id="ordered-list"><a href="#ordered-list" class="heading-anchor">Ordered List</a></h3>
+<ol>
+<li>Step One</li>
+<li>Step Two</li>
+<li>Step Three</li>
+</ol>
+<hr>
+<h2 id="checkboxes"><a href="#checkboxes" class="heading-anchor">Checkboxes</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Completed</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Not Completed</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Pending</li>
+</ul>
+<hr>
+<h2 id="table"><a href="#table" class="heading-anchor">Table</a></h2>
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Price</th>
+<th>In Stock</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apple</td>
+<td>$1</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Banana</td>
+<td>$0.5</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Orange</td>
+<td>$0.8</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="horizontal-rule"><a href="#horizontal-rule" class="heading-anchor">Horizontal Rule</a></h2>
+<hr>
+<hr>
+<h2 id="emoji"><a href="#emoji" class="heading-anchor">Emoji</a></h2>
+<p>😀 🚀 🎉 ❤️🔥</p>
+<hr>
+<h2 id="footnotes"><a href="#footnotes" class="heading-anchor">Footnotes</a></h2>
+<p>This is a sentence with a footnote.<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup></p>
+<hr>
+<h2 id="html-support"><a href="#html-support" class="heading-anchor">HTML Support</a></h2>
+<div style="color: green;">This line uses HTML styling.</div>
+<hr>
+<h2 id="done-checklist"><a href="#done-checklist" class="heading-anchor">Done Checklist</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Includes tables</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Includes checkboxes</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Includes code (indent-based)</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Includes emojis</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Includes all Markdown features</li>
+</ul>
+<hr class="footnotes-sep">
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn1" class="footnote-item"><p>This is the footnote explanation. <a href="#fnref1" class="footnote-backref">↩︎</a></p>
+</li>
+</ol>
+</section>
+</div>
+    
+  </body>
+</html>

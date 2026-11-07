@@ -1,0 +1,54 @@
+# Ignore patterns for finally fixture - comprehensive test of .smmignore features
+
+# Standard ignores
+/node_modules
+/.git
+/dist
+/.ss
+/.expect
+*.log
+.DS_Store
+Thumbs.db
+
+# Test-specific ignores
+/temp/**
+/drafts/**
+/private/**
+/internal/**
+
+# Test un-ignore (negation)
+!/private/keep-this.md
+!/drafts/public-draft.md
+
+# Ignore specific file patterns
+*.tmp
+*.bak
+*.swp
+*~
+.*.swp
+
+# Ignore test output directories
+/coverage
+/.nyc_output
+/.vitest
+
+# Ignore large asset directories (test that they're excluded)
+/large-assets/**
+/node_modules/**
+
+# Test edge case: ignore with special chars
+/file with spaces/**
+/file-with-dashes/**
+/file_with_underscores/**
+/file(with)parens/**
+
+# Test: ignore files starting with dot (except explicit un-ignore)
+/.hidden/**
+/.config/**
+
+# Test: complex glob patterns
+/**/test-*/**
+/**/*-spec.md
+/**/*-test.md
+
+# End of ignore rules

@@ -5,3 +5,6 @@
 
 /tests/fixtures/md/*/dist
 /tests/fixtures/md/*/.ss
+
+# 1k pages fixture, too much crap to push + there's a script to generate the mostly fixture
+/tests/metrics/mostly

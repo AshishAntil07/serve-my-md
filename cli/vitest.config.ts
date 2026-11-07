@@ -27,7 +27,7 @@ export default defineConfig({
       concurrent: false,
     },
     hookTimeout: 25000,
-    setupFiles: [path.resolve(__dirname, "tests/pretest.ts")],
+    globalSetup: [path.resolve(__dirname, "tests/global-setup.ts")],
     root: path.resolve(__dirname, "."),
     env,
   },

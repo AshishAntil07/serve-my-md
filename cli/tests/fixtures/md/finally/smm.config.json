@@ -1,0 +1,77 @@
+{
+  "rootTitle": "Finally - Comprehensive Feature Test",
+  "description": "Tests all serve-my-md features: config options, groupers, ignore patterns, publicPath, OpenGraph, fonts, routing, and edge cases",
+  "baseRoute": "/finally",
+  "outDir": "dist",
+  "publicPath": "public",
+  "defaultTheme": "auto",
+  "favicon": "/favicon.ico",
+  "logo": "/logo.svg",
+  "name": "Finally Test Suite",
+  "showNameWithLogo": true,
+  "sortRoutes": true,
+  "trimIndexFromPath": true,
+  "version": "2.0.0-test",
+  "markdownItOptions": {
+    "html": true,
+    "xhtmlOut": true,
+    "breaks": true,
+    "langPrefix": "language-",
+    "linkify": true,
+    "typographer": false
+  },
+  "fonts": {
+    "title": {
+      "name": "Space Grotesk",
+      "url": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap"
+    },
+    "body": {
+      "name": "DM Sans",
+      "url": "https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;1,400&display=swap"
+    },
+    "mono": {
+      "name": "Fira Code",
+      "url": "https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&display=swap"
+    }
+  },
+  "og": {
+    "title": "Finally Test Suite",
+    "description": "Comprehensive test of all serve-my-md features",
+    "type": "website",
+    "url": "https://example.com/finally",
+    "site_name": "Finally Test Suite",
+    "determiner": "the",
+    "locale": "en_US",
+    "locale:alternate": ["fr_FR", "de_DE", "ja_JP"],
+    "images": [
+      {
+        "image": "/og-default.png",
+        "image:width": 1200,
+        "image:height": 630,
+        "image:alt": "Finally Test Suite - Default OG Image",
+        "image:type": "image/png"
+      },
+      {
+        "image": "/og-wide.png",
+        "image:width": 1920,
+        "image:height": 1080,
+        "image:alt": "Wide OG Image",
+        "image:type": "image/png"
+      }
+    ],
+    "videos": [
+      {
+        "video": "/demo.mp4",
+        "video:type": "video/mp4",
+        "video:width": 1280,
+        "video:height": 720
+      }
+    ],
+    "audios": [
+      {
+        "audio": "/podcast.mp3",
+        "audio:type": "audio/mpeg"
+      }
+    ]
+  }
+}
