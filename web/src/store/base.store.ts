@@ -6,6 +6,7 @@ interface BaseStoreReducers {
   setMeta: (meta: AppData['meta']) => void;
   setRegistry: (registry: AppData['registry']) => void;
   setRouteTree: (routeTree: AppData['routeTree']) => void;
+  setSearchIndex: (searchIndex: AppData['searchIndex']) => void;
   setAppData: (appData: AppData) => void;
   setCurrentRoute: (currentRoute: Route) => void;
   set404: () => void;
@@ -16,14 +17,16 @@ interface BaseStoreReducers {
 export const useBaseStore = create<
   Partial<AppData & { currentRoute: Route; is404: boolean }> & BaseStoreReducers
 >((set) => ({
-  setMeta: (meta: AppData['meta']) => set((state) => ({ ...state, meta })),
+  setMeta: (meta: AppData['meta']) => set(() => ({ meta })),
   setRegistry: (registry: AppData['registry']) =>
-    set((state) => ({ ...state, registry })),
+    set(() => ({ registry })),
   setRouteTree: (routeTree: AppData['routeTree']) =>
-    set((state) => ({ ...state, routeTree })),
-  setAppData: (appData: AppData) => set((state) => ({ ...state, ...appData })),
+    set(() => ({ routeTree })),
+  setSearchIndex: (searchIndex: AppData['searchIndex']) =>
+    set(() => ({ searchIndex })),
+  setAppData: (appData: AppData) => set(() => ({ ...appData })),
   setCurrentRoute: (currentRoute: Route) =>
-    set((state) => ({ ...state, currentRoute, is404: false })),
+    set(() => ({ currentRoute, is404: false })),
   set404: (is404: boolean = true) =>
     set(() => ({
       is404
@@ -36,5 +39,5 @@ export const useBaseStore = create<
       currentRoute: undefined
     })),
   clearCurrentRoute: () =>
-    set((state) => ({ ...state, currentRoute: undefined }))
+    set(() => ({ currentRoute: undefined }))
 }));

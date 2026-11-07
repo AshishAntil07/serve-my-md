@@ -2,6 +2,11 @@ import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import type { ClassValue } from 'clsx';
 import type React from 'react';
+import type {
+  SearchIndex,
+  SearchIndexPageSection,
+  SearchWeightage
+} from '@shared/index';
 
 export function cn(...inputs: Array<ClassValue>) {
   return twMerge(clsx(inputs));
@@ -49,6 +54,47 @@ export function getTitleFromExtraction(
   );
 
   return title?.text || '';
+}
+
+/**
+ * Works like -
+ * - title: 10 points
+ * - section title: 7 points
+ * - each keyword hit: 2 points (each)
+ */
+export function getSearchWeight(
+  searchIndex: SearchIndex,
+  query: string
+): SearchWeightage[] {
+  return searchIndex
+    .map((sindex, index) => ({
+      index,
+      weight:
+        (sindex.title.includes(query) ? 10 : 0) + // title
+        sindex.sections.reduce(
+          (acc, section) => acc + getSectionWeightage(section, query),
+          0
+        )
+    }))
+    .sort((a, b) => b.weight - a.weight);
+}
+
+export function getSectionWeightage(
+  section: SearchIndexPageSection,
+  query: string
+) {
+  const lowercasedQuery = query.toLowerCase();
+
+
+  //TODO: to have a lowercased section with all of this lowercased at once, and not doing this on every fking query
+  return (
+    (section.title.toLowerCase().includes(lowercasedQuery) ? 7 : 0) + // section title
+    (section.preview.toLowerCase().includes(lowercasedQuery) ? 3 : 0) + // section preview
+    section.keywords.reduce(
+      (acc, keyword) => (keyword.toLowerCase().includes(lowercasedQuery) ? acc + 2 : acc), // each keyword
+      0
+    )
+  );
 }
 
 export function slugify(text: string): string {

@@ -33,6 +33,16 @@ export default class Api {
     );
   }
 
+  static async fetchSearchIndex(): Promise<AppData['searchIndex'] | null> {
+    return this.retryWrapper<AppData['searchIndex']>(
+      path.join(this.pageDataUrl, 'search_index.json'),
+      async (res, resolve, reject) => {
+        if (res.ok) return resolve(res.json());
+        reject(new Error("Failed to fetch search index."));
+      }
+    )
+  }
+
   static async fetchRegistry(): Promise<AppData['registry'] | null> {
     return this.retryWrapper<AppData['registry']>(
       path.join(this.pageDataUrl, 'registry.json'),

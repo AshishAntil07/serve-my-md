@@ -29,6 +29,13 @@ export default function usePopulator() {
         store.setRegistry(registry);
       });
 
+    if (!store.searchIndex)
+      Api.fetchSearchIndex().then((searchIndex) => {
+        if (!searchIndex) return;
+
+        store.setSearchIndex(searchIndex);
+      })
+
     if (!store.routeTree)
       Api.fetchRouteTree().then((routeTree) => {
         if (!routeTree) return;

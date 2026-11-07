@@ -9,19 +9,18 @@ import { Input } from './ui/input';
 import type { Dispatch, SetStateAction } from 'react';
 import {
   cn,
-  extractText,
-  getTitleFromExtraction,
+  getSectionWeightage,
   highlightSubstring
 } from '@/lib/utils';
 import { useRouterState } from '@tanstack/react-router';
 import IntentLink from './IntentLink';
+import { useBaseStore } from '@/store/base.store';
+import type { SearchIndexPageSection } from '@shared/index';
 
 type SearchResult = {
   path: string;
   title: string;
-  matches: number;
   text: string;
-  targetElement: HTMLElement;
 };
 
 type SearchResultSimple = {
@@ -43,55 +42,67 @@ export default function Search() {
     internal: [],
     external: []
   });
+  const searchIndex = useBaseStore((state) => state.searchIndex);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   const onChange = (val: string) => {
-    if (!val) {
+    if (!val || !searchIndex) {
       setResults({ internal: [], external: [] });
 
       return;
     }
 
-    // setResults(
-    //   output.routes.reduce(
-    //     (acc, route) => {
-    //       const extraction = extractText(route.content);
+    const weights = searchIndex.reduce(
+      (acc, page) => [
+          ...acc,
+          ...page.sections.map((section) => ({
+              ...section,
+              path: page.route,
+              weight: getSectionWeightage(section, val)
+            })
+          )
+        ],
+      [] as (SearchIndexPageSection & { path: string; weight: number })[]
+    ).sort((a, b) => a.weight - b.weight);
 
-    //       if (route.path === pathname) {
-    //         extraction.forEach(({ targetElement, text }) => {
-    //           if (text.toLowerCase().includes(val.toLowerCase())) {
-    //             acc.internal.push({
-    //               text,
-    //               targetElement
-    //             });
-    //           }
-    //         });
+    setResults(
+      weights.reduce(
+        (acc, { weight, path, ...section }) => {
 
-    //         return acc;
-    //       }
+          if (weight === 0) {
+            return acc;
+          }
 
-    //       extraction.every(({ targetElement, text }) => {
-    //         if (text.toLowerCase().includes(val.toLowerCase())) {
-    //           acc.external.push({
-    //             path: route.path,
-    //             matches: (text.match(new RegExp(val, 'gi')) || []).length,
-    //             text,
-    //             targetElement,
-    //             title: getTitleFromExtraction(extraction)
-    //           });
+          if (path === pathname) {
+            //TODO: was expected to have a SimpleSearchResult, but skipped for now cuz of unnecessary complexity, maybe in next versions.
 
-    //           return false;
-    //         }
+            // return {
+            //   ...acc,
+            //   internal: [
 
-    //         return true;
-    //       });
+            //   ]
+            // };
 
-    //       return acc;
-    //     },
-    //     { internal: [], external: [] } as typeof results
-    //   )
-    // );
+            // return acc;
+          }
+
+          return {
+            ...acc,
+            external: [
+              ...acc.external,
+              {
+                path: path+'#'+section.anchor,
+                title: section.title,
+                text: section.preview,
+              }
+            ]
+          };
+        },
+        { internal: [], external: [] } as typeof results
+      ) as typeof results
+    );
   };
+  // TODO: get section weightage from a separate function and use that shit here for search, since we'll be implementing section-based search all across.
 
   useEffect(() => {
     setResults({ internal: [], external: [] });
@@ -263,9 +274,6 @@ function SearchResults({ searchResults, query }: SearchResultsProps) {
             <p className="block text-ellipsis w-full overflow-hidden text-nowrap">
               {highlightSubstring(result.text, query)}
             </p>
-            <span className="py-1 px-1.5 rounded bg-secondary text-xs float-right text-nowrap">
-              matches: {result.matches}
-            </span>
           </div>
         </IntentLink>
       ))}

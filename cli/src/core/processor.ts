@@ -1,15 +1,14 @@
 import { appState, routeState } from "@/lib/context.js";
 import {
   cacheBoundary,
+  cleanName,
   getIdentifier,
   slugifyText,
   traverseRecursive,
+  trimIndexFromPath,
 } from "@/utils/index.js";
-import type {
-  SearchIndexPage,
-  Route,
-} from "@shared/index.js";
-import constants from "@shared/constants.json" with {type: "json"};
+import type { SearchIndexPage, Route } from "@shared/index.js";
+import constants from "@shared/constants.json" with { type: "json" };
 import Token from "markdown-it/lib/token.mjs";
 import { getPath, getRouteFromPath } from "./scanner.js";
 import fs from "fs/promises";
@@ -26,7 +25,29 @@ export async function parseMD(
 
   const tokens = state.mdParser.parse(await fs.readFile(filepath, "utf-8"), {});
 
-  const { tokens: processedTokens, searchIndex } = await processTokens(tokens);
+  const { tokens: processedTokens, searchIndex } = await processTokens(tokens, {
+    searchIndex: {
+      title:
+        cleanName(
+          trimIndexFromPath(filepath.slice(filepath.lastIndexOf("/") + 1)),
+        ) ||
+        trimIndexFromPath(
+          filepath.slice(
+            filepath.slice(0, filepath.lastIndexOf("/") - 1).lastIndexOf("/") + 1,
+            filepath.lastIndexOf("/"),
+          ),
+        ),
+      route: path,
+      sections: [
+        {
+          title: "",
+          anchor: "",
+          preview: "",
+          keywords: [],
+        },
+      ],
+    },
+  });
 
   const content = state.mdParser.renderer.render(processedTokens, {}, {});
 
@@ -50,8 +71,6 @@ interface ProcessorState {
   searchIndex: SearchIndexPage;
   concern: Concern;
   keywordDepth: number;
-  isKeyword: boolean;
-  isHeading: boolean;
   tokens: Token[];
   currentTokenIndex?: number;
 }
@@ -92,46 +111,40 @@ const processors: Record<
   },
   inline: async (token, state) => {
     if (token.children && token.children.length)
-      await processTokens(token.children, state.searchIndex);
+      await processTokens(token.children, { ...state, tokens: token.children });
   },
 };
 
 /**
- * @param initialSearchIndex Only used for recursive calls, to pass in the search index that is being built up.
+ * @param initialState Only used for recursive calls, to pass in the search index that is being built up. Make sure to pass the "same tokens" for both the token param and the token field in state, state tokens will be the final values.
  */
 async function processTokens(
   tokens: Token[],
-  initialSearchIndex?: SearchIndexPage,
+  initialState?: Partial<ProcessorState>,
 ): Promise<{
   tokens: Token[];
   searchIndex: SearchIndexPage;
 }> {
-  const searchIndex: SearchIndexPage = initialSearchIndex || {
-    route: "",
-    title: "",
-    sections: [
-      {
-        title: "",
-        anchor: "",
-        preview: "",
-        keywords: [],
-      },
-    ],
-  };
-
   const processorState: ProcessorState = {
-    searchIndex,
+    searchIndex: {
+      route: "",
+      title: "",
+      sections: [
+        {
+          title: "",
+          anchor: "",
+          preview: "",
+          keywords: [],
+        },
+      ],
+    },
     tokens,
-    isKeyword: false,
-    isHeading: false,
     keywordDepth: 0,
     concern: Concern.None,
+    ...initialState,
   };
 
   async function processor(tokens: Token[]) {
-    processorState.isKeyword = processorState.concern === Concern.Keyword;
-    processorState.isHeading = processorState.concern === Concern.Heading;
-
     processorState.keywordDepth = 0;
 
     const promises = [];
@@ -151,29 +164,32 @@ async function processTokens(
 
   await processor(tokens);
 
-  return { tokens, searchIndex };
+  return { tokens, searchIndex: processorState.searchIndex };
 }
 
 function processText(token: Token, state: ProcessorState) {
-  if (state.isHeading) {
-    state.searchIndex.sections[state.searchIndex.sections.length - 1].title +=
-      token.content;
+  const lastSection =
+    state.searchIndex.sections[state.searchIndex.sections.length - 1];
+  if (state.concern === Concern.Heading) {
+    lastSection.title += token.content;
     return;
   }
-  if (state.isKeyword) {
-    const lastSection =
-      state.searchIndex.sections[state.searchIndex.sections.length - 1];
+  if (state.concern === Concern.Keyword) {
     token.content
       .split(" ")
       .forEach((word) => word && lastSection.keywords.push(word));
+  }
+  if (lastSection.preview.length < 250) {
+    lastSection.preview += token.content;
+    lastSection.preview = lastSection.preview.slice(0, 250);
   }
 }
 
 async function processHeadingOpen(token: Token, state: ProcessorState) {
   const headingToken = state.tokens[state.currentTokenIndex! + 1];
 
-  state.concern = Concern.Heading;
   if (headingToken && headingToken.type === "inline") {
+    state.concern = Concern.Heading;
     const headingText = headingToken.content;
     const slugifiedHeading = slugifyText(headingText);
 
@@ -188,7 +204,6 @@ async function processHeadingOpen(token: Token, state: ProcessorState) {
     const existingChildren = headingToken.children || [];
     headingToken.children = [linkOpen, ...existingChildren, linkClose];
 
-
     state.searchIndex.sections.push({
       title: "", //? Will be populated automatically by following recursive call
       anchor: slugifiedHeading,
@@ -202,9 +217,6 @@ function processHeadingClose(_: Token, state: ProcessorState) {
   state.concern = Concern.None;
 }
 
-
-//TODO: resolve href with current path(the directory the md file is in) and then check if it exists in the rState.files.
-//TODO: also note that rState.files are absolute paths from root, and not relative from options.directory.
 function processLinkOpen(token: Token, _: ProcessorState) {
   const hrefAttr = token.attrGet("href");
   const rState = routeState.getState();
@@ -234,7 +246,7 @@ function processCodeInline(token: Token, state: ProcessorState) {
   if (!codeContent) return;
   const lastSection =
     state.searchIndex.sections[state.searchIndex.sections.length - 1];
-  if (state.isHeading) {
+  if (state.concern === Concern.Heading) {
     lastSection.title += codeContent;
     return;
   }

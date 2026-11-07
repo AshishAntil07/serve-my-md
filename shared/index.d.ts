@@ -34,6 +34,10 @@ export interface SearchIndexPageSection {
   preview: string;
   keywords: string[];
 }
+export interface SearchWeightage {
+  weight: number;
+  index: number;
+}
 
 export type RouteTree = {
   label: string;
