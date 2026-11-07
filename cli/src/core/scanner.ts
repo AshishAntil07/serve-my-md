@@ -2,7 +2,12 @@ import type { RouteTree } from "@shared/index.js";
 import fs from "fs/promises";
 import { appState } from "@/lib/context.js";
 import path from "path";
-import { makeRoutesOfNestedPaths, cleanName, trimIndexFromPath, slugify } from "@/utils/index.js";
+import {
+  makeRoutesOfNestedPaths,
+  cleanName,
+  trimIndexFromPath,
+  slugify,
+} from "@/utils/index.js";
 
 export async function getMarkdownFiles(
   baseUrl: string,
@@ -18,8 +23,7 @@ export async function getMarkdownFiles(
     const filePath = path.join(baseUrl, file.name);
     if (
       state.shouldIgnore(filePath.slice(state.options.directory.length)) ||
-      filePath ===
-        state.finalConfig.publicPath
+      filePath === state.finalConfig.publicPath
     )
       continue;
 
@@ -57,7 +61,7 @@ export async function getMarkdownFiles(
       return a.label.localeCompare(b.label);
     });
 
-  const filess = ((await Promise.all(promises)).flat() as string[]);
+  const filess = (await Promise.all(promises)).flat() as string[];
 
   return pairChildren ? filess : { routeTree, files: filess };
 }
@@ -83,35 +87,50 @@ export function getRouteFromPath(sourcePath: string): string {
   });
 
   cleanNestedPaths(routeTree.children!);
-  
+
   return makeRoutesOfNestedPaths(routeTree.children!).at(-1)!;
 }
 
 export function cleanNestedPaths(routeTree: RouteTree[]): void {
   const state = appState.getState();
 
-  for (const pair of routeTree) {
+  for (const route of routeTree) {
     if (state.finalConfig.trimIndexFromPath) {
-      pair.label = trimIndexFromPath(pair.label);
+      route.label = trimIndexFromPath(route.label);
     }
-    pair.label = cleanName(pair.label);
-    pair.pathSegment = getPath(cleanName(pair.pathSegment)).replaceAll("/", "");
+    route.label = cleanName(route.label);
+    route.pathSegment = getPath(cleanName(route.pathSegment))
+      .slice((state.finalConfig.baseRoute || "/").length) // slicing cuz getpath returns baseroute prefixed and we don't want that in segments
+      .replaceAll("/", "");
 
-    if (pair.children) {
-      cleanNestedPaths(pair.children);
+    if (route.children) {
+      cleanNestedPaths(route.children);
       if (
-        pair.children?.length === 1 &&
-        ["", "index.md"].includes(pair.children?.[0]?.label)
+        route.children?.length === 1 &&
+        ["", "index.md"].includes(route.children?.[0]?.label)
       ) {
-        pair.children = null;
+        route.children = null;
       }
     }
   }
 }
 
-
 /**
  * if you want a full-fledged final output route/path string use `getRouteFromPath` instead.
+ *
+ * limitation of this one(cuz i forgot to mention and it costed me my good minutes) -
+ * - can't replace an "index.md"
+ * - includes a prefixed baseRoute(which is expected and is not a limitation but a characteristic)
+ *
+ *
+ *
+ * lemme sort the fk out fo this -
+ * - it is doing full-fledged path parsing cuz it us used in one place(parseMD i believe) for that fucking purpose
+ * - it is used for path segment parsing cuz
+ *    - it's just good at replacing .md thingies
+ *    - trims indices from paths(and segments if any)
+ *    - filters wrapper segments from path.
+ *    - slugifies the segments
  */
 export function getPath(filepath: string): string {
   const state = appState.getState();
@@ -126,10 +145,11 @@ export function getPath(filepath: string): string {
     transformedPath = trimIndexFromPath(transformedPath);
   }
 
-  return (
+  return path.join(
+    state.finalConfig.baseRoute || "/",
     slugify(transformedPath)
       .split("/")
       .filter((s) => !(s.startsWith("(") && s.endsWith(")")))
-      .join("/") || "/"
+      .join("/") || "/",
   );
 }

@@ -101,7 +101,12 @@ export async function buildSite(
 
   //? keep this thing above the parseMD thingy, cuz the parser NEEDS a routeState populated with data well before.
   routeState.setState({
-    files: files.map(file => path.join(state.finalConfig.baseRoute||'', file.slice(options.directory.length))),
+    files: files.map((file) =>
+      path.join(
+        state.finalConfig.baseRoute || "",
+        file.slice(options.directory.length),
+      ),
+    ),
   });
 
   const parsePromises: ReturnType<typeof parseMD>[] = [];
@@ -131,16 +136,16 @@ export async function buildSite(
 
   const groupedRoutes = Object.groupBy(parsedRoutes, (route) => route.path);
 
-  const routes = makeRoutesOfNestedPaths(routeTree).reduce(
-    (acc, pth) => [
+  const routes = makeRoutesOfNestedPaths(routeTree).reduce((acc, pth) => {
+    const baseRoutedPath = path.join(state.finalConfig.baseRoute || "/", pth);
+
+    return [
       ...acc,
-      ...(groupedRoutes[pth] ?? []).map((r) => ({
+      ...(groupedRoutes[baseRoutedPath] ?? []).map((r) => ({
         ...r,
-        path: path.join(state.finalConfig.baseRoute || "/", r.path),
       })), //? groupedRoutes[pth] is an array of a single route object.
-    ],
-    [] as Route[],
-  );
+    ];
+  }, [] as Route[]);
   for (let i = 0; i < routes.length; i++) {
     routes[i].next = routes[i + 1]?.path;
     routes[i].prev = routes[i - 1]?.path;
