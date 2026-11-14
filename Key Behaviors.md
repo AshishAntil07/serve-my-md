@@ -4,7 +4,7 @@
 
 Set `baseRoute` in `smm.config.json` (for example `/docs`) when the site is served from a sub-path.
 
-- Internal markdown links such as `[text](/some-page)` are rewritten with the base prefix automatically.
+- Internal markdown links such as `[text](/some-page.md)` are rewritten with the base prefix automatically.
 - Output is written under `<outDir>/<baseRoute>/`, so `outDir: "dist"` and `baseRoute: "/docs"` produces `dist/docs/`.
 - The generated HTML references assets under the base route as well.
 
@@ -37,7 +37,7 @@ Directories named `(Name)` act as groupers:
 
 ## Client-side link interception
 
-Internal markdown links (`[text](/path)`) are intercepted by the SPA router — navigating them does not cause a full page reload. External links (`https://...`) open normally.
+Internal markdown links (`[text](/path.md)`) are intercepted by the SPA router — navigating them does not cause a full page reload. External links (`https://...`) open normally.
 
 ## Intent-based preloading
 

@@ -76,12 +76,59 @@
 </ul>
 <h2 id="heading-anchors"><a href="#heading-anchors" class="heading-anchor">Heading anchors</a></h2>
 <p>Every heading receives a generated <code>id</code> and an anchor link (<code>.heading-anchor</code>) so sections can be linked directly. The same slug is used in the search index.</p>
-<h2 id="internal-links"><a href="#internal-links" class="heading-anchor">Internal links</a></h2>
-<p>Markdown links that point at another <code>.md</code> file are rewritten to the final route, including <code>baseRoute</code>:</p>
-<pre><code class="undefinedmd">[Installation](./guides/installation.md)
-</code></pre>
-<p>If the target does not resolve to a file that was scanned, the rendered anchor still points at the computed route but also receives <code>data-invalid-reference</code>, making broken links easy to detect.</p>
-<p>External links (<code>http://</code>, <code>https://</code>) are left untouched and open normally.</p>
+<h2 id="linking-to-other-pages"><a href="#linking-to-other-pages" class="heading-anchor">Linking to other pages</a></h2>
+<p>Always link to the <strong>markdown source file</strong>, not the generated route. Write the path exactly as it exists in your docs directory, starting with <code>/</code> and without the configured <code>baseRoute</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Write this</th>
+<th>Not this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Page in the docs root</td>
+<td><code>[CLI Reference](/2. CLI Reference.md)</code></td>
+<td><code>[CLI Reference](/cli-reference)</code></td>
+</tr>
+<tr>
+<td>Page in a directory</td>
+<td><code>[Installation](/guides/installation.md)</code></td>
+<td><code>[Installation](/guides/installation)</code></td>
+</tr>
+<tr>
+<td>Directory landing page</td>
+<td><code>[Guides](/guides/index.md)</code></td>
+<td><code>[Guides](/guides/)</code></td>
+</tr>
+<tr>
+<td>Page inside a grouper</td>
+<td><code>[Routing](/(1. Guide)/3. Routing.md)</code></td>
+<td><code>[Routing](/routing)</code></td>
+</tr>
+<tr>
+<td>Page with a section anchor</td>
+<td><code>[Options](/config/options.md#timeouts)</code></td>
+<td><code>[Options](/config/options#timeouts)</code></td>
+</tr>
+<tr>
+<td>Page with a query string</td>
+<td><code>[Search](/search.md?q=test)</code></td>
+<td><code>[Search](/search?q=test)</code></td>
+</tr>
+</tbody>
+</table>
+<p>At build time the parser recognises any non-HTTP link whose pathname ends in <code>.md</code>, resolves it against the scanned files, and rewrites it to the final route — applying <code>baseRoute</code>, <code>trimIndexFromPath</code>, and grouper rules automatically. Fragments and query strings are preserved. For example, with <code>baseRoute: &quot;/docs&quot;</code>, <code>[Routing](/(1. Guide)/3. Routing.md)</code> renders as <code>/docs/routing</code>.</p>
+<p>Rules to follow:</p>
+<ul>
+<li>Do not write the slugified or final output URL yourself. The parser produces it for you.</li>
+<li>Do not include <code>baseRoute</code> in the link. Include the grouper directory (<code>(1. Guide)</code>) and any numeric filename prefixes exactly as they appear on disk.</li>
+<li>Wrap destinations that contain spaces in angle brackets: <code>[Example](&lt;/1. Example MD.md&gt;)</code>. Without angle brackets, markdown-it does not parse the destination as a link.</li>
+<li>Always spell out <code>index.md</code> when linking to a directory landing page.</li>
+<li>Links that do not end in <code>.md</code> are treated as plain URLs and are left untouched. External links (<code>http://</code>, <code>https://</code>) are never rewritten.</li>
+</ul>
+<p>If the <code>.md</code> target does not resolve to a file that was scanned, the rendered anchor still points at the computed route but also receives <code>data-invalid-reference</code>, making broken links easy to detect.</p>
 <h2 id="images"><a href="#images" class="heading-anchor">Images</a></h2>
 <p>Images are rendered as normal markdown images. Sources that are not found under <code>publicPath</code> receive <code>data-invalid-source</code>.</p>
 <p>Remote images are not copied or transformed — host them yourself or place them under <code>publicPath</code>.</p>

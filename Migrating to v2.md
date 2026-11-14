@@ -54,7 +54,7 @@ There is no `output.json` anymore. If you consumed `.generated/output.json`, rea
 | — | `page_data/meta.json` |
 | — | `page_data/search_index.json` |
 
-See [Build Output and Assets](/build-output-and-assets).
+See [Build Output and Assets](</(1. Guide)/8. Build Output and Assets.md>).
 
 ## `baseRoute` now nests output
 

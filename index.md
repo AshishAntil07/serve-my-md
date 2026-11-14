@@ -6,28 +6,28 @@ A tiny CLI that turns markdown files into a fast, SEO-friendly static docs site.
 
 ## Start here
 
-- [Why serve-my-md?](/why-serve-my-md)
-- [Getting Started](/getting-started)
-- [CLI Reference](/cli-reference)
-- [Migrating to v2](/migrating-to-v2)
-- [Key Behaviors](/key-behaviors)
+- [Why serve-my-md?](</Why serve-my-md.md>)
+- [Getting Started](</1. Getting Started.md>)
+- [CLI Reference](</2. CLI Reference.md>)
+- [Migrating to v2](</Migrating to v2.md>)
+- [Key Behaviors](</Key Behaviors.md>)
 
 ### Guide
 
-- [Routing and Sidebar Patterns](/routing-and-sidebar-patterns)
-- [Markdown and Rendering](/markdown-and-rendering)
-- [Build Output and Assets](/build-output-and-assets)
-- [Development Server](/development-server)
+- [Routing and Sidebar Patterns](</(1. Guide)/3. Routing and Sidebar Patterns.md>)
+- [Markdown and Rendering](</(1. Guide)/7. Markdown and Rendering.md>)
+- [Build Output and Assets](</(1. Guide)/8. Build Output and Assets.md>)
+- [Development Server](</(1. Guide)/Development Server.md>)
 
 ### Configuration
 
-- [SMM Config](/smm-config)
-- [SMM Ignore](/smm-ignore)
+- [SMM Config](</(2. Configuration)/4. SMM Config/index.md>)
+- [SMM Ignore](</(2. Configuration)/5. SMM Ignore/index.md>)
 
 ### Examples
 
-- [Structure Examples](/structure-examples)
-- [Config Examples](/config-examples)
+- [Structure Examples](</(3. Examples)/1. Structure Examples.md>)
+- [Config Examples](</(3. Examples)/2. Config Examples.md>)
 
 ## What's new in v2
 

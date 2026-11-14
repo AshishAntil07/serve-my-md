@@ -50,6 +50,6 @@ export interface SmmConfig {
 
 Read next:
 
-- [Defaults and Options](/smm-config/defaults-and-options)
-- [Trim and Ordering](/smm-config/trim-and-ordering)
-- [OpenGraph](/smm-config/opengraph)
+- [Defaults and Options](</(2. Configuration)/4. SMM Config/1. Defaults and Options.md>)
+- [Trim and Ordering](</(2. Configuration)/4. SMM Config/2. Trim and Ordering.md>)
+- [OpenGraph](</(2. Configuration)/4. SMM Config/3. OpenGraph.md>)

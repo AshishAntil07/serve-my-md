@@ -65,7 +65,7 @@
 <h2 id="baseroute-prefixes-links-and-nests-output"><a href="#baseroute-prefixes-links-and-nests-output" class="heading-anchor"><code>baseRoute</code> prefixes links and nests output</a></h2>
 <p>Set <code>baseRoute</code> in <code>smm.config.json</code> (for example <code>/docs</code>) when the site is served from a sub-path.</p>
 <ul>
-<li>Internal markdown links such as <code>[text](/some-page)</code> are rewritten with the base prefix automatically.</li>
+<li>Internal markdown links such as <code>[text](/some-page.md)</code> are rewritten with the base prefix automatically.</li>
 <li>Output is written under <code>&lt;outDir&gt;/&lt;baseRoute&gt;/</code>, so <code>outDir: &quot;dist&quot;</code> and <code>baseRoute: &quot;/docs&quot;</code> produces <code>dist/docs/</code>.</li>
 <li>The generated HTML references assets under the base route as well.</li>
 </ul>
@@ -90,7 +90,7 @@
 <li>Can be ordered with numeric prefixes: <code>(1. Guide)</code>, <code>(2. Reference)</code>.</li>
 </ul>
 <h2 id="client-side-link-interception"><a href="#client-side-link-interception" class="heading-anchor">Client-side link interception</a></h2>
-<p>Internal markdown links (<code>[text](/path)</code>) are intercepted by the SPA router — navigating them does not cause a full page reload. External links (<code>https://...</code>) open normally.</p>
+<p>Internal markdown links (<code>[text](/path.md)</code>) are intercepted by the SPA router — navigating them does not cause a full page reload. External links (<code>https://...</code>) open normally.</p>
 <h2 id="intent-based-preloading"><a href="#intent-based-preloading" class="heading-anchor">Intent-based preloading</a></h2>
 <p>When you hover over or touch a link, its content is preloaded in the background. Navigation feels instant because the data is ready before you click.</p>
 <h2 id="auto-slug-generation"><a href="#auto-slug-generation" class="heading-anchor">Auto-slug generation</a></h2>
