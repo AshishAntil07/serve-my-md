@@ -44,67 +44,18 @@
       "output": ""
     }
   ],
-  "makeRoutesOfNestedPathsRaw": [
-    {
-      "input": [
-        {
-          "label": "Hello",
-          "children": null,
-          "pathSegment": "Hello"
-        },
-        {
-          "label": "world",
-          "children": null,
-          "pathSegment": "world"
-        }
-      ],
-      "output": [
-        "/Hello", "/world"
-      ]
-    },
-    {
-      "input": [
-        {
-          "label": "bl og",
-          "children": [
-            {
-              "label": "post1.md",
-              "children": null,
-              "pathSegment": "post1.md"
-            },
-            {
-              "label": "post2.md",
-              "children": null,
-              "pathSegment": "post2.md"
-            }
-          ],
-          "pathSegment": "bl og"
-        },
-        {
-          "label": "about.md",
-          "children": null,
-          "pathSegment": "about.md"
-        }
-      ],
-      "output": [
-        "/bl og/post1.md",
-        "/bl og/post2.md",
-        "/about.md"
-      ]
-    }
-  ],
   "makeRoutesOfNestedPaths": [
     {
       "input": [
         {
           "label": "1. Hello",
           "children": null,
-          "pathSegment": "1-hello"
+          "path": "/1-hello"
         },
         {
           "label": "2. world",
           "children": null,
-          "pathSegment": "2-world"
+          "path": "/2-world"
         }
       ],
       "output": [
@@ -120,21 +71,21 @@
             {
               "label": "1. post1",
               "children": null,
-              "pathSegment": "1-post1"
+              "path": "/1-post1"
             },
             {
               "label": "2. post2",
               "children": null,
-              "pathSegment": "2-post2"
+              "path": "/2-post2"
             }
           ],
-          "pathSegment": "(bl-o-g)",
+          "path": "/(bl-o-g)",
           "isGrouper": true
         },
         {
           "label": "3. about",
           "children": null,
-          "pathSegment": "3-about"
+          "path": "/3-about"
         }
       ],
       "output": [
@@ -148,7 +99,7 @@
         {
           "label": "Home",
           "children": null,
-          "pathSegment": ""
+          "path": "/"
         }
       ],
       "output": [

@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,217 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="edge-case-mixed-content"><a href="#edge-case-mixed-content" class="heading-anchor">Edge Case: Mixed Content</a></h1>
+<p>Test page for mixed markdown features in complex combinations.</p>
+<h2 id="complex-nesting"><a href="#complex-nesting" class="heading-anchor">Complex Nesting</a></h2>
+<h3 id="heading-with-formatting"><a href="#heading-with-formatting" class="heading-anchor">Heading with Formatting</a></h3>
+<h1 id="bold-italic-code-link-indexmd-heading"><a href="#bold-italic-code-link-indexmd-heading" class="heading-anchor"><strong>Bold</strong> <em>Italic</em> <code>Code</code> <a href="/finally/">Link</a> Heading</a></h1>
+<h3 id="blockquote-with-everything"><a href="#blockquote-with-everything" class="heading-anchor">Blockquote with Everything</a></h3>
+<blockquote>
+<h1 id="heading-in-quote"><a href="#heading-in-quote" class="heading-anchor">Heading in Quote</a></h1>
+<p><strong>Bold</strong> and <em>italic</em> and <code>code</code> and <a href="/finally/">link</a></p>
+<ul class="contains-task-list">
+<li>List item 1</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Task in quote</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Done task</li>
+</ul>
+<pre><code class="undefinedjavascript">// Code in blockquote
+const x = 1;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>In</th>
+<th>Quote</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Nested blockquote</p>
+<blockquote>
+<p>Deeper</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<h3 id="list-with-complex-items"><a href="#list-with-complex-items" class="heading-anchor">List with Complex Items</a></h3>
+<ol>
+<li>
+<p><strong>Ordered</strong> with <em>formatting</em> and <code>code</code></p>
+<ul class="contains-task-list">
+<li>Nested bullet with <a href="/finally/">link</a></li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Task in ordered list</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Done task</li>
+</ul>
+<pre><code class="undefinedpython"># Code in list item
+def func(): pass
+</code></pre>
+</li>
+<li>
+<p>Another item with footnote<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup></p>
+</li>
+</ol>
+<h3 id="table-with-rich-content"><a href="#table-with-rich-content" class="heading-anchor">Table with Rich Content</a></h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Markdown</th>
+<th>Rendered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bold</strong></td>
+<td><code>**text**</code></td>
+<td><strong>text</strong></td>
+</tr>
+<tr>
+<td><em>Italic</em></td>
+<td><code>*text*</code></td>
+<td><em>text</em></td>
+</tr>
+<tr>
+<td><code>Code</code></td>
+<td><code>`code`</code></td>
+<td><code>code</code></td>
+</tr>
+<tr>
+<td><a href="/finally/">Link</a></td>
+<td><code>[text](/url.md)</code></td>
+<td><a href="#" data-invalid-reference="/url.md">text</a></td>
+</tr>
+<tr>
+<td><img src="/x.png" alt="Img" data-invalid-source="/x.png"></td>
+<td><code>![alt](/url)</code></td>
+<td><img src="/url" alt="alt" data-invalid-source="/url"></td>
+</tr>
+<tr>
+<td><s>Strike</s></td>
+<td><code>~~text~~</code></td>
+<td><s>text</s></td>
+</tr>
+<tr>
+<td>Footnote<sup class="footnote-ref"><a href="#fn2" id="fnref2">[2]</a></sup></td>
+<td><code>[^1]</code></td>
+<td>[^1]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="code-block-with-special-chars"><a href="#code-block-with-special-chars" class="heading-anchor">Code Block with Special Chars</a></h3>
+<pre><code class="undefinedmarkdown"># This is markdown inside a code block
+- It won't be rendered
+- [Link](/fake) stays literal
+- **Bold** stays literal
+</code></pre>
+<h3 id="html-mixed-with-markdown"><a href="#html-mixed-with-markdown" class="heading-anchor">HTML Mixed with Markdown</a></h3>
+<div class="markdown-mix">
+<h2 id="markdown-inside-html"><a href="#markdown-inside-html" class="heading-anchor">Markdown Inside HTML</a></h2>
+<p>This <strong>works</strong> because <code>markdownItOptions.html: true</code>.</p>
+<ul>
+<li>List item</li>
+<li><a href="/finally/">Link</a></li>
+</ul>
+<pre><code class="undefinedjavascript">// Code inside HTML div
+console.log(&quot;nested&quot;);
+</code></pre>
+</div>
+<h3 id="footnotes-everywhere"><a href="#footnotes-everywhere" class="heading-anchor">Footnotes Everywhere</a></h3>
+<p>Paragraph with footnote<sup class="footnote-ref"><a href="#fn3" id="fnref3">[3]</a></sup>.</p>
+<ul>
+<li>List item with footnote<sup class="footnote-ref"><a href="#fn4" id="fnref4">[4]</a></sup></li>
+<li>Another<sup class="footnote-ref"><a href="#fn5" id="fnref5">[5]</a></sup></li>
+</ul>
+<blockquote>
+<p>Blockquote with footnote<sup class="footnote-ref"><a href="#fn6" id="fnref6">[6]</a></sup></p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Cell</th>
+<th>Footnote<sup class="footnote-ref"><a href="#fn7" id="fnref7">[7]</a></sup></th>
+</tr>
+</thead>
+</table>
+<h3 id="task-lists-with-rich-content"><a href="#task-lists-with-rich-content" class="heading-anchor">Task Lists with Rich Content</a></h3>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> <strong>Bold</strong> task with <em>italic</em></li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> <code>Code</code> task with <a href="/finally/">link</a></li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Task with footnote<sup class="footnote-ref"><a href="#fn8" id="fnref8">[8]</a></sup></li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> <s>Done</s> task</li>
+</ul>
+<h3 id="multiple-features-combined"><a href="#multiple-features-combined" class="heading-anchor">Multiple Features Combined</a></h3>
+<h4 id="heading-→-list-→-code-→-table-→-footnote"><a href="#heading-→-list-→-code-→-table-→-footnote" class="heading-anchor">Heading → List → Code → Table → Footnote</a></h4>
+<h2 id="section-1"><a href="#section-1" class="heading-anchor">Section 1</a></h2>
+<p>Content with footnote<sup class="footnote-ref"><a href="#fn9" id="fnref9">[9]</a></sup>.</p>
+<h3 id="subsection"><a href="#subsection" class="heading-anchor">Subsection</a></h3>
+<ul>
+<li>Item 1</li>
+<li>Item 2<sup class="footnote-ref"><a href="#fn10" id="fnref10">[10]</a></sup></li>
+</ul>
+<pre><code class="undefinedrust">// Rust code
+fn main() { println!(&quot;hello&quot;); }
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Col</th>
+<th>Data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="testing-checklist"><a href="#testing-checklist" class="heading-anchor">Testing Checklist</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> All combinations render without error</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Nesting depth handled</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Footnotes work in all contexts</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> HTML + Markdown mixed works</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Tables with rich content work</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Task lists with formatting work</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Code blocks in all contexts</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Blockquotes with everything work</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Search indexes all content</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Heading anchors generated</li>
+</ul>
+<hr class="footnotes-sep">
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn1" class="footnote-item"><p>Footnote in list. <a href="#fnref1" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn2" class="footnote-item"><p>Table footnote. <a href="#fnref2" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn3" class="footnote-item"><p>Paragraph footnote. <a href="#fnref3" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn4" class="footnote-item"><p>List footnote 1. <a href="#fnref4" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn5" class="footnote-item"><p>List footnote 2. <a href="#fnref5" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn6" class="footnote-item"><p>Blockquote footnote. <a href="#fnref6" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn7" class="footnote-item"><p>Table footnote. <a href="#fnref7" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn8" class="footnote-item"><p>Task footnote. <a href="#fnref8" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn9" class="footnote-item"><p>Section footnote. <a href="#fnref9" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn10" class="footnote-item"><p>Subsection footnote. <a href="#fnref10" class="footnote-backref">↩︎</a></p>
+</li>
+</ol>
+</section>
+</div>
     
   </body>
 </html>

@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,83 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="search"><a href="#search" class="heading-anchor">Search</a></h1>
+<p>Test page for full-text search functionality.</p>
+<h2 id="search-features"><a href="#search-features" class="heading-anchor">Search Features</a></h2>
+<ul>
+<li><strong>Shortcut</strong>: <code>Ctrl+Shift+F</code> (or <code>Cmd+Shift+F</code> on Mac)</li>
+<li><strong>Scope</strong>: Current page + all other pages</li>
+<li><strong>Index</strong>: Built at build time from markdown content</li>
+<li><strong>Results</strong>: Show page title, section, preview snippet</li>
+</ul>
+<h2 id="search-index-content"><a href="#search-index-content" class="heading-anchor">Search Index Content</a></h2>
+<p>The search index includes:</p>
+<ul>
+<li>Page titles (from first heading)</li>
+<li>Section headings (h1-h6)</li>
+<li>Paragraph text (preview ~250 chars)</li>
+<li>Keywords (bold, italic, code text)</li>
+<li>Code block content</li>
+</ul>
+<h2 id="test-content-for-search"><a href="#test-content-for-search" class="heading-anchor">Test Content for Search</a></h2>
+<h3 id="unique-terms"><a href="#unique-terms" class="heading-anchor">Unique Terms</a></h3>
+<p>Search for these unique terms to verify indexing:</p>
+<ul>
+<li><code>FINALLY-SEARCH-TEST-UNIQUE-ALPHA</code></li>
+<li><code>FINALLY-SEARCH-TEST-UNIQUE-BETA</code></li>
+<li><code>FINALLY-SEARCH-TEST-UNIQUE-GAMMA</code></li>
+</ul>
+<h3 id="code-related-terms"><a href="#code-related-terms" class="heading-anchor">Code-Related Terms</a></h3>
+<ul>
+<li><code>function fibonacci</code></li>
+<li><code>const x = 42</code></li>
+<li><code>console.log</code></li>
+<li><code>async function</code></li>
+</ul>
+<h3 id="markdown-feature-terms"><a href="#markdown-feature-terms" class="heading-anchor">Markdown Feature Terms</a></h3>
+<ul>
+<li><code>footnote reference</code></li>
+<li><code>task list</code></li>
+<li><code>syntax highlighting</code></li>
+<li><code>OpenGraph configuration</code></li>
+</ul>
+<h3 id="special-terms"><a href="#special-terms" class="heading-anchor">Special Terms</a></h3>
+<ul>
+<li><code>🎉</code> (emoji)</li>
+<li><code>中文</code> (Chinese)</li>
+<li><code>日本語</code> (Japanese)</li>
+<li><code>한국어</code> (Korean)</li>
+</ul>
+<h2 id="search-behavior"><a href="#search-behavior" class="heading-anchor">Search Behavior</a></h2>
+<ol>
+<li><strong>Open search</strong>: Press <code>Ctrl+Shift+F</code></li>
+<li><strong>Type query</strong>: Results filter in real-time</li>
+<li><strong>Navigate</strong>: Arrow keys to select, Enter to open</li>
+<li><strong>Close</strong>: Escape key or click outside</li>
+</ol>
+<h2 id="search-result-format"><a href="#search-result-format" class="heading-anchor">Search Result Format</a></h2>
+<p>Each result shows:</p>
+<ul>
+<li>Page title (clickable)</li>
+<li>Section heading (if matched in section)</li>
+<li>Preview snippet with highlighted match</li>
+<li>Page URL</li>
+</ul>
+<h2 id="testing-checklist"><a href="#testing-checklist" class="heading-anchor">Testing Checklist</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Search opens with <code>Ctrl+Shift+F</code></li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Results appear for single-word queries</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Results appear for multi-word queries</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Results include current page matches</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Results include other page matches</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Code content searchable</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Special characters searchable</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Unicode searchable</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Navigation works from results</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Keyboard navigation in results</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Close with Escape works</li>
+</ul>
+</div>
     
   </body>
 </html>

@@ -100,7 +100,7 @@ Each footnote should have a backlink (↩) to return to the reference point.
 ### Tasks with Rich Content
 
 - [ ] **Bold** task with *italic*
-- [x] `Code` task with [link](/test)
+- [x] `Code` task with [link](/index.md)
 - [ ] Task with footnote[^task1]
 - [x] ~~Strikethrough~~ task
 - [ ] Task with `inline code` and **bold**

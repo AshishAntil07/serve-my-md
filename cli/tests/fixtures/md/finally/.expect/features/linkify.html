@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,58 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="feature-linkify"><a href="#feature-linkify" class="heading-anchor">Feature: Linkify</a></h1>
+<p>Test page for automatic link detection (<code>linkify: true</code>).</p>
+<h2 id="auto-link-detection"><a href="#auto-link-detection" class="heading-anchor">Auto-Link Detection</a></h2>
+<p>With <code>linkify: true</code> in <code>markdownItOptions</code>, these become clickable links automatically:</p>
+<h3 id="urls"><a href="#urls" class="heading-anchor">URLs</a></h3>
+<p><a href="https://example.com">https://example.com</a><br>
+<a href="http://example.com">http://example.com</a><br>
+<a href="https://github.com/AshishAntil07/serve-my-md">https://github.com/AshishAntil07/serve-my-md</a><br>
+<a href="https://www.example.com/path?query=value#fragment">https://www.example.com/path?query=value#fragment</a></p>
+<h3 id="www-urls"><a href="#www-urls" class="heading-anchor">www URLs</a></h3>
+<p><a href="http://www.example.com">www.example.com</a><br>
+<a href="http://www.google.com">www.google.com</a><br>
+<a href="http://www.github.com/user/repo">www.github.com/user/repo</a></p>
+<h3 id="email-addresses"><a href="#email-addresses" class="heading-anchor">Email Addresses</a></h3>
+<p>email@test.com<br>
+<a href="http://user.name">user.name</a>@domain.org<br>
+contact+tag@example.co.uk</p>
+<h3 id="with-punctuation"><a href="#with-punctuation" class="heading-anchor">With Punctuation</a></h3>
+<p>Visit <a href="https://example.com">https://example.com</a>, it's great!<br>
+Check <a href="http://www.example.com">www.example.com</a>.<br>
+Email me at test@example.com; thanks!</p>
+<h3 id="in-parentheses"><a href="#in-parentheses" class="heading-anchor">In Parentheses</a></h3>
+<p>See (<a href="https://example.com">https://example.com</a>) for details.<br>
+Contact (support@example.com) for help.</p>
+<h2 id="disabled-fuzzyemail"><a href="#disabled-fuzzyemail" class="heading-anchor">Disabled: fuzzyEmail</a></h2>
+<p><code>fuzzyEmail: false</code> prevents false positives like:</p>
+<ul>
+<li><code>user@</code> (incomplete)</li>
+<li><code>@domain</code> (incomplete)</li>
+<li><code>a@b</code> (too short)</li>
+</ul>
+<h2 id="markdown-links-explicit"><a href="#markdown-links-explicit" class="heading-anchor">Markdown Links (Explicit)</a></h2>
+<p>These are markdown links, not auto-detected:</p>
+<p><a href="https://example.com">Explicit link</a><br>
+<a href="https://example.com" title="Tooltip">Link with title</a><br>
+<a href="/finally/guides/getting-started">Internal link</a></p>
+<h2 id="linkify-+-markdown-links"><a href="#linkify-+-markdown-links" class="heading-anchor">Linkify + Markdown Links</a></h2>
+<p>Both work together:</p>
+<p>Auto: <a href="https://example.com">https://example.com</a><br>
+Explicit: <a href="https://example.com">Example</a></p>
+<h2 id="testing-checklist"><a href="#testing-checklist" class="heading-anchor">Testing Checklist</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Bare URLs become links</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> www. URLs become links</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Email addresses become links</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Punctuation after URLs handled</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Parentheses around URLs handled</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> fuzzyEmail disabled (no false positives)</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Explicit markdown links still work</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Internal links intercepted by SPA</li>
+</ul>
+</div>
     
   </body>
 </html>

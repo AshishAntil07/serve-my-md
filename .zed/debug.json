@@ -1,0 +1,44 @@
+// Project-local debug tasks
+//
+// For more documentation on how to configure debug tasks,
+// see: https://zed.dev/docs/debugger
+[
+  {
+    "adapter": "JavaScript",
+    "label": "build docs v2",
+    "request": "launch",
+    "type": "pwa-node",
+    "args": [
+      "start",
+      "build",
+      "-d",
+      "/forge/me/serve-my-md-docs-v2"
+    ],
+    "cwd": "/forge/me/serve-my-md",
+    "runtimeExecutable": "pnpm",
+    "env": {},
+    "runtimeArgs": [
+      "--inspect-brk"
+    ],
+    "console": "integratedTerminal"
+  },
+  {
+    "adapter": "JavaScript",
+    "label": "build costly",
+    "request": "launch",
+    "type": "pwa-node",
+    "args": [
+      "start",
+      "build",
+      "-d",
+      "/forge/me/serve-my-md/cli/tests/fixtures/md/costly"
+    ],
+    "cwd": "/forge/me/serve-my-md",
+    "runtimeExecutable": "pnpm",
+    "env": {},
+    "runtimeArgs": [
+      "--inspect-brk"
+    ],
+    "console": "integratedTerminal"
+  }
+]

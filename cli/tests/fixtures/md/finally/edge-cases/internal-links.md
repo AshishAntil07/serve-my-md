@@ -4,31 +4,31 @@ Test page for internal link handling edge cases.
 
 ## Link Types Tested
 
-### Root-Relative (Auto-Prepended with baseRoute)
+### Root-Relative Markdown File Links (source paths, no baseRoute prefix)
 
-[Home](/index) → `/finally/`
-[Getting Started](/getting-started) → `/finally/getting-started`
-[Markdown Rendering](/markdown-rendering) → `/finally/markdown-rendering`
+[Home](/index.md) → `/finally/`
+[Getting Started](/guides/getting-started.md) → `/finally/getting-started`
+[Markdown Rendering](</(2. Core Features)/markdown-rendering.md>) → `/finally/markdown-rendering`
 
-### Relative Links
+### Absolute Markdown File Paths
 
-[Parent Directory](../index) → `/finally/`
-[Sibling Page](./unicode-filenames) → `/finally/edge-cases/unicode-filenames`
-[Up Two Levels](../../index) → `/finally/`
+[Parent Directory](/index.md) → `/finally/`
+[Sibling Page](/edge-cases/unicode-filenames.md) → `/finally/edge-cases/unicode-filenames`
+[Up Two Levels](/index.md) → `/finally/`
 
 ### With Fragments
 
-[Headings Section](/markdown-rendering#headings) → `/finally/markdown-rendering#headings`
-[Table Section](./deep-nesting#route-generation) → `/finally/edge-cases/deep-nesting#route-generation`
+[Headings Section](</(2. Core Features)/markdown-rendering.md#headings>) → `/finally/markdown-rendering#headings`
+[Table Section](/edge-cases/deep-nesting.md#route-generation) → `/finally/edge-cases/deep-nesting#route-generation`
 
 ### With Query Parameters
 
-[Search Results](/search?q=test) → `/finally/search?q=test`
-[Filtered](/search?q=markdown&page=2) → `/finally/search?q=markdown&page=2`
+[Search Results](</(3. Advanced)/search.md?q=test>) → `/finally/search?q=test`
+[Filtered](</(3. Advanced)/search.md?q=markdown&page=2>) → `/finally/search?q=markdown&page=2`
 
 ### Fragment + Query
 
-[Section with Query](/search?q=test#results) → `/finally/search?q=test#results`
+[Section with Query](</(3. Advanced)/search.md?q=test#results>) → `/finally/search?q=test#results`
 
 ## baseRoute Behavior
 
@@ -48,8 +48,8 @@ In the built SPA:
 
 Links to `.md` files that don't exist get `data-invalid-reference` attribute:
 
-[Missing Page](/this-does-not-exist) — should be flagged
-[Also Missing](/another-missing) — should be flagged
+[Missing Page](/this-does-not-exist.md) — should be flagged
+[Also Missing](/another-missing.md) — should be flagged
 
 ## External Links (Not Modified)
 
@@ -81,8 +81,8 @@ Links to `.md` files that don't exist get `data-invalid-reference` attribute:
 
 ## Testing Checklist
 
-- [ ] Root-relative links prepended with baseRoute
-- [ ] Relative links resolve correctly
+- [ ] Root-relative markdown links rewritten with baseRoute
+- [ ] Absolute markdown links resolve correctly
 - [ ] Fragments preserved
 - [ ] Query params preserved
 - [ ] Fragment + query works

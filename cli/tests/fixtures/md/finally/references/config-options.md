@@ -69,7 +69,7 @@ Each font: `name` (required), `url` (optional, Google Fonts URL)
 
 ## og Object
 
-Full OpenGraph schema — see [OpenGraph Config](/opengraph-config).
+Full OpenGraph schema — see [OpenGraph Config](</(3. Advanced)/opengraph-config.md>).
 
 ## Config Merging
 

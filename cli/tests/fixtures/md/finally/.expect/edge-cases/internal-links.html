@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,69 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="edge-case-internal-links"><a href="#edge-case-internal-links" class="heading-anchor">Edge Case: Internal Links</a></h1>
+<p>Test page for internal link handling edge cases.</p>
+<h2 id="link-types-tested"><a href="#link-types-tested" class="heading-anchor">Link Types Tested</a></h2>
+<h3 id="root-relative-markdown-file-links-source-paths-no-baseroute-prefix"><a href="#root-relative-markdown-file-links-source-paths-no-baseroute-prefix" class="heading-anchor">Root-Relative Markdown File Links (source paths, no baseRoute prefix)</a></h3>
+<p><a href="/finally/">Home</a> → <code>/finally/</code>
+<a href="/finally/guides/getting-started">Getting Started</a> → <code>/finally/getting-started</code>
+<a href="/finally/markdown-rendering">Markdown Rendering</a> → <code>/finally/markdown-rendering</code></p>
+<h3 id="absolute-markdown-file-paths"><a href="#absolute-markdown-file-paths" class="heading-anchor">Absolute Markdown File Paths</a></h3>
+<p><a href="/finally/">Parent Directory</a> → <code>/finally/</code>
+<a href="/finally/edge-cases/unicode-filenames">Sibling Page</a> → <code>/finally/edge-cases/unicode-filenames</code>
+<a href="/finally/">Up Two Levels</a> → <code>/finally/</code></p>
+<h3 id="with-fragments"><a href="#with-fragments" class="heading-anchor">With Fragments</a></h3>
+<p><a href="/finally/markdown-rendering#headings">Headings Section</a> → <code>/finally/markdown-rendering#headings</code>
+<a href="/finally/edge-cases/deep-nesting#route-generation">Table Section</a> → <code>/finally/edge-cases/deep-nesting#route-generation</code></p>
+<h3 id="with-query-parameters"><a href="#with-query-parameters" class="heading-anchor">With Query Parameters</a></h3>
+<p><a href="/finally/search?q=test">Search Results</a> → <code>/finally/search?q=test</code>
+<a href="/finally/search?q=markdown&amp;page=2">Filtered</a> → <code>/finally/search?q=markdown&amp;page=2</code></p>
+<h3 id="fragment-+-query"><a href="#fragment-+-query" class="heading-anchor">Fragment + Query</a></h3>
+<p><a href="/finally/search?q=test#results">Section with Query</a> → <code>/finally/search?q=test#results</code></p>
+<h2 id="baseroute-behavior"><a href="#baseroute-behavior" class="heading-anchor">baseRoute Behavior</a></h2>
+<p>This fixture has <code>baseRoute: &quot;/finally&quot;</code> in config.</p>
+<p>All internal links (non-HTTP) automatically get <code>/finally</code> prepended during navigation.</p>
+<h2 id="link-interception"><a href="#link-interception" class="heading-anchor">Link Interception</a></h2>
+<p>In the built SPA:</p>
+<ul>
+<li>Internal links intercepted by router</li>
+<li>No full page reload</li>
+<li>Intent-based preloading on hover</li>
+<li>Browser history updated</li>
+</ul>
+<h2 id="invalid-link-detection"><a href="#invalid-link-detection" class="heading-anchor">Invalid Link Detection</a></h2>
+<p>Links to <code>.md</code> files that don't exist get <code>data-invalid-reference</code> attribute:</p>
+<p><a href="#" data-invalid-reference="/this-does-not-exist.md">Missing Page</a> — should be flagged
+<a href="#" data-invalid-reference="/another-missing.md">Also Missing</a> — should be flagged</p>
+<h2 id="external-links-not-modified"><a href="#external-links-not-modified" class="heading-anchor">External Links (Not Modified)</a></h2>
+<p><a href="https://example.com">Example</a> → stays <code>https://example.com</code>
+<a href="https://github.com">GitHub</a> → stays <code>https://github.com</code>
+<a href="mailto:test@example.com">mailto:test@example.com</a> → stays mailto</p>
+<h2 id="protocol-relative-treated-as-external"><a href="#protocol-relative-treated-as-external" class="heading-anchor">Protocol-Relative (Treated as External)</a></h2>
+<p><a href="//example.com">//example.com</a> → treated as external (has //)</p>
+<h2 id="edge-cases"><a href="#edge-cases" class="heading-anchor">Edge Cases</a></h2>
+<h3 id="empty-href"><a href="#empty-href" class="heading-anchor">Empty Href</a></h3>
+<p><a href="">Empty</a> — handled gracefully</p>
+<h3 id="hash-only"><a href="#hash-only" class="heading-anchor">Hash Only</a></h3>
+<p><a href="#">Top</a> — scrolls to top</p>
+<h3 id="javascript-links"><a href="#javascript-links" class="heading-anchor">JavaScript Links</a></h3>
+<p>[JS](javascript:alert(1)) — treated as external (has :)</p>
+<h3 id="data-uris"><a href="#data-uris" class="heading-anchor">Data URIs</a></h3>
+<p>[Data](data:text/html,<h1>Test</h1>) — treated as external</p>
+<h2 id="testing-checklist"><a href="#testing-checklist" class="heading-anchor">Testing Checklist</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Root-relative markdown links rewritten with baseRoute</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Absolute markdown links resolve correctly</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Fragments preserved</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Query params preserved</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Fragment + query works</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> External links untouched</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Invalid .md links flagged</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Empty/hash-only handled</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> JS/data URIs treated as external</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Client-side navigation works</li>
+</ul>
+</div>
     
   </body>
 </html>

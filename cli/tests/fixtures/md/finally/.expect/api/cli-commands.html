@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,117 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="api-cli-commands"><a href="#api-cli-commands" class="heading-anchor">API: CLI Commands</a></h1>
+<p>Reference for all CLI commands and options.</p>
+<h2 id="main-command"><a href="#main-command" class="heading-anchor">Main Command</a></h2>
+<pre><code class="undefinedbash">serve-my-md [options]
+</code></pre>
+<p>Scans markdown files, builds static site, outputs to target directory.</p>
+<h2 id="options"><a href="#options" class="heading-anchor">Options</a></h2>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Short</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--directory</code></td>
+<td><code>-d</code></td>
+<td>Docs root directory</td>
+<td><code>.</code> (current)</td>
+</tr>
+<tr>
+<td><code>--interactive</code></td>
+<td><code>-i</code></td>
+<td>Prompt for directory</td>
+<td>false</td>
+</tr>
+</tbody>
+</table>
+<h2 id="commands"><a href="#commands" class="heading-anchor">Commands</a></h2>
+<h3 id="build"><a href="#build" class="heading-anchor">build</a></h3>
+<pre><code class="undefinedbash">serve-my-md build -d ./docs
+</code></pre>
+<p>Builds static site from markdown files.</p>
+<p><strong>Options:</strong></p>
+<ul>
+<li><code>-d, --directory &lt;path&gt;</code> — Docs root (default: <code>.</code>)</li>
+<li><code>-i, --interactive</code> — Prompt for directory</li>
+</ul>
+<p><strong>Output:</strong> Static site in <code>docs/dist/</code> (or configured <code>outDir</code>)</p>
+<h3 id="dev"><a href="#dev" class="heading-anchor">dev</a></h3>
+<pre><code class="undefinedbash">serve-my-md dev -d ./docs -p 3000
+</code></pre>
+<p>Starts development server with hot reload.</p>
+<p><strong>Options:</strong></p>
+<ul>
+<li><code>-d, --directory &lt;path&gt;</code> — Docs root (default: <code>.</code>)</li>
+<li><code>-p, --port &lt;port&gt;</code> — Dev server port (default: <code>3000</code>)</li>
+</ul>
+<h2 id="exit-codes"><a href="#exit-codes" class="heading-anchor">Exit Codes</a></h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Success</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>Error (directory not found, build failure, etc.)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="environment-variables"><a href="#environment-variables" class="heading-anchor">Environment Variables</a></h2>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DEBUG</code></td>
+<td>Enable debug logging</td>
+</tr>
+</tbody>
+</table>
+<h2 id="examples"><a href="#examples" class="heading-anchor">Examples</a></h2>
+<pre><code class="undefinedbash"># Build current directory
+serve-my-md build
+
+# Build specific directory
+serve-my-md build -d ./my-docs
+
+# Interactive mode
+serve-my-md build -i
+
+# Dev server on custom port
+serve-my-md dev -d ./docs -p 4000
+
+# With debug logging
+DEBUG=* serve-my-md build -d ./docs
+</code></pre>
+<h2 id="programmatic-usage-future"><a href="#programmatic-usage-future" class="heading-anchor">Programmatic Usage (Future)</a></h2>
+<pre><code class="undefinedjavascript">// Not yet available - future feature
+import { build } from 'serve-my-md';
+
+await build({
+  directory: './docs',
+  config: { /* override config */ }
+});
+</code></pre>
+</div>
     
   </body>
 </html>

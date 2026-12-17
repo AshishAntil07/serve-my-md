@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,94 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="feature-footnotes"><a href="#feature-footnotes" class="heading-anchor">Feature: Footnotes</a></h1>
+<p>Test page for footnote support (<code>markdown-it-footnote</code>).</p>
+<h2 id="basic-footnotes"><a href="#basic-footnotes" class="heading-anchor">Basic Footnotes</a></h2>
+<p>Here's a sentence with a footnote<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup>.</p>
+<p>Another sentence with another footnote<sup class="footnote-ref"><a href="#fn2" id="fnref2">[2]</a></sup>.</p>
+<h2 id="footnote-definitions"><a href="#footnote-definitions" class="heading-anchor">Footnote Definitions</a></h2>
+<h2 id="named-footnotes"><a href="#named-footnotes" class="heading-anchor">Named Footnotes</a></h2>
+<p>Reference with a name<sup class="footnote-ref"><a href="#fn3" id="fnref3">[3]</a></sup>.</p>
+<h2 id="multiple-references-to-same-footnote"><a href="#multiple-references-to-same-footnote" class="heading-anchor">Multiple References to Same Footnote</a></h2>
+<p>You can reference the same footnote multiple times<sup class="footnote-ref"><a href="#fn4" id="fnref4">[4]</a></sup>.</p>
+<p>Later in the document<sup class="footnote-ref"><a href="#fn4" id="fnref4:1">[4:1]</a></sup>.</p>
+<p>And again<sup class="footnote-ref"><a href="#fn4" id="fnref4:2">[4:2]</a></sup>.</p>
+<h2 id="footnotes-in-different-contexts"><a href="#footnotes-in-different-contexts" class="heading-anchor">Footnotes in Different Contexts</a></h2>
+<h3 id="in-paragraphs"><a href="#in-paragraphs" class="heading-anchor">In Paragraphs</a></h3>
+<p>Text with footnote<sup class="footnote-ref"><a href="#fn5" id="fnref5">[5]</a></sup> in the middle.</p>
+<h3 id="in-lists"><a href="#in-lists" class="heading-anchor">In Lists</a></h3>
+<ul>
+<li>List item with footnote<sup class="footnote-ref"><a href="#fn6" id="fnref6">[6]</a></sup></li>
+<li>Another item<sup class="footnote-ref"><a href="#fn7" id="fnref7">[7]</a></sup></li>
+</ul>
+<h3 id="in-blockquotes"><a href="#in-blockquotes" class="heading-anchor">In Blockquotes</a></h3>
+<blockquote>
+<p>Quoted text with footnote<sup class="footnote-ref"><a href="#fn8" id="fnref8">[8]</a></sup>.</p>
+</blockquote>
+<h3 id="in-tables"><a href="#in-tables" class="heading-anchor">In Tables</a></h3>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Cell with footnote<sup class="footnote-ref"><a href="#fn9" id="fnref9">[9]</a></sup></td>
+</tr>
+<tr>
+<td>B</td>
+<td>Normal cell</td>
+</tr>
+</tbody>
+</table>
+<h3 id="in-code-blocks"><a href="#in-code-blocks" class="heading-anchor">In Code Blocks</a></h3>
+<p>Footnotes don't work inside code blocks (treated as literal text):</p>
+<pre><code class="undefinedmarkdown">This has [^fake] but it's not a real footnote.
+</code></pre>
+<h2 id="long-footnotes"><a href="#long-footnotes" class="heading-anchor">Long Footnotes</a></h2>
+<h2 id="footnote-backlinks"><a href="#footnote-backlinks" class="heading-anchor">Footnote Backlinks</a></h2>
+<p>In the rendered HTML, footnotes have backlinks (↩) to return to the reference.</p>
+<h2 id="testing-checklist"><a href="#testing-checklist" class="heading-anchor">Testing Checklist</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Basic footnotes render</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Multiple footnotes</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Named footnotes</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Multiple references to same footnote</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Multi-paragraph footnotes</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Footnotes in various contexts (paragraph, list, blockquote, table)</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Long footnotes with formatting</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Backlinks present in HTML</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Footnote numbers sequential</li>
+</ul>
+<hr class="footnotes-sep">
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn1" class="footnote-item"><p>This is the first footnote. It can contain <strong>bold</strong>, <em>italic</em>, and <code>code</code>. <a href="#fnref1" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn2" class="footnote-item"><p>This is the second footnote. It can have multiple paragraphs.</p>
+<p>Indented paragraph in the same footnote.</p>
+<p>Even more paragraphs. <a href="#fnref2" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn3" class="footnote-item"><p>A named footnote (easier to reference). <a href="#fnref3" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn4" class="footnote-item"><p>This footnote is referenced three times. <a href="#fnref4" class="footnote-backref">↩︎</a> <a href="#fnref4:1" class="footnote-backref">↩︎</a> <a href="#fnref4:2" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn5" class="footnote-item"><p>Footnote in paragraph. <a href="#fnref5" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn6" class="footnote-item"><p>Footnote in list. <a href="#fnref6" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn7" class="footnote-item"><p>Another list footnote. <a href="#fnref7" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn8" class="footnote-item"><p>Footnote in blockquote. <a href="#fnref8" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn9" class="footnote-item"><p>Footnote in table. <a href="#fnref9" class="footnote-backref">↩︎</a></p>
+</li>
+</ol>
+</section>
+</div>
     
   </body>
 </html>

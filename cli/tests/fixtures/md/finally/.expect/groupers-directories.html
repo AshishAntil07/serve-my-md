@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,149 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="groupers--directories"><a href="#groupers--directories" class="heading-anchor">Groupers &amp; Directories</a></h1>
+<p>Comprehensive test of grouper vs regular directory behavior.</p>
+<h2 id="grouper-name"><a href="#grouper-name" class="heading-anchor">Grouper <code>(Name)</code></a></h2>
+<h3 id="characteristics"><a href="#characteristics" class="heading-anchor">Characteristics</a></h3>
+<ul>
+<li>Directory name wrapped in parentheses: <code>(Group Name)</code></li>
+<li><strong>Sidebar</strong>: Labeled section (not collapsible, not a link)</li>
+<li><strong>URL</strong>: Excluded from pathname entirely</li>
+<li><strong>No <code>index.md</code></strong>: Cannot contain landing page</li>
+<li><strong>Ordering</strong>: Numeric prefix <code>(1. Name)</code> controls grouper order</li>
+</ul>
+<h3 id="url-behavior"><a href="#url-behavior" class="heading-anchor">URL Behavior</a></h3>
+<pre><code class="undefinedtext">docs/
+  (Guides)/
+    setup.md      → /setup
+    usage.md      → /usage
+  (Reference)/
+    api.md        → /api
+</code></pre>
+<h3 id="sidebar-rendering"><a href="#sidebar-rendering" class="heading-anchor">Sidebar Rendering</a></h3>
+<pre><code>Guides              ← Grouper label (section header)
+  Setup
+  Usage
+Reference           ← Next grouper
+  API
+</code></pre>
+<h2 id="regular-directory"><a href="#regular-directory" class="heading-anchor">Regular Directory</a></h2>
+<h3 id="characteristics"><a href="#characteristics" class="heading-anchor">Characteristics</a></h3>
+<ul>
+<li>Normal directory name (no parentheses)</li>
+<li><strong>Sidebar</strong>: Collapsible container</li>
+<li><strong>URL</strong>: Included in pathname of children</li>
+<li><strong>Can have <code>index.md</code></strong>: Landing page for directory</li>
+<li><strong>Ordering</strong>: Numeric prefix <code>1. name</code> controls order</li>
+</ul>
+<h3 id="url-behavior"><a href="#url-behavior" class="heading-anchor">URL Behavior</a></h3>
+<pre><code class="undefinedtext">docs/
+  guides/
+    index.md      → /guides
+    setup.md      → /guides/setup
+  api/
+    v1.md         → /api/v1
+    v2.md         → /api/v2
+</code></pre>
+<h3 id="sidebar-rendering"><a href="#sidebar-rendering" class="heading-anchor">Sidebar Rendering</a></h3>
+<pre><code>▸ Guides            ← Collapsible directory
+  Guides            ← index.md (clickable)
+  Setup
+▸ API               ← Collapsible directory
+  V1
+  V2
+</code></pre>
+<h2 id="side-by-side-comparison"><a href="#side-by-side-comparison" class="heading-anchor">Side-by-Side Comparison</a></h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Regular Directory</th>
+<th>Grouper <code>(Name)</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sidebar</td>
+<td>Collapsible</td>
+<td>Labeled section</td>
+</tr>
+<tr>
+<td>In URL</td>
+<td>Yes</td>
+<td><strong>No</strong></td>
+</tr>
+<tr>
+<td><code>index.md</code></td>
+<td>Yes (landing)</td>
+<td><strong>No</strong></td>
+</tr>
+<tr>
+<td>Numeric prefix</td>
+<td>Controls file/dir order</td>
+<td>Controls grouper order</td>
+</tr>
+<tr>
+<td>Index collision</td>
+<td>With other files/dirs</td>
+<td>Never (separate tier)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mixed-structure-test"><a href="#mixed-structure-test" class="heading-anchor">Mixed Structure Test</a></h2>
+<pre><code class="undefinedtext">docs/
+  index.md
+  1. Overview.md
+  guides/
+    index.md
+    setup.md
+  (1. Reference)/
+    api.md
+  (2. Examples)/
+    basic.md
+  advanced/
+    deep.md
+</code></pre>
+<h3 id="expected-routes"><a href="#expected-routes" class="heading-anchor">Expected Routes</a></h3>
+<pre><code>/                    ← index.md
+/overview            ← 1. Overview.md
+/guides              ← guides/index.md
+/guides/setup        ← guides/setup.md
+/api                 ← (1. Reference)/api.md
+/basic               ← (2. Examples)/basic.md
+/advanced/deep       ← advanced/deep.md
+</code></pre>
+<h3 id="expected-sidebar-order"><a href="#expected-sidebar-order" class="heading-anchor">Expected Sidebar Order</a></h3>
+<pre><code>Home                          ← index.md (always first)
+Overview                      ← 1. Overview.md (regular file)
+Guides                        ← guides/ (regular dir)
+  Guides                      ← guides/index.md
+  Setup
+Reference                     ← (1. Reference) grouper
+  API
+Examples                      ← (2. Examples) grouper
+  Basic
+Advanced                      ← advanced/ (regular dir)
+  Deep
+</code></pre>
+<h2 id="grouper-nesting"><a href="#grouper-nesting" class="heading-anchor">Grouper Nesting</a></h2>
+<p>Groupers can be nested inside regular directories:</p>
+<pre><code class="undefinedtext">docs/
+  guides/
+    (Basics)/
+      intro.md      → /guides/intro
+    (Advanced)/
+      patterns.md   → /guides/patterns
+</code></pre>
+<p>But <strong>groupers cannot contain other groupers directly</strong> (would be sibling groupers at same level).</p>
+<h2 id="special-characters-in-grouper-names"><a href="#special-characters-in-grouper-names" class="heading-anchor">Special Characters in Grouper Names</a></h2>
+<ul>
+<li><code>(Group with spaces)</code> → label &quot;Group with spaces&quot;</li>
+<li><code>(Group-with-dashes)</code> → label &quot;Group-with-dashes&quot;</li>
+<li><code>(1. Numbered Group)</code> → label &quot;1. Numbered Group&quot; (prefix trimmed if <code>trimIndexFromPath</code>)</li>
+<li><code>(Group (with) parens)</code> → label &quot;Group (with) parens&quot;</li>
+</ul>
+</div>
     
   </body>
 </html>

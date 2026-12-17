@@ -6,7 +6,6 @@ const commands = {
   async build() {
     return new Promise<void>(async (resolve, reject) => {
       const didBuild = await build().catch((err) => {
-        console.log("lala lalalaaa")
         reject(err);
       });
       

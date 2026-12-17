@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,69 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="base-route"><a href="#base-route" class="heading-anchor">Base Route</a></h1>
+<p>Test page for <code>baseRoute</code> configuration and internal link handling.</p>
+<h2 id="baseroute-config"><a href="#baseroute-config" class="heading-anchor">baseRoute Config</a></h2>
+<pre><code class="undefinedjson">{
+  &quot;baseRoute&quot;: &quot;/finally&quot;
+}
+</code></pre>
+<h2 id="what-baseroute-does"><a href="#what-baseroute-does" class="heading-anchor">What baseRoute Does</a></h2>
+<ol>
+<li><strong>Prefixes all routes</strong>: Every page URL gets <code>/finally</code> prefix</li>
+<li><strong>Rewrites internal <code>.md</code> links</strong>: Markdown links like <code>[Link](/page.md)</code> become <code>/finally/page</code></li>
+<li><strong>Single source of truth</strong>: Change baseRoute in config, all links adapt</li>
+</ol>
+<h2 id="this-fixture"><a href="#this-fixture" class="heading-anchor">This Fixture</a></h2>
+<ul>
+<li><code>baseRoute: &quot;/finally&quot;</code></li>
+<li>All internal links should resolve under <code>/finally/</code></li>
+</ul>
+<h2 id="internal-link-tests"><a href="#internal-link-tests" class="heading-anchor">Internal Link Tests</a></h2>
+<h3 id="root-relative-links-auto-prepended"><a href="#root-relative-links-auto-prepended" class="heading-anchor">Root-relative links (auto-prepended)</a></h3>
+<p><a href="/finally/">Home</a> → should navigate to <code>/finally/</code>
+<a href="/finally/guides/getting-started">Getting Started</a> → should navigate to <code>/finally/getting-started</code>
+<a href="/finally/markdown-rendering">Markdown Rendering</a> → should navigate to <code>/finally/markdown-rendering</code></p>
+<h3 id="relative-links"><a href="#relative-links" class="heading-anchor">Relative links</a></h3>
+<p><a href="/finally/config-basics">Config Basics</a> → should navigate to <code>/finally/config-basics</code>
+<a href="/finally/routing-sidebar">Routing</a> → should navigate to <code>/finally/routing-sidebar</code></p>
+<h3 id="external-links-not-modified"><a href="#external-links-not-modified" class="heading-anchor">External links (NOT modified)</a></h3>
+<p><a href="https://example.com">Example.com</a> → stays <code>https://example.com</code>
+<a href="https://github.com">GitHub</a> → stays <code>https://github.com</code></p>
+<h3 id="links-with-fragments"><a href="#links-with-fragments" class="heading-anchor">Links with fragments</a></h3>
+<p><a href="#headings">Section</a> → should navigate to <code>/finally/markdown-rendering#headings</code>
+<a href="/finally/routing-sidebar#slugification-rules">Other page#section</a> → <code>/finally/routing-sidebar#slugification-rules</code></p>
+<h3 id="links-with-query-params"><a href="#links-with-query-params" class="heading-anchor">Links with query params</a></h3>
+<p><a href="/finally/search?q=test">Search?q=test</a> → <code>/finally/search?q=test</code></p>
+<h2 id="link-interception"><a href="#link-interception" class="heading-anchor">Link Interception</a></h2>
+<p>In the built site:</p>
+<ul>
+<li>Internal links (non-HTTP) intercepted by SPA router</li>
+<li>No full page reload on navigation</li>
+<li>Intent-based preloading on hover/touch</li>
+<li>Browser back/forward works correctly</li>
+</ul>
+<h2 id="baseroute-with-trailing-slash"><a href="#baseroute-with-trailing-slash" class="heading-anchor">baseRoute with Trailing Slash</a></h2>
+<p>Config: <code>&quot;baseRoute&quot;: &quot;/docs/&quot;</code> (with trailing slash)</p>
+<p>Generated routes: <code>/docs/page</code> (normalized, no double slash)</p>
+<h2 id="baseroute---root"><a href="#baseroute---root" class="heading-anchor">baseRoute: &quot;/&quot; (root)</a></h2>
+<p>Config: <code>&quot;baseRoute&quot;: &quot;/&quot;</code></p>
+<p>Routes: <code>/page</code> (no extra prefix)</p>
+<h2 id="baseroute--empty"><a href="#baseroute--empty" class="heading-anchor">baseRoute: &quot;&quot; (empty)</a></h2>
+<p>Config: <code>&quot;baseRoute&quot;: &quot;&quot;</code></p>
+<p>Routes: <code>/page</code> (same as &quot;/&quot;)</p>
+<h2 id="testing-checklist"><a href="#testing-checklist" class="heading-anchor">Testing Checklist</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> All internal links have <code>/finally</code> prefix in generated HTML</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> External links unchanged</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Fragment links work</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Query param links work</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Client-side navigation works (no reload)</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Preloading works</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Browser history works</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Direct URL access works (SSG HTML exists)</li>
+</ul>
+</div>
     
   </body>
 </html>

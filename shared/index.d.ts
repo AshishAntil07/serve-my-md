@@ -42,6 +42,7 @@ export interface SearchWeightage {
 export type RouteTree = {
   label: string;
   children: RouteTree[] | null;
-  pathSegment: string;
+  path: string;
+  isIndex?: boolean;
   isGrouper?: boolean;
 };

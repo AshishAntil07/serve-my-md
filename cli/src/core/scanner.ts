@@ -9,20 +9,25 @@ import {
   slugify,
 } from "@/utils/index.js";
 
+/**
+ * this `prefixUrl` is not `state.finalConfig.baseRoute`, these are different. baseUrl is just the preluding cumulated path reaching up to the current file/folder.
+ */
 export async function getMarkdownFiles(
-  baseUrl: string,
+  prefixUrl: string,
   pairChildren?: RouteTree[],
 ): Promise<string[] | { routeTree: RouteTree[]; files: string[] }> {
   const state = appState.getState();
 
-  const files = await fs.readdir(baseUrl, { withFileTypes: true });
+  const files = await fs.readdir(prefixUrl, { withFileTypes: true });
   const routeTree = pairChildren || [];
 
   const promises = [];
   for (const file of files) {
-    const filePath = path.join(baseUrl, file.name);
+    const filePath = path.join(prefixUrl, file.name);
+    const relativePath = path.relative(state.options.directory, filePath);
+    
     if (
-      state.shouldIgnore(filePath.slice(state.options.directory.length)) ||
+      state.shouldIgnore(relativePath) ||
       filePath === state.finalConfig.publicPath
     )
       continue;
@@ -33,7 +38,7 @@ export async function getMarkdownFiles(
       const dirPair: RouteTree = {
         label: isGrouper ? file.name.slice(1, -1) : file.name,
         children: [],
-        pathSegment: file.name,
+        path: relativePath,
         isGrouper,
       };
       routeTree.push(dirPair);
@@ -44,7 +49,8 @@ export async function getMarkdownFiles(
       routeTree.push({
         label: file.name,
         children: null,
-        pathSegment: file.name,
+        isIndex: file.name === "index.md",
+        path: relativePath,
       });
       promises.push(Promise.resolve([filePath]));
     }
@@ -66,12 +72,13 @@ export async function getMarkdownFiles(
   return pairChildren ? filess : { routeTree, files: filess };
 }
 
+// getPath does the same thing, this diffes in a way that it doesn't prepend the baseRoute.
 export function getRouteFromPath(sourcePath: string): string {
   const pathSegments = sourcePath.split("/").filter((segment) => !!segment);
 
   const routeTree: RouteTree = {
     label: "dummy",
-    pathSegment: "",
+    path: "",
     children: [],
   };
 
@@ -80,8 +87,10 @@ export function getRouteFromPath(sourcePath: string): string {
   pathSegments.forEach((segment, i) => {
     currentNode.children!.push({
       label: segment,
-      pathSegment: segment,
+      path: pathSegments.slice(0, i+1).join("/"),
       children: i === pathSegments.length - 1 ? null : [],
+      isGrouper: segment.startsWith("(") && segment.endsWith(")"),
+      isIndex: segment === "index.md"
     });
     currentNode = currentNode.children![0];
   });
@@ -99,9 +108,7 @@ export function cleanNestedPaths(routeTree: RouteTree[]): void {
       route.label = trimIndexFromPath(route.label);
     }
     route.label = cleanName(route.label);
-    route.pathSegment = getPath(cleanName(route.pathSegment))
-      .slice((state.finalConfig.baseRoute || "/").length) // slicing cuz getpath returns baseroute prefixed and we don't want that in segments
-      .replaceAll("/", "");
+    route.path = getPath(route.path);
 
     if (route.children) {
       cleanNestedPaths(route.children);
@@ -118,32 +125,28 @@ export function cleanNestedPaths(routeTree: RouteTree[]): void {
 /**
  * if you want a full-fledged final output route/path string use `getRouteFromPath` instead.
  *
- * limitation of this one(cuz i forgot to mention and it costed me my good minutes) -
- * - can't replace an "index.md"
- * - includes a prefixed baseRoute(which is expected and is not a limitation but a characteristic)
- *
- *
- *
  * lemme sort the fk out fo this -
- * - it is doing full-fledged path parsing cuz it us used in one place(parseMD i believe) for that fucking purpose
+ * - it is doing full-fledged path parsing cuz it us used at places(parseMD and processLinkOpen) for that fucking purpose
  * - it is used for path segment parsing cuz
  *    - it's just good at replacing .md thingies
  *    - trims indices from paths(and segments if any)
  *    - filters wrapper segments from path.
  *    - slugifies the segments
+ *    - basically does everything for the pathification of the string/segment/whatever. can be used directly, and that's a todo.
  */
 export function getPath(filepath: string): string {
   const state = appState.getState();
 
-  let transformedPath = filepath
+  let transformedPath = (
+    state.finalConfig.trimIndexFromPath ? trimIndexFromPath(filepath) : filepath
+  ).replace(/\\/g, "/");
+
+  if (!transformedPath.startsWith("/")) transformedPath = "/" + transformedPath;
+
+  transformedPath = transformedPath
     .replace(state.options.directory, "")
-    .replace(/\\/g, "/")
     .replace(/\/index.md$/, "")
     .replace(/\.md$/, "");
-
-  if (state.finalConfig.trimIndexFromPath) {
-    transformedPath = trimIndexFromPath(transformedPath);
-  }
 
   return path.join(
     state.finalConfig.baseRoute || "/",

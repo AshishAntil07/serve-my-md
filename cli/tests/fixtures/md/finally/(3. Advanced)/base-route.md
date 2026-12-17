@@ -13,7 +13,7 @@ Test page for `baseRoute` configuration and internal link handling.
 ## What baseRoute Does
 
 1. **Prefixes all routes**: Every page URL gets `/finally` prefix
-2. **Auto-prepends internal links**: Markdown links like `[Link](/page)` become `/finally/page`
+2. **Rewrites internal `.md` links**: Markdown links like `[Link](/page.md)` become `/finally/page`
 3. **Single source of truth**: Change baseRoute in config, all links adapt
 
 ## This Fixture
@@ -25,14 +25,14 @@ Test page for `baseRoute` configuration and internal link handling.
 
 ### Root-relative links (auto-prepended)
 
-[Home](/index) → should navigate to `/finally/`
-[Getting Started](/getting-started) → should navigate to `/finally/getting-started`
-[Markdown Rendering](/markdown-rendering) → should navigate to `/finally/markdown-rendering`
+[Home](/index.md) → should navigate to `/finally/`
+[Getting Started](/guides/getting-started.md) → should navigate to `/finally/getting-started`
+[Markdown Rendering](</(2. Core Features)/markdown-rendering.md>) → should navigate to `/finally/markdown-rendering`
 
 ### Relative links
 
-[Config Basics](../config-basics) → should navigate to `/finally/config-basics`
-[Routing](./routing-sidebar) → should navigate to `/finally/routing-sidebar`
+[Config Basics](</(1. Getting Started)/config-basics.md>) → should navigate to `/finally/config-basics`
+[Routing](</(2. Core Features)/routing-sidebar.md>) → should navigate to `/finally/routing-sidebar`
 
 ### External links (NOT modified)
 
@@ -42,11 +42,11 @@ Test page for `baseRoute` configuration and internal link handling.
 ### Links with fragments
 
 [Section](#headings) → should navigate to `/finally/markdown-rendering#headings`
-[Other page#section](/routing-sidebar#slugification-rules) → `/finally/routing-sidebar#slugification-rules`
+[Other page#section](</(2. Core Features)/routing-sidebar.md#slugification-rules>) → `/finally/routing-sidebar#slugification-rules`
 
 ### Links with query params
 
-[Search?q=test](/search?q=test) → `/finally/search?q=test`
+[Search?q=test](</(3. Advanced)/search.md?q=test>) → `/finally/search?q=test`
 
 ## Link Interception
 

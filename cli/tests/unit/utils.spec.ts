@@ -1,7 +1,6 @@
-import { cleanName, makeRoutesOfNestedPaths, makeRoutesOfNestedPathsRaw, ogToHtml, slugify, trimIndexFromPath } from "@/utils/index.js";
-import { assert, describe, expect, test } from "vitest";
+import { cleanName, makeRoutesOfNestedPaths, ogToHtml, slugify, trimIndexFromPath } from "@/utils/index.js";
+import { describe, expect, test } from "vitest";
 import testcases from "../fixtures/cases/utils.unit.json" with { type: "json" };
-import { deepStrictEqual, strictEqual } from "assert";
 
 const tests = [
   {
@@ -23,10 +22,6 @@ const tests = [
   {
     cases: testcases.cleanName,
     func: cleanName
-  },
-  {
-    cases: testcases.makeRoutesOfNestedPathsRaw,
-    func: makeRoutesOfNestedPathsRaw
   }
 ];
 

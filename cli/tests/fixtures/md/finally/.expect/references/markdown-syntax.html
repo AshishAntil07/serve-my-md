@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,162 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="reference-markdown-syntax"><a href="#reference-markdown-syntax" class="heading-anchor">Reference: Markdown Syntax</a></h1>
+<p>Complete markdown syntax reference for serve-my-md.</p>
+<h2 id="headings"><a href="#headings" class="heading-anchor">Headings</a></h2>
+<pre><code class="undefinedmarkdown"># H1
+## H2
+### H3
+#### H4
+##### H5
+###### H6
+</code></pre>
+<h2 id="text-formatting"><a href="#text-formatting" class="heading-anchor">Text Formatting</a></h2>
+<table>
+<thead>
+<tr>
+<th>Syntax</th>
+<th>Example</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>**bold**</code></td>
+<td><strong>bold</strong></td>
+<td>Bold</td>
+</tr>
+<tr>
+<td><code>*italic*</code></td>
+<td><em>italic</em></td>
+<td>Italic</td>
+</tr>
+<tr>
+<td><code>***bold italic***</code></td>
+<td><em><strong>bold italic</strong></em></td>
+<td>Bold Italic</td>
+</tr>
+<tr>
+<td><code>~~strike~~</code></td>
+<td><s>strike</s></td>
+<td>Strikethrough</td>
+</tr>
+<tr>
+<td><code>`code`</code></td>
+<td><code>code</code></td>
+<td>Inline Code</td>
+</tr>
+</tbody>
+</table>
+<h2 id="lists"><a href="#lists" class="heading-anchor">Lists</a></h2>
+<h3 id="unordered"><a href="#unordered" class="heading-anchor">Unordered</a></h3>
+<pre><code class="undefinedmarkdown">- Item 1
+- Item 2
+  - Nested
+  - Nested
+- Item 3
+</code></pre>
+<h3 id="ordered"><a href="#ordered" class="heading-anchor">Ordered</a></h3>
+<pre><code class="undefinedmarkdown">1. First
+2. Second
+   1. Nested
+   2. Nested
+3. Third
+</code></pre>
+<h3 id="task-lists"><a href="#task-lists" class="heading-anchor">Task Lists</a></h3>
+<pre><code class="undefinedmarkdown">- [ ] Unchecked
+- [x] Checked
+</code></pre>
+<h2 id="blockquotes"><a href="#blockquotes" class="heading-anchor">Blockquotes</a></h2>
+<pre><code class="undefinedmarkdown">&gt; Quote
+&gt; Continued
+
+&gt; Nested
+&gt;&gt; Deeper
+</code></pre>
+<h2 id="code"><a href="#code" class="heading-anchor">Code</a></h2>
+<h3 id="inline"><a href="#inline" class="heading-anchor">Inline</a></h3>
+<p><code>`code`</code></p>
+<h3 id="blocks"><a href="#blocks" class="heading-anchor">Blocks</a></h3>
+<pre><code class="undefinedmarkdown">```javascript
+function hello() {
+  console.log(&quot;world&quot;);
+}
+```
+</code></pre>
+<h2 id="tables"><a href="#tables" class="heading-anchor">Tables</a></h2>
+<pre><code class="undefinedmarkdown">| Header 1 | Header 2 |
+|----------|----------|
+| Cell 1   | Cell 2   |
+| Cell 3   | Cell 4   |
+</code></pre>
+<h3 id="alignment"><a href="#alignment" class="heading-anchor">Alignment</a></h3>
+<pre><code class="undefinedmarkdown">| Left | Center | Right |
+|:-----|:------:|------:|
+| L    | C      | R     |
+</code></pre>
+<h2 id="links"><a href="#links" class="heading-anchor">Links</a></h2>
+<pre><code class="undefinedmarkdown">[Text](URL)
+[Text](URL &quot;Title&quot;)
+[Relative](/path)
+[Reference][ref]
+
+[ref]: URL &quot;Title&quot;
+</code></pre>
+<h2 id="images"><a href="#images" class="heading-anchor">Images</a></h2>
+<pre><code class="undefinedmarkdown">![Alt](URL)
+![Alt](URL &quot;Title&quot;)
+</code></pre>
+<h2 id="horizontal-rules"><a href="#horizontal-rules" class="heading-anchor">Horizontal Rules</a></h2>
+<pre><code class="undefinedmarkdown">---
+***
+___
+</code></pre>
+<h2 id="footnotes"><a href="#footnotes" class="heading-anchor">Footnotes</a></h2>
+<pre><code class="undefinedmarkdown">Text[^1].
+
+[^1]: Footnote content.
+</code></pre>
+<h2 id="html"><a href="#html" class="heading-anchor">HTML</a></h2>
+<p>Enabled via <code>markdownItOptions.html: true</code>:</p>
+<pre><code class="undefinedmarkdown">&lt;div class=&quot;custom&quot;&gt;HTML content&lt;/div&gt;
+
+&lt;details&gt;
+&lt;summary&gt;Summary&lt;/summary&gt;
+Details
+&lt;/details&gt;
+</code></pre>
+<h2 id="special-features"><a href="#special-features" class="heading-anchor">Special Features</a></h2>
+<h3 id="auto-links"><a href="#auto-links" class="heading-anchor">Auto-Links</a></h3>
+<pre><code class="undefinedmarkdown">https://example.com
+email@test.com
+</code></pre>
+<h3 id="escaping"><a href="#escaping" class="heading-anchor">Escaping</a></h3>
+<pre><code class="undefinedmarkdown">\*escaped\*
+\_escaped\_
+</code></pre>
+<h3 id="unicode"><a href="#unicode" class="heading-anchor">Unicode</a></h3>
+<pre><code class="undefinedmarkdown">🎉 🚀 中文 日本語 한국어
+</code></pre>
+<h2 id="unsupported-by-default"><a href="#unsupported-by-default" class="heading-anchor">Unsupported (by default)</a></h2>
+<ul>
+<li>Definition lists</li>
+<li>Abbreviations</li>
+<li>Sub/superscript (needs <code>typographer: true</code>)</li>
+<li>Smart punctuation (needs <code>typographer: true</code>)</li>
+<li>Emoji shortcodes (<code>:smile:</code>)</li>
+</ul>
+<h2 id="configurable-via-markdownitoptions"><a href="#configurable-via-markdownitoptions" class="heading-anchor">Configurable via markdownItOptions</a></h2>
+<pre><code class="undefinedjson">{
+  &quot;markdownItOptions&quot;: {
+    &quot;html&quot;: true,
+    &quot;breaks&quot;: true,
+    &quot;linkify&quot;: true,
+    &quot;typographer&quot;: false
+  }
+}
+</code></pre>
+</div>
     
   </body>
 </html>

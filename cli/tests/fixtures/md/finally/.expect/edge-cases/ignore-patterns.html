@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,99 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="edge-case-ignore-patterns"><a href="#edge-case-ignore-patterns" class="heading-anchor">Edge Case: Ignore Patterns</a></h1>
+<p>Test page for <code>.smmignore</code> edge cases and complex patterns.</p>
+<h2 id="this-pages-location"><a href="#this-pages-location" class="heading-anchor">This Page's Location</a></h2>
+<p><code>finally/edge-cases/ignore-patterns.md</code></p>
+<h2 id="ignore-patterns-in-this-fixture"><a href="#ignore-patterns-in-this-fixture" class="heading-anchor">Ignore Patterns in This Fixture</a></h2>
+<p>The root <code>.smmignore</code> contains comprehensive test patterns:</p>
+<pre><code class="undefinedtext"># Standard ignores
+/node_modules
+/.git
+/dist
+/.ss
+/.expect
+*.log
+.DS_Store
+Thumbs.db
+
+# Test-specific ignores
+/temp/**
+/drafts/**
+/private/**
+/internal/**
+
+# Test un-ignore (negation)
+!/private/keep-this.md
+!/drafts/public-draft.md
+
+# File patterns
+*.tmp
+*.bak
+*.swp
+*~
+.*.swp
+
+# Test output directories
+/coverage
+/.nyc_output
+/.vitest
+
+# Large assets
+/large-assets/**
+/node_modules/**
+
+# Special chars in paths
+/file with spaces/**
+/file-with-dashes/**
+/file_with_underscores/**
+/file(with)parens/**
+
+# Dot files
+/.hidden/**
+/.config/**
+
+# Complex globs
+/**/test-*/**
+/**/*-spec.md
+/**/*-test.md
+</code></pre>
+<h2 id="what-should-be-ignored"><a href="#what-should-be-ignored" class="heading-anchor">What Should Be Ignored</a></h2>
+<ul>
+<li>All <code>temp/</code> directory contents</li>
+<li>All <code>drafts/</code> contents EXCEPT <code>drafts/public-draft.md</code></li>
+<li>All <code>private/</code> contents EXCEPT <code>private/keep-this.md</code></li>
+<li>All <code>internal/</code> contents</li>
+<li>All <code>*.tmp</code>, <code>*.bak</code>, <code>*.swp</code> files</li>
+<li>All <code>coverage/</code>, <code>.nyc_output/</code>, <code>.vitest/</code> contents</li>
+<li>All <code>large-assets/</code> contents</li>
+<li>Files in directories with special chars</li>
+<li>All <code>.hidden/</code>, <code>.config/</code> contents</li>
+<li>Any <code>test-*</code> directories anywhere</li>
+<li>Any <code>*-spec.md</code> or <code>*-test.md</code> files anywhere</li>
+</ul>
+<h2 id="what-should-not-be-ignored"><a href="#what-should-not-be-ignored" class="heading-anchor">What Should NOT Be Ignored</a></h2>
+<ul>
+<li><code>drafts/public-draft.md</code> (explicitly un-ignored)</li>
+<li><code>private/keep-this.md</code> (explicitly un-ignored)</li>
+<li>This page (<code>edge-cases/ignore-patterns.md</code>)</li>
+<li>All other markdown files in fixture</li>
+</ul>
+<h2 id="publicpath-auto-ignore"><a href="#publicpath-auto-ignore" class="heading-anchor">publicPath Auto-Ignore</a></h2>
+<p><code>public/</code> directory is auto-ignored via config — not in <code>.smmignore</code>.</p>
+<h2 id="testing-checklist"><a href="#testing-checklist" class="heading-anchor">Testing Checklist</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Ignored directories don't appear in routes</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Negation works (un-ignored files appear)</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> File patterns work</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Complex globs work (<code>**/test-*/**</code>)</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Special chars in ignore patterns work</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Dot directories ignored</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> publicPath auto-ignored</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Order of patterns respected (last match wins)</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Comments and empty lines ignored</li>
+</ul>
+</div>
     
   </body>
 </html>

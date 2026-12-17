@@ -1,9 +1,11 @@
 import Sidebar from '@/components/Sidebar';
 import '@/article.css';
 import "prismjs/themes/prism-okaidia.css";
+import usePopulator from './hooks/usePopulator';
 
 function App({ children }: { children: React.ReactNode }) {
-
+  usePopulator();
+  
   return (
     <div className="flex flex-row min-h-screen w-full">
       <Sidebar />

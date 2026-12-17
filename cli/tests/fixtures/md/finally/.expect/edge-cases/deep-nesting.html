@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,90 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="edge-case-deep-nesting"><a href="#edge-case-deep-nesting" class="heading-anchor">Edge Case: Deep Nesting</a></h1>
+<p>Test page for deeply nested directory structures.</p>
+<h2 id="nesting-levels-tested"><a href="#nesting-levels-tested" class="heading-anchor">Nesting Levels Tested</a></h2>
+<p>The fixture creates directories up to 5 levels deep:</p>
+<pre><code>finally/
+├── edge-cases/
+│   └── deep-nesting.md          ← Level 2 (this file)
+└── nesting/
+    ├── level-1-01/
+    │   └── file-001.md          ← Level 3
+    ├── level-1-02/
+    │   ├── level-2-01/
+    │   │   └── file-001.md      ← Level 4
+    │   └── level-2-02/
+    │       └── level-3-01/
+    │           └── file-001.md  ← Level 5
+    └── level-1-03/
+        ├── level-2-01/
+        │   ├── level-3-01/
+        │   │   ├── level-4-01/
+        │   │   │   └── file-001.md  ← Level 6
+        │   │   └── level-3-02/
+        │       └── file-001.md      ← Level 5
+        └── level-2-02/
+            └── file-001.md          ← Level 4
+</code></pre>
+<h2 id="route-generation"><a href="#route-generation" class="heading-anchor">Route Generation</a></h2>
+<p>Each level adds a path segment (except groupers):</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Route</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nesting/level-1-01/file-001.md</code></td>
+<td><code>/nesting/level-1-01/file-001</code></td>
+</tr>
+<tr>
+<td><code>nesting/level-1-02/level-2-01/file-001.md</code></td>
+<td><code>/nesting/level-1-02/level-2-01/file-001</code></td>
+</tr>
+<tr>
+<td><code>nesting/level-1-02/level-2-02/level-3-01/file-001.md</code></td>
+<td><code>/nesting/level-1-02/level-2-02/level-3-01/file-001</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="sidebar-rendering"><a href="#sidebar-rendering" class="heading-anchor">Sidebar Rendering</a></h2>
+<p>Deep nesting creates multi-level collapsible sidebar:</p>
+<pre><code>▸ Nesting
+  ▸ Level 1 01
+    File 001
+  ▸ Level 1 02
+    ▸ Level 2 01
+      File 001
+    ▸ Level 2 02
+      ▸ Level 3 01
+        File 001
+</code></pre>
+<h2 id="breadcrumb-navigation"><a href="#breadcrumb-navigation" class="heading-anchor">Breadcrumb Navigation</a></h2>
+<p>Breadcrumbs show full path:
+<code>Home / Nesting / Level 1 02 / Level 2 01 / File 001</code></p>
+<h2 id="url-length"><a href="#url-length" class="heading-anchor">URL Length</a></h2>
+<p>Deep paths create long URLs — test browser/server limits:</p>
+<ul>
+<li>Typical limit: ~2000 chars</li>
+<li>This fixture: ~200-300 chars max (safe)</li>
+</ul>
+<h2 id="testing-checklist"><a href="#testing-checklist" class="heading-anchor">Testing Checklist</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> 5+ levels deep builds correctly</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Routes generated with all segments</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Sidebar renders all levels</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Breadcrumbs show full path</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Navigation works at all depths</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Search indexes deep pages</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Direct URL access works (SSG)</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Client-side navigation works</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> No stack overflow in route tree</li>
+</ul>
+</div>
     
   </body>
 </html>

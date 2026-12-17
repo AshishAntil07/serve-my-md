@@ -1,5 +1,10 @@
 import logger from "@/lib/logger.js";
-import type { BuildArgs, SharedState, Writer } from "@/types/index.js";
+import type {
+  BuildArgs,
+  RouteState,
+  SharedState,
+  Writer,
+} from "@/types/index.js";
 import type {
   Route,
   StaticMeta,
@@ -9,7 +14,6 @@ import type {
 import {
   FileOrDirectoryExists,
   makeRoutesOfNestedPaths,
-  makeRoutesOfNestedPathsRaw,
   optional,
 } from "@/utils/index.js";
 import { cp, mkdir, rm, writeFile } from "fs/promises";
@@ -17,7 +21,7 @@ import path from "path";
 import { parseMD } from "./processor.js";
 import { appState, routeState } from "@/lib/context.js";
 import { DIST_DIRNAME, distDir } from "@/constants.js";
-import { cleanNestedPaths, getMarkdownFiles } from "./scanner.js";
+import { cleanNestedPaths, getMarkdownFiles, getPath } from "./scanner.js";
 import { buildDistRoutesFromRouteTree, generateHtml } from "./template.js";
 
 export default async function build(): Promise<boolean> {
@@ -101,27 +105,29 @@ export async function buildSite(
 
   //? keep this thing above the parseMD thingy, cuz the parser NEEDS a routeState populated with data well before.
   routeState.setState({
-    files: files.map((file) =>
-      path.join(
-        state.finalConfig.baseRoute || "",
-        file.slice(options.directory.length),
-      ),
+    files: files.reduce(
+      (map, file) => {
+        const rawPath = file.slice(options.directory.length);
+        map[rawPath] = getPath(rawPath);
+
+        return map;
+      },
+      {} as RouteState["files"],
     ),
   });
-
-  const parsePromises: ReturnType<typeof parseMD>[] = [];
-  logger.log("Processing routes...");
-  for (const file of makeRoutesOfNestedPathsRaw(routeTree)) {
-    parsePromises.push(parseMD(path.join(options.directory, file)));
-  }
-
-  logger.log("parsed routes", "debug");
-
-  //? all operations on routeTree before this comment are when routeTree is still in its raw state, with pathSegments and labels as they were read from the filesystem.
-
+  
+  //? all operations on routeTree before this comment are when routeTree is still in its raw state, with paths and labels as they were read from the filesystem.
   cleanNestedPaths(routeTree);
 
   logger.log("cleaned routeTree", "debug");
+  
+  const parsePromises: ReturnType<typeof parseMD>[] = [];
+  logger.log("Processing routes...");
+  for (const file of files) {
+    parsePromises.push(parseMD(file));
+  }
+
+  logger.log("parsed routes", "debug");
 
   const { searchIndex, parsedRoutes } = (
     await Promise.all(parsePromises)
@@ -136,16 +142,15 @@ export async function buildSite(
 
   const groupedRoutes = Object.groupBy(parsedRoutes, (route) => route.path);
 
-  const routes = makeRoutesOfNestedPaths(routeTree).reduce((acc, pth) => {
-    const baseRoutedPath = path.join(state.finalConfig.baseRoute || "/", pth);
-
-    return [
+  const routes = makeRoutesOfNestedPaths(routeTree).reduce(
+    (acc, pth) => [
       ...acc,
-      ...(groupedRoutes[baseRoutedPath] ?? []).map((r) => ({
+      ...(groupedRoutes[pth] ?? []).map((r) => ({
         ...r,
       })), //? groupedRoutes[pth] is an array of a single route object.
-    ];
-  }, [] as Route[]);
+    ],
+    [] as Route[],
+  );
   for (let i = 0; i < routes.length; i++) {
     routes[i].next = routes[i + 1]?.path;
     routes[i].prev = routes[i - 1]?.path;
@@ -235,9 +240,9 @@ export async function buildSite(
   await buildDistRoutesFromRouteTree({
     routeTree,
     groupedRoutes,
-    distPath: targetDist,
+    baseRoutedDistPath: baseWritePath,
+    targetDistPath: targetDist,
     write,
-    baseRoute: state.finalConfig.baseRoute || "/",
   });
 
   return Promise.resolve(true);

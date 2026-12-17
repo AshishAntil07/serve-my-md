@@ -53,7 +53,7 @@ Test page for **markdown-it** rendering with all supported features.
 > **Bold in blockquote**
 > *Italic in blockquote*
 > `Code in blockquote`
-> [Link in blockquote](/test)
+> [Link in blockquote](/index.md)
 
 > Nested blockquote
 >> Deeper level
@@ -147,8 +147,8 @@ ___
 
 [External link](https://example.com)  
 [Link with title](https://example.com "Example Site")  
-[Internal link](/getting-started)  
-[Relative link](../other-page)  
+[Internal link](/guides/getting-started.md)  
+[Relative link](/guides/getting-started.md)  
 <https://autolink.com>  
 <email@example.com>
 

@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,67 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="edge-case-empty-files"><a href="#edge-case-empty-files" class="heading-anchor">Edge Case: Empty Files</a></h1>
+<p>Test page for empty and minimal markdown files.</p>
+<h2 id="empty-file"><a href="#empty-file" class="heading-anchor">Empty File</a></h2>
+<p>This file has minimal content to test edge cases.</p>
+<h2 id="only-whitespace"><a href="#only-whitespace" class="heading-anchor">Only Whitespace</a></h2>
+<h2 id="only-heading"><a href="#only-heading" class="heading-anchor">Only Heading</a></h2>
+<h1 id="only-heading"><a href="#only-heading" class="heading-anchor">Only Heading</a></h1>
+<h2 id="only-code-block"><a href="#only-code-block" class="heading-anchor">Only Code Block</a></h2>
+<pre><code>Just code
+</code></pre>
+<h2 id="only-horizontal-rule"><a href="#only-horizontal-rule" class="heading-anchor">Only Horizontal Rule</a></h2>
+<hr>
+<h2 id="only-link"><a href="#only-link" class="heading-anchor">Only Link</a></h2>
+<p><a href="/finally/">Link</a></p>
+<h2 id="only-image"><a href="#only-image" class="heading-anchor">Only Image</a></h2>
+<p><img src="/test.png" alt="Image" data-invalid-source="/test.png"></p>
+<h2 id="only-footnote"><a href="#only-footnote" class="heading-anchor">Only Footnote</a></h2>
+<p>Text<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup>.</p>
+<h2 id="only-task-list"><a href="#only-task-list" class="heading-anchor">Only Task List</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Task</li>
+</ul>
+<h2 id="only-table"><a href="#only-table" class="heading-anchor">Only Table</a></h2>
+<table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="only-blockquote"><a href="#only-blockquote" class="heading-anchor">Only Blockquote</a></h2>
+<blockquote>
+<p>Quote</p>
+</blockquote>
+<h2 id="only-html"><a href="#only-html" class="heading-anchor">Only HTML</a></h2>
+<div>HTML</div>
+<h2 id="only-list"><a href="#only-list" class="heading-anchor">Only List</a></h2>
+<ul>
+<li>Item</li>
+</ul>
+<h2 id="mixed-minimal"><a href="#mixed-minimal" class="heading-anchor">Mixed Minimal</a></h2>
+<h1 id=""><a href="#" class="heading-anchor"></a></h1>
+<p>Text</p>
+<hr>
+<p><a href="/finally/">Link</a></p>
+<p><code>code</code></p>
+<hr class="footnotes-sep">
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn1" class="footnote-item"><p>Footnote. <a href="#fnref1" class="footnote-backref">↩︎</a></p>
+</li>
+</ol>
+</section>
+</div>
     
   </body>
 </html>

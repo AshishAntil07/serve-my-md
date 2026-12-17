@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,265 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="feature-prism-highlighting"><a href="#feature-prism-highlighting" class="heading-anchor">Feature: Prism Highlighting</a></h1>
+<p>Test page for syntax highlighting with Prism.js.</p>
+<h2 id="supported-languages"><a href="#supported-languages" class="heading-anchor">Supported Languages</a></h2>
+<p>Prism.js auto-loads languages. Common ones tested:</p>
+<h3 id="javascript-typescript"><a href="#javascript-typescript" class="heading-anchor">JavaScript/TypeScript</a></h3>
+<pre><code class="undefinedjavascript">// Modern JS features
+const fetchData = async (url) =&gt; {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return response.json();
+};
+
+class DataProcessor {
+  #privateField = &quot;encapsulated&quot;;
+  
+  process(items) {
+    return items
+      .filter(item =&gt; item.active)
+      .map(({ id, name }) =&gt; ({ id, name: name.toUpperCase() }));
+  }
+}
+</code></pre>
+<pre><code class="undefinedtypescript">// TypeScript
+interface User {
+  id: number;
+  name: string;
+  email: string;
+  roles: (&quot;admin&quot; | &quot;user&quot; | &quot;guest&quot;)[];
+}
+
+function getAdmins(users: User[]): User[] {
+  return users.filter(u =&gt; u.roles.includes(&quot;admin&quot;));
+}
+</code></pre>
+<h3 id="python"><a href="#python" class="heading-anchor">Python</a></h3>
+<pre><code class="undefinedpython"># Python with type hints
+from typing import List, Optional
+from dataclasses import dataclass
+
+@dataclass
+class Config:
+    name: str
+    version: str
+    options: List[str] = None
+
+def parse_config(data: dict) -&gt; Config:
+    return Config(
+        name=data[&quot;name&quot;],
+        version=data.get(&quot;version&quot;, &quot;1.0.0&quot;),
+        options=data.get(&quot;options&quot;, [])
+    )
+</code></pre>
+<h3 id="rust"><a href="#rust" class="heading-anchor">Rust</a></h3>
+<pre><code class="undefinedrust">// Rust
+use std::collections::HashMap;
+
+fn fibonacci(n: u32) -&gt; u32 {
+    match n {
+        0 =&gt; 0,
+        1 =&gt; 1,
+        _ =&gt; fibonacci(n - 1) + fibonacci(n - 2),
+    }
+}
+
+fn main() {
+    let mut cache = HashMap::new();
+    for i in 0..20 {
+        cache.insert(i, fibonacci(i));
+    }
+    println!(&quot;{:?}&quot;, cache);
+}
+</code></pre>
+<h3 id="go"><a href="#go" class="heading-anchor">Go</a></h3>
+<pre><code class="undefinedgo">// Go
+package main
+
+import (
+	&quot;fmt&quot;
+	&quot;sync&quot;
+)
+
+func worker(id int, jobs &lt;-chan int, results chan&lt;- int, wg *sync.WaitGroup) {
+	defer wg.Done()
+	for j := range jobs {
+		results &lt;- j * 2
+	}
+}
+
+func main() {
+	jobs := make(chan int, 100)
+	results := make(chan int, 100)
+	var wg sync.WaitGroup
+
+	for w := 1; w &lt;= 3; w++ {
+		wg.Add(1)
+		go worker(w, jobs, results, &amp;wg)
+	}
+
+	for j := 1; j &lt;= 9; j++ {
+		jobs &lt;- j
+	}
+	close(jobs)
+
+	go func() {
+		wg.Wait()
+		close(results)
+	}()
+
+	for r := range results {
+		fmt.Println(r)
+	}
+}
+</code></pre>
+<h3 id="bash-shell"><a href="#bash-shell" class="heading-anchor">Bash/Shell</a></h3>
+<pre><code class="undefinedbash">#!/bin/bash
+# Build and deploy script
+
+set -euo pipefail
+
+echo &quot;Building project...&quot;
+npm run build
+
+echo &quot;Running tests...&quot;
+npm test
+
+echo &quot;Deploying to server...&quot;
+rsync -avz --delete dist/ user@server:/var/www/docs/
+
+echo &quot;Deployment complete!&quot;
+</code></pre>
+<h3 id="json"><a href="#json" class="heading-anchor">JSON</a></h3>
+<pre><code class="undefinedjson">{
+  &quot;name&quot;: &quot;serve-my-md&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;description&quot;: &quot;Static site generator from markdown&quot;,
+  &quot;scripts&quot;: {
+    &quot;build&quot;: &quot;tsup&quot;,
+    &quot;dev&quot;: &quot;tsup --watch&quot;,
+    &quot;test&quot;: &quot;vitest&quot;
+  },
+  &quot;dependencies&quot;: {
+    &quot;markdown-it&quot;: &quot;^14.0.0&quot;,
+    &quot;prismjs&quot;: &quot;^1.29.0&quot;
+  }
+}
+</code></pre>
+<h3 id="css"><a href="#css" class="heading-anchor">CSS</a></h3>
+<pre><code class="undefinedcss">/* CSS with custom properties */
+:root {
+  --color-primary: #0066cc;
+  --color-bg: #ffffff;
+  --spacing: 1rem;
+}
+
+.card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  padding: var(--spacing);
+  border-radius: 0.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0d1117;
+    --color-border: #30363d;
+  }
+}
+</code></pre>
+<h3 id="html"><a href="#html" class="heading-anchor">HTML</a></h3>
+<pre><code class="undefinedhtml">&lt;!-- HTML --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;title&gt;Test Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Hello World&lt;/h1&gt;
+    &lt;p&gt;This is HTML code block.&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h3 id="sql"><a href="#sql" class="heading-anchor">SQL</a></h3>
+<pre><code class="undefinedsql">-- SQL
+CREATE TABLE users (
+  id SERIAL PRIMARY KEY,
+  email VARCHAR(255) UNIQUE NOT NULL,
+  name VARCHAR(100) NOT NULL,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+INSERT INTO users (email, name) VALUES 
+  ('admin@example.com', 'Admin User'),
+  ('user@example.com', 'Regular User');
+
+SELECT * FROM users WHERE created_at &gt; '2024-01-01';
+</code></pre>
+<h3 id="yaml"><a href="#yaml" class="heading-anchor">YAML</a></h3>
+<pre><code class="undefinedyaml"># YAML
+version: &quot;3.8&quot;
+services:
+  web:
+    image: nginx:alpine
+    ports:
+      - &quot;80:80&quot;
+    volumes:
+      - ./dist:/usr/share/nginx/html
+    environment:
+      - NODE_ENV=production
+  api:
+    build: .
+    ports:
+      - &quot;3000:3000&quot;
+</code></pre>
+<h3 id="diff"><a href="#diff" class="heading-anchor">Diff</a></h3>
+<pre><code class="undefineddiff">- const oldValue = &quot;deprecated&quot;;
++ const newValue = &quot;improved&quot;;
+  
+  function process(data) {
+-   return data.map(transformOld);
++   return data.map(transformNew);
+  }
+</code></pre>
+<h2 id="auto-language-loading"><a href="#auto-language-loading" class="heading-anchor">Auto-Language Loading</a></h2>
+<p>Prism auto-loads languages not in core bundle. Test with less common:</p>
+<pre><code class="undefinedkotlin">// Kotlin
+fun main() {
+    val numbers = listOf(1, 2, 3, 4, 5)
+    val doubled = numbers.map { it * 2 }
+    println(doubled)
+}
+</code></pre>
+<pre><code class="undefinedswift">// Swift
+struct User {
+    let id: Int
+    let name: String
+}
+
+let users = [
+    User(id: 1, name: &quot;Alice&quot;),
+    User(id: 2, name: &quot;Bob&quot;)
+]
+
+users.forEach { print($0.name) }
+</code></pre>
+<h2 id="inline-code"><a href="#inline-code" class="heading-anchor">Inline Code</a></h2>
+<p>Inline <code>code</code> uses mono font and subtle highlighting.</p>
+<h2 id="testing-checklist"><a href="#testing-checklist" class="heading-anchor">Testing Checklist</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Common languages highlight correctly</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Auto-loading works for uncommon languages</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Line numbers not shown (by default)</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Code blocks copyable</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Inline code styled</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Theme adapts (light/dark)</li>
+</ul>
+</div>
     
   </body>
 </html>

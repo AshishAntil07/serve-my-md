@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,219 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="reference-config-options"><a href="#reference-config-options" class="heading-anchor">Reference: Config Options</a></h1>
+<p>Complete reference for all <code>smm.config.json</code> options.</p>
+<h2 id="root-options"><a href="#root-options" class="heading-anchor">Root Options</a></h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rootTitle</code></td>
+<td>string</td>
+<td>&quot;Serve My MD&quot;</td>
+<td>Document <code>&lt;title&gt;</code></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td>&quot;A simple markdown...&quot;</td>
+<td>Meta description</td>
+</tr>
+<tr>
+<td><code>markdownItOptions</code></td>
+<td>object</td>
+<td>(see below)</td>
+<td>markdown-it config</td>
+</tr>
+<tr>
+<td><code>baseRoute</code></td>
+<td>string</td>
+<td>&quot;/&quot;</td>
+<td>Route prefix</td>
+</tr>
+<tr>
+<td><code>outDir</code></td>
+<td>string</td>
+<td>&quot;dist&quot;</td>
+<td>Output directory</td>
+</tr>
+<tr>
+<td><code>publicPath</code></td>
+<td>string</td>
+<td>-</td>
+<td>Static assets dir</td>
+</tr>
+<tr>
+<td><code>defaultTheme</code></td>
+<td>string</td>
+<td>&quot;dark&quot;</td>
+<td>&quot;light&quot;|&quot;dark&quot;|&quot;auto&quot;</td>
+</tr>
+<tr>
+<td><code>favicon</code></td>
+<td>string</td>
+<td>&quot;&quot;</td>
+<td>Favicon path/URL</td>
+</tr>
+<tr>
+<td><code>logo</code></td>
+<td>string</td>
+<td>&quot;&quot;</td>
+<td>Logo path/URL</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>&quot;Serve My MD&quot;</td>
+<td>Brand name</td>
+</tr>
+<tr>
+<td><code>showNameWithLogo</code></td>
+<td>boolean</td>
+<td>true</td>
+<td>Show name with logo</td>
+</tr>
+<tr>
+<td><code>og</code></td>
+<td>object</td>
+<td>{}</td>
+<td>OpenGraph config</td>
+</tr>
+<tr>
+<td><code>sortRoutes</code></td>
+<td>boolean</td>
+<td>true</td>
+<td>Sort route tree</td>
+</tr>
+<tr>
+<td><code>trimIndexFromPath</code></td>
+<td>boolean</td>
+<td>false</td>
+<td>Strip numeric prefixes</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>string</td>
+<td>-</td>
+<td>Version string</td>
+</tr>
+<tr>
+<td><code>fonts</code></td>
+<td>object</td>
+<td>{}</td>
+<td>Font configuration</td>
+</tr>
+</tbody>
+</table>
+<h2 id="markdownitoptions-defaults"><a href="#markdownitoptions-defaults" class="heading-anchor">markdownItOptions Defaults</a></h2>
+<pre><code class="undefinedjson">{
+  &quot;html&quot;: true,
+  &quot;xhtmlOut&quot;: true,
+  &quot;breaks&quot;: true,
+  &quot;langPrefix&quot;: &quot;language-&quot;,
+  &quot;linkify&quot;: true,
+  &quot;typographer&quot;: false
+}
+</code></pre>
+<h3 id="option-details"><a href="#option-details" class="heading-anchor">Option Details</a></h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>html</code></td>
+<td>boolean</td>
+<td>true</td>
+<td>Enable raw HTML</td>
+</tr>
+<tr>
+<td><code>xhtmlOut</code></td>
+<td>boolean</td>
+<td>true</td>
+<td>XHTML self-closing tags</td>
+</tr>
+<tr>
+<td><code>breaks</code></td>
+<td>boolean</td>
+<td>true</td>
+<td>Single newline = <code>&lt;br&gt;</code></td>
+</tr>
+<tr>
+<td><code>langPrefix</code></td>
+<td>string</td>
+<td>&quot;language-&quot;</td>
+<td>Code block class prefix</td>
+</tr>
+<tr>
+<td><code>linkify</code></td>
+<td>boolean</td>
+<td>true</td>
+<td>Auto-detect URLs/emails</td>
+</tr>
+<tr>
+<td><code>typographer</code></td>
+<td>boolean</td>
+<td>false</td>
+<td>Smart punctuation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="fonts-object"><a href="#fonts-object" class="heading-anchor">fonts Object</a></h2>
+<pre><code class="undefinedjson">{
+  &quot;fonts&quot;: {
+    &quot;title&quot;: { &quot;name&quot;: &quot;Font&quot;, &quot;url&quot;: &quot;https://...&quot; },
+    &quot;body&quot;: { &quot;name&quot;: &quot;Font&quot;, &quot;url&quot;: &quot;https://...&quot; },
+    &quot;mono&quot;: { &quot;name&quot;: &quot;Font&quot;, &quot;url&quot;: &quot;https://...&quot; }
+  }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Font</th>
+<th>CSS Variable</th>
+<th>Used For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code></td>
+<td><code>--font-title</code></td>
+<td>Headings, logo</td>
+</tr>
+<tr>
+<td><code>body</code></td>
+<td><code>--font-body</code></td>
+<td>Paragraphs, UI</td>
+</tr>
+<tr>
+<td><code>mono</code></td>
+<td><code>--font-mono</code></td>
+<td>Code, pre</td>
+</tr>
+</tbody>
+</table>
+<p>Each font: <code>name</code> (required), <code>url</code> (optional, Google Fonts URL)</p>
+<h2 id="og-object"><a href="#og-object" class="heading-anchor">og Object</a></h2>
+<p>Full OpenGraph schema — see <a href="/finally/opengraph-config">OpenGraph Config</a>.</p>
+<h2 id="config-merging"><a href="#config-merging" class="heading-anchor">Config Merging</a></h2>
+<p>Your config merged over defaults — only specify overrides.</p>
+<h2 id="validation"><a href="#validation" class="heading-anchor">Validation</a></h2>
+<p>Future: Zod schema validation with <code>serve-my-md doctor</code>.</p>
+</div>
     
   </body>
 </html>

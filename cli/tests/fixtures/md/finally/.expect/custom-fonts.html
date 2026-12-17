@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,114 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="custom-fonts"><a href="#custom-fonts" class="heading-anchor">Custom Fonts</a></h1>
+<p>Test page for font configuration (title, body, mono).</p>
+<h2 id="font-config-schema"><a href="#font-config-schema" class="heading-anchor">Font Config Schema</a></h2>
+<pre><code class="undefinedjson">{
+  &quot;fonts&quot;: {
+    &quot;title&quot;: {
+      &quot;name&quot;: &quot;Font Name&quot;,
+      &quot;url&quot;: &quot;https://fonts.googleapis.com/css2?family=Font+Name:wght@400;700&amp;display=swap&quot;
+    },
+    &quot;body&quot;: {
+      &quot;name&quot;: &quot;Font Name&quot;,
+      &quot;url&quot;: &quot;https://fonts.googleapis.com/css2?family=Font+Name:ital,wght@0,400;1,400&amp;display=swap&quot;
+    },
+    &quot;mono&quot;: {
+      &quot;name&quot;: &quot;Font Name&quot;,
+      &quot;url&quot;: &quot;https://fonts.googleapis.com/css2?family=Font+Name:wght@400;700&amp;display=swap&quot;
+    }
+  }
+}
+</code></pre>
+<h2 id="this-fixtures-config"><a href="#this-fixtures-config" class="heading-anchor">This Fixture's Config</a></h2>
+<pre><code class="undefinedjson">{
+  &quot;fonts&quot;: {
+    &quot;title&quot;: {
+      &quot;name&quot;: &quot;Space Grotesk&quot;,
+      &quot;url&quot;: &quot;https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&amp;display=swap&quot;
+    },
+    &quot;body&quot;: {
+      &quot;name&quot;: &quot;DM Sans&quot;,
+      &quot;url&quot;: &quot;https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;1,400&amp;display=swap&quot;
+    },
+    &quot;mono&quot;: {
+      &quot;name&quot;: &quot;Fira Code&quot;,
+      &quot;url&quot;: &quot;https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&amp;display=swap&quot;
+    }
+  }
+}
+</code></pre>
+<h2 id="font-usage"><a href="#font-usage" class="heading-anchor">Font Usage</a></h2>
+<table>
+<thead>
+<tr>
+<th>Font</th>
+<th>CSS Variable</th>
+<th>Used For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Title</td>
+<td><code>--font-title</code></td>
+<td>Headings (h1-h6), logo text</td>
+</tr>
+<tr>
+<td>Body</td>
+<td><code>--font-body</code></td>
+<td>Paragraphs, lists, general text</td>
+</tr>
+<tr>
+<td>Mono</td>
+<td><code>--font-mono</code></td>
+<td>Code blocks, inline code, pre</td>
+</tr>
+</tbody>
+</table>
+<h2 id="google-fonts-url-format"><a href="#google-fonts-url-format" class="heading-anchor">Google Fonts URL Format</a></h2>
+<p>Required format for <code>url</code>:</p>
+<pre><code>https://fonts.googleapis.com/css2?family=Font+Name:wght@400;700&amp;display=swap
+</code></pre>
+<ul>
+<li>Use <code>+</code> for spaces in font name</li>
+<li>Specify weights: <code>wght@400;700</code> or range <code>wght@100..900</code></li>
+<li>Include <code>&amp;display=swap</code> for performance</li>
+</ul>
+<h2 id="testing-fonts"><a href="#testing-fonts" class="heading-anchor">Testing Fonts</a></h2>
+<h3 id="title-font-space-grotesk"><a href="#title-font-space-grotesk" class="heading-anchor">Title Font (Space Grotesk)</a></h3>
+<h1 id="heading-1---space-grotesk"><a href="#heading-1---space-grotesk" class="heading-anchor">Heading 1 - Space Grotesk</a></h1>
+<h2 id="heading-2---space-grotesk"><a href="#heading-2---space-grotesk" class="heading-anchor">Heading 2 - Space Grotesk</a></h2>
+<h3 id="heading-3---space-grotesk"><a href="#heading-3---space-grotesk" class="heading-anchor">Heading 3 - Space Grotesk</a></h3>
+<h3 id="body-font-dm-sans"><a href="#body-font-dm-sans" class="heading-anchor">Body Font (DM Sans)</a></h3>
+<p>This paragraph uses <strong>DM Sans</strong> for body text. It should be readable and clean for long-form content.</p>
+<p>The quick brown fox jumps over the lazy dog. This sentence contains every letter of the alphabet.</p>
+<h3 id="mono-font-fira-code"><a href="#mono-font-fira-code" class="heading-anchor">Mono Font (Fira Code)</a></h3>
+<p>Inline code: <code>const x = 42;</code></p>
+<p>Code block:</p>
+<pre><code class="undefinedjavascript">function hello() {
+  console.log(&quot;Hello, Fira Code!&quot;);
+  const ligatures = [&quot;=&gt;&quot;, &quot;!=&quot;, &quot;&gt;=&quot;, &quot;&lt;=&quot;, &quot;==&quot;, &quot;===&quot;];
+  return ligatures;
+}
+</code></pre>
+<h2 id="font-fallbacks"><a href="#font-fallbacks" class="heading-anchor">Font Fallbacks</a></h2>
+<p>If Google Fonts fails to load, system fallbacks apply:</p>
+<ul>
+<li>Title: <code>system-ui, sans-serif</code></li>
+<li>Body: <code>system-ui, serif</code></li>
+<li>Mono: <code>monospace</code></li>
+</ul>
+<h2 id="testing-checklist"><a href="#testing-checklist" class="heading-anchor">Testing Checklist</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Title font loads on headings</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Body font loads on paragraphs</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Mono font loads on code</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Font URLs injected in HTML <code>&lt;head&gt;</code></li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> <code>preconnect</code> hints for <a href="http://fonts.googleapis.com">fonts.googleapis.com</a></li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Fallback works when offline</li>
+</ul>
+</div>
     
   </body>
 </html>

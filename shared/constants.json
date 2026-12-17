@@ -1,7 +1,21 @@
 {
+  "_comment": "Every property in here starting with a `_comment` is for documentation purposes and serves no purpose whatsoever in the configuration or execution of the app.",
+
+  "_comment_static_temp_content_prefix": "This is a prefix which is put at the start of the static plain text in the built html. The web app then uses this to identify static content and replace root contents with dynamic components.",
   "STATIC_TEMP_CONTENT_PREFIX": "__smm_static_temp_content__",
+
+  "_comment_data_attributes": "These are the data attributes assigned to certain elements on certain conditions.",
   "DataAttributes": {
+    "_comment_data_invalid_source": "Assigned to images when the source(src) doesn't start with an http:// or https:// AND does not point to any file in the public directory. Contains the original source as value.",
     "DATA_INVALID_SOURCE": "data-invalid-source",
+
+    "_comment_data_invalid_reference": "Assigned to links(a tags) when the reference/href doesn't start with an http:// or https:// AND doesn't point to any markdown file. Contains the original href as value.",
     "DATA_INVALID_REFERENCE": "data-invalid-reference"
+  },
+
+  "_comment_data_attribute_descriptions": "Presentable descriptions for each data attribute, keyed by the corresponding DataAttributes key. Any {{placeholder}} in a description is replaced with the value assigned to that data attribute.",
+  "DataAttributeDescriptions": {
+    "DATA_INVALID_SOURCE": "Invalid image source! The image at `{{src}}` could not be found in the public directory. Make sure the path is correct or use a full http:// or https:// URL.",
+    "DATA_INVALID_REFERENCE": "Invalid reference to a document! Markdown file at `{{href}}` could not be found. Make sure the path is correct and the file exists."
   }
 }

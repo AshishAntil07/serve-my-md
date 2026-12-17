@@ -1,4 +1,4 @@
-import { StrictMode } from 'react';
+import { StrictMode, useState } from 'react';
 import ReactDOM from 'react-dom/client';
 import {
   Outlet,
@@ -14,59 +14,43 @@ import reportWebVitals from '@/reportWebVitals';
 import App from '@/App.tsx';
 import Handler from '@/components/Rendrer';
 import { SidebarProvider } from '@/components/ui/sidebar';
-import { pathsContext, routesCacheContext } from '@/contexts';
+import { pathsContext } from '@/contexts';
 import Fonts from '@/components/Fonts';
+import Orb from '@/components/Orb';
 import constants from '@shared/constants.json' with { type: 'json' };
-import RoutesCache from './lib/routesCache';
-import usePopulator from './hooks/usePopulator';
+import InvalidateStoreButton from './components/InvalidateStoreButton';
+import RoutesCacheProvider from './lib/RoutesCacheProvider';
 
 const STATIC_TEMP_CONTENT_PREFIX = constants.STATIC_TEMP_CONTENT_PREFIX;
 
 const rootRoute = createRootRoute({
   component: () => {
-    usePopulator();
-
     return (
-    <>
-      <routesCacheContext.Provider value={new RoutesCache()}>
-        <pathsContext.Provider value={[] as Array<RouteTree>}>
-          <SidebarProvider>
-            <App>
-              <Outlet />
-              <Fonts />
-            </App>
-          </SidebarProvider>
-        </pathsContext.Provider>
-      </routesCacheContext.Provider>
-      <TanStackRouterDevtools />
-    </>
-  )}
+      <>
+        <RoutesCacheProvider>
+          <pathsContext.Provider value={[] as Array<RouteTree>}>
+            <SidebarProvider>
+              <App>
+                <Outlet />
+                <Fonts />
+                <Orb />
+
+                {/* Only used by injected websocket script to reload data. Populator automatically fetches and populates store when cleared. */}
+                <InvalidateStoreButton />
+              </App>
+            </SidebarProvider>
+          </pathsContext.Provider>
+        </RoutesCacheProvider>
+        <TanStackRouterDevtools />
+      </>
+    );
+  }
 });
-
-// const routes: Array<AppRoute> = [];
-
-// out.routes.forEach((route, i) => {
-// });
-
-// make a context wth a defned tpe that works and stores all necessary data
-//
-// also make a component that puts the whole of page into loadng of some kind or that
-// provdes nfo that the data s currently loading so that the page can put skeletons
-// wherever needed. skeletons would be better in my opnon.
-//
-// also make sure the component accepts a functoni chlld that takes arguments
-// for that data
-//
-// maybe a hook to populate all of the data would be very helpful. central control
-// over all of stuff. and several other hooks for loadinig the data that's of nterest
-// for a sngle page.
 
 export const docsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/$',
-  component: () => (
-    <Handler />
-  )
+  component: () => <Handler />
 });
 // routes.push(docsRoute);
 

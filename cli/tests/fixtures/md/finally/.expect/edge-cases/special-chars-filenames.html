@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,233 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="edge-case-special-characters-in-filenames"><a href="#edge-case-special-characters-in-filenames" class="heading-anchor">Edge Case: Special Characters in Filenames</a></h1>
+<p>Test page for special characters in filenames and paths.</p>
+<h2 id="special-characters-tested-in-filenames"><a href="#special-characters-tested-in-filenames" class="heading-anchor">Special Characters Tested in Filenames</a></h2>
+<p>The fixture includes files with these characters in names:</p>
+<table>
+<thead>
+<tr>
+<th>Character</th>
+<th>Example Filename</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Space</td>
+<td><code>file with spaces.md</code></td>
+</tr>
+<tr>
+<td>Dash</td>
+<td><code>file-with-dashes.md</code></td>
+</tr>
+<tr>
+<td>Underscore</td>
+<td><code>file_with_underscores.md</code></td>
+</tr>
+<tr>
+<td>Dot</td>
+<td><code>file.with.dots.md</code></td>
+</tr>
+<tr>
+<td>Parentheses</td>
+<td><code>file(with)parens.md</code></td>
+</tr>
+<tr>
+<td>Brackets</td>
+<td><code>file[with]brackets.md</code></td>
+</tr>
+<tr>
+<td>Braces</td>
+<td><code>file{with}braces.md</code></td>
+</tr>
+<tr>
+<td>At sign</td>
+<td><code>file@with@at.md</code></td>
+</tr>
+<tr>
+<td>Hash</td>
+<td><code>file#with#hash.md</code></td>
+</tr>
+<tr>
+<td>Dollar</td>
+<td><code>file$with$dollar.md</code></td>
+</tr>
+<tr>
+<td>Percent</td>
+<td><code>file%with%percent.md</code></td>
+</tr>
+<tr>
+<td>Ampersand</td>
+<td><code>file&amp;with&amp;ampersand.md</code></td>
+</tr>
+<tr>
+<td>Plus</td>
+<td><code>file+with+plus.md</code></td>
+</tr>
+<tr>
+<td>Equals</td>
+<td><code>file=with=equals.md</code></td>
+</tr>
+<tr>
+<td>Tilde</td>
+<td><code>file~with~tilde.md</code></td>
+</tr>
+<tr>
+<td>Backtick</td>
+<td><code>file\</code>with`backtick.md`</td>
+</tr>
+<tr>
+<td>Single quote</td>
+<td><code>file'with'single.md</code></td>
+</tr>
+<tr>
+<td>Double quote</td>
+<td><code>file&quot;with&quot;double.md</code></td>
+</tr>
+<tr>
+<td>Semicolon</td>
+<td><code>file;with;semicolon.md</code></td>
+</tr>
+<tr>
+<td>Colon</td>
+<td><code>file:with:colon.md</code></td>
+</tr>
+<tr>
+<td>Comma</td>
+<td><code>file,with,comma.md</code></td>
+</tr>
+<tr>
+<td>Question</td>
+<td><code>file?with?question.md</code></td>
+</tr>
+<tr>
+<td>Exclamation</td>
+<td><code>file!with!exclaim.md</code></td>
+</tr>
+<tr>
+<td>Asterisk</td>
+<td><code>file*with*asterisk.md</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="slugification-rules"><a href="#slugification-rules" class="heading-anchor">Slugification Rules</a></h2>
+<p>All special characters are normalized in URLs:</p>
+<table>
+<thead>
+<tr>
+<th>Filename</th>
+<th>Route</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file with spaces.md</code></td>
+<td><code>/file-with-spaces</code></td>
+</tr>
+<tr>
+<td><code>file(with)parens.md</code></td>
+<td><code>/file-with-parens</code></td>
+</tr>
+<tr>
+<td><code>file[with]brackets.md</code></td>
+<td><code>/file-with-brackets</code></td>
+</tr>
+<tr>
+<td><code>file{with}braces.md</code></td>
+<td><code>/file-with-braces</code></td>
+</tr>
+<tr>
+<td><code>file@with@at.md</code></td>
+<td><code>/file-with-at</code></td>
+</tr>
+<tr>
+<td><code>file#with#hash.md</code></td>
+<td><code>/file-with-hash</code></td>
+</tr>
+<tr>
+<td><code>file$with$dollar.md</code></td>
+<td><code>/file-with-dollar</code></td>
+</tr>
+<tr>
+<td><code>file%with%percent.md</code></td>
+<td><code>/file-with-percent</code></td>
+</tr>
+<tr>
+<td><code>file&amp;with&amp;ampersand.md</code></td>
+<td><code>/file-with-ampersand</code></td>
+</tr>
+<tr>
+<td><code>file+with+plus.md</code></td>
+<td><code>/file-with-plus</code></td>
+</tr>
+<tr>
+<td><code>file=with=equals.md</code></td>
+<td><code>/file-with-equals</code></td>
+</tr>
+<tr>
+<td><code>file~with~tilde.md</code></td>
+<td><code>/file-with-tilde</code></td>
+</tr>
+<tr>
+<td><code>file\</code>with`backtick.md`</td>
+<td><code>/file-with-backtick</code></td>
+</tr>
+<tr>
+<td><code>file'with'single.md</code></td>
+<td><code>/file-with-single</code></td>
+</tr>
+<tr>
+<td><code>file&quot;with&quot;double.md</code></td>
+<td><code>/file-with-double</code></td>
+</tr>
+<tr>
+<td><code>file;with;semicolon.md</code></td>
+<td><code>/file-with-semicolon</code></td>
+</tr>
+<tr>
+<td><code>file:with:colon.md</code></td>
+<td><code>/file-with-colon</code></td>
+</tr>
+<tr>
+<td><code>file,with,comma.md</code></td>
+<td><code>/file-with-comma</code></td>
+</tr>
+<tr>
+<td><code>file?with?question.md</code></td>
+<td><code>/file-with-question</code></td>
+</tr>
+<tr>
+<td><code>file!with!exclaim.md</code></td>
+<td><code>/file-with-exclaim</code></td>
+</tr>
+<tr>
+<td><code>file*with*asterisk.md</code></td>
+<td><code>/file-with-asterisk</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="unicode-filenames"><a href="#unicode-filenames" class="heading-anchor">Unicode Filenames</a></h2>
+<p>Also tests Unicode in filenames:</p>
+<ul>
+<li><code>中文文件.md</code> → <code>/中文文件</code></li>
+<li><code>日本語ファイル.md</code> → <code>/日本語ファイル</code></li>
+<li><code>한국어파일.md</code> → <code>/한국어파일</code></li>
+<li><code>файл.md</code> → <code>/файл</code></li>
+<li><code>файл_с_пробелами.md</code> → <code>/файл_с_пробелами</code></li>
+</ul>
+<h2 id="testing-checklist"><a href="#testing-checklist" class="heading-anchor">Testing Checklist</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> All special char filenames build without error</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Routes generated correctly (slugified)</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Internal links to special-char files work</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Sidebar displays original filenames</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Breadcrumbs show slugified names</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Search indexes content correctly</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Unicode filenames work</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> No filesystem errors on any OS</li>
+</ul>
+</div>
     
   </body>
 </html>

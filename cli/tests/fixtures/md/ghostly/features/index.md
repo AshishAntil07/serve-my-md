@@ -1,6 +1,6 @@
 # features
 browse features:
-- [coffee](/features/coffee)
-- [tea](/features/tea)
-- [choorma](/features/choorma)
-- [ghee dudh](/features/ghee-dudh)
+- [coffee](/features/coffee.md)
+- [tea](/features/tea.md)
+- [choorma](/features/choorma.md)
+- [ghee dudh](/features/ghee-dudh.md)

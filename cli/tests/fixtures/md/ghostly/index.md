@@ -1,3 +1,3 @@
 # hello this is main md
 
-[features](/features)
+[features](/features/index.md)

@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,99 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="feature-task-lists"><a href="#feature-task-lists" class="heading-anchor">Feature: Task Lists</a></h1>
+<p>Test page for task list support (<code>markdown-it-task-lists</code>).</p>
+<h2 id="basic-task-lists"><a href="#basic-task-lists" class="heading-anchor">Basic Task Lists</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Unchecked task</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Completed task</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Another unchecked task</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Another completed task</li>
+</ul>
+<h2 id="nested-task-lists"><a href="#nested-task-lists" class="heading-anchor">Nested Task Lists</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Parent task
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Child task 1</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Child task 2 (done)</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Child task 3
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Grandchild task</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Grandchild done</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="mixed-with-regular-lists"><a href="#mixed-with-regular-lists" class="heading-anchor">Mixed with Regular Lists</a></h2>
+<ol class="contains-task-list">
+<li>Ordered item 1</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Task in ordered list</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Completed task in ordered list</li>
+<li>Regular item</li>
+</ol>
+<ul class="contains-task-list">
+<li>Regular bullet</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Task in bullet list</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Completed task</li>
+<li>Another bullet</li>
+</ul>
+<h2 id="task-lists-in-blockquotes"><a href="#task-lists-in-blockquotes" class="heading-anchor">Task Lists in Blockquotes</a></h2>
+<blockquote>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Quoted task</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Quoted completed</li>
+<li>Regular quoted item</li>
+</ul>
+</blockquote>
+<h2 id="task-lists-with-formatting"><a href="#task-lists-with-formatting" class="heading-anchor">Task Lists with Formatting</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> <strong>Bold task</strong> with <em>italic</em></li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> <code>Code</code> in task</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> <a href="https://example.com">Link</a> in task</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> <s>Strikethrough</s> task</li>
+</ul>
+<h2 id="task-lists-with-sub-items"><a href="#task-lists-with-sub-items" class="heading-anchor">Task Lists with Sub-items</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Main task
+<ul class="contains-task-list">
+<li>Sub-item (not a task)</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Sub-task
+<ul>
+<li>Detail</li>
+</ul>
+</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Completed sub-task</li>
+</ul>
+</li>
+</ul>
+<h2 id="html-output"><a href="#html-output" class="heading-anchor">HTML Output</a></h2>
+<p>Task lists render as:</p>
+<pre><code class="undefinedhtml">&lt;ul class=&quot;contains-task-list&quot;&gt;
+  &lt;li class=&quot;task-list-item&quot;&gt;
+    &lt;input type=&quot;checkbox&quot; disabled&gt;
+    &lt;label&gt;Task text&lt;/label&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;task-list-item&quot;&gt;
+    &lt;input type=&quot;checkbox&quot; disabled checked&gt;
+    &lt;label&gt;Completed task&lt;/label&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+<h2 id="interactive-note"><a href="#interactive-note" class="heading-anchor">Interactive Note</a></h2>
+<p>Checkboxes are <code>disabled</code> in static HTML — they show state but aren't interactive (no JS handler for checking).</p>
+<h2 id="testing-checklist"><a href="#testing-checklist" class="heading-anchor">Testing Checklist</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Basic checkboxes render</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Checked/unchecked states correct</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Nesting works</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Mixed with regular lists</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> In blockquotes</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> With formatting (bold, italic, code, links)</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> HTML classes present for styling</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Checkboxes disabled (static)</li>
+</ul>
+</div>
     
   </body>
 </html>

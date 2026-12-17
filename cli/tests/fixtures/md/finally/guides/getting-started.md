@@ -41,8 +41,8 @@ mkdir guides
 cat > guides/index.md << 'EOF'
 # Guides
 
-- [Installation](/guides/installation)
-- [Usage](/guides/usage)
+- [Installation](/guides/installation.md)
+- [Usage](/guides/usage.md)
 EOF
 
 cat > guides/installation.md << 'EOF'
@@ -91,6 +91,6 @@ my-docs/
 
 ## Next Steps
 
-- [Configuration Guide](/configuration)
-- [Deployment Guide](/deployment)
-- [CLI Reference](/cli-commands)
+- [Configuration Guide](/guides/configuration.md)
+- [Deployment Guide](/guides/deployment.md)
+- [CLI Reference](/api/cli-commands.md)

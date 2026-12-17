@@ -1,6 +1,7 @@
 import type { Route } from "@shared/index";
 
 export default class RoutesCache {
+  public readonly debugId = Math.random().toString(36);
   private cache: Map<Route['path'], Route> = new Map();
   private routes: Array<Route['path']> = [];
   private static maxSize: number = 5;

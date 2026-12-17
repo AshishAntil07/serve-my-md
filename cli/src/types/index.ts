@@ -47,11 +47,12 @@ export interface UtilState {
 
 export type SharedState = CommandState & UtilState;
 
+//TODO: make files a map of raw urls to slugified urls
 export type RouteState = {
   /**
-   * markdown files raw absolute urls
+   * raw paths(relative to project root) mapped to final output paths
    */
-  files: string[];
+  files: {[key: string]: string};
 }
 
 export type Writer = (filePath: string, content: string, contentType: string) => Promise<void>;

@@ -6,13 +6,13 @@ Test page for mixed markdown features in complex combinations.
 
 ### Heading with Formatting
 
-# **Bold** *Italic* `Code` [Link](/test) Heading
+# **Bold** *Italic* `Code` [Link](/index.md) Heading
 
 ### Blockquote with Everything
 
 > # Heading in Quote
 > 
-> **Bold** and *italic* and `code` and [link](/test)
+> **Bold** and *italic* and `code` and [link](/index.md)
 > 
 > - List item 1
 > - [ ] Task in quote
@@ -33,7 +33,7 @@ Test page for mixed markdown features in complex combinations.
 ### List with Complex Items
 
 1. **Ordered** with *formatting* and `code`
-   - Nested bullet with [link](/test)
+   - Nested bullet with [link](/index.md)
    - [ ] Task in ordered list
    - [x] Done task
    
@@ -53,7 +53,7 @@ Test page for mixed markdown features in complex combinations.
 | **Bold** | `**text**` | **text** |
 | *Italic* | `*text*` | *text* |
 | `Code` | `` `code` `` | `code` |
-| [Link](/test) | `[text](/url)` | [text](/url) |
+| [Link](/index.md) | `[text](/url.md)` | [text](/url.md) |
 | ![Img](/x.png) | `![alt](/url)` | ![alt](/url) |
 | ~~Strike~~ | `~~text~~` | ~~text~~ |
 | Footnote[^tfn] | `[^1]` | [^1] |
@@ -78,7 +78,7 @@ Test page for mixed markdown features in complex combinations.
 This **works** because `markdownItOptions.html: true`.
 
 - List item
-- [Link](/test)
+- [Link](/index.md)
 
 ```javascript
 // Code inside HTML div
@@ -108,7 +108,7 @@ Paragraph with footnote[^p1].
 ### Task Lists with Rich Content
 
 - [ ] **Bold** task with *italic*
-- [x] `Code` task with [link](/test)
+- [x] `Code` task with [link](/index.md)
 - [ ] Task with footnote[^taskfn]
 - [x] ~~Done~~ task
 

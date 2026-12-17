@@ -42,7 +42,7 @@ This page tests that the build handles Unicode in:
 
 ## Internal Links with Unicode
 
-[Link to Unicode page](/unicode-filenames) (this page)
+[Link to Unicode page](/edge-cases/unicode-filenames.md) (this page)
 
 ## Search Test
 

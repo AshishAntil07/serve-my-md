@@ -2,8 +2,6 @@
  * All these are pure functions with no side effects or dependency.
  */
 
-
-
 import fs from "fs/promises";
 import type { OpenGraph } from "@/types/og.js";
 import type { RouteTree } from "@shared/index.js";
@@ -49,10 +47,27 @@ function* identifierGenerator() {
   }
 }
 
+export function getTitleFromPath(filepath: string) {
+  return (
+    cleanName(
+      trimIndexFromPath(filepath.slice(filepath.lastIndexOf("/") + 1)),
+    ) ||
+    trimIndexFromPath(
+      filepath.slice(
+        filepath.slice(0, filepath.lastIndexOf("/") - 1).lastIndexOf("/") + 1,
+        filepath.lastIndexOf("/"),
+      ),
+    )
+  );
+}
+
 /**
  * Doesn't respect .smmignore
  */
-export async function traverseRecursive(directory: string, callback: (filePath: string) => Promise<void>) {
+export async function traverseRecursive(
+  directory: string,
+  callback: (filePath: string) => Promise<void>,
+) {
   const entries = await fs.readdir(directory, { withFileTypes: true });
 
   for (const entry of entries) {
@@ -65,10 +80,13 @@ export async function traverseRecursive(directory: string, callback: (filePath: 
   }
 }
 
-export async function promiseAll<T, U>(arr: Array<T>, callback: (item: T, index?: number) => Promise<U>): Promise<Array<U>> {
-  const promises: Array<Promise<U>> = [], n = arr.length;
-  for (let i = 0; i < n; i++)
-    promises.push(callback(arr[i], i));
+export async function promiseAll<T, U>(
+  arr: Array<T>,
+  callback: (item: T, index?: number) => Promise<U>,
+): Promise<Array<U>> {
+  const promises: Array<Promise<U>> = [],
+    n = arr.length;
+  for (let i = 0; i < n; i++) promises.push(callback(arr[i], i));
   return Promise.all(promises);
 }
 
@@ -88,13 +106,14 @@ export function optional(prop: string, val: any) {
 export function slugify(filepath: string) {
   return filepath
     .toLowerCase()
+    .replaceAll("%20", "-") // it is early up  here so that the % in map doesn't fuck up
     .split("")
     .map((c) => {
       if (".,;\"'\\:<>`?!#%".includes(c)) return "";
       if (c === " " || c === "_") return "-";
       return c;
     })
-    .join("").replaceAll("%20", "-");
+    .join("");
 }
 
 export function slugifyText(text: string) {
@@ -120,41 +139,11 @@ export async function FileOrDirectoryExists(
   }
 }
 
-export function makeRoutesOfNestedPaths(
-  nestedPaths: RouteTree[],
-  prefix: string = "/",
-): string[] {
-  return nestedPaths.reduce((acc, { pathSegment, children, isGrouper }) => {
+export function makeRoutesOfNestedPaths(nestedPaths: RouteTree[]): string[] {
+  return nestedPaths.reduce((acc, { path, children }) => {
     return [
       ...acc,
-      ...(isGrouper || !children ? [] : [prefix + pathSegment]),
-      ...(children
-        ? makeRoutesOfNestedPaths(
-            children,
-            prefix + (!isGrouper ? pathSegment + "/" : ""),
-          )
-        : isGrouper
-          ? []
-          : [prefix + pathSegment]),
-    ];
-  }, [] as string[]);
-}
-
-/**
- * Only useful for getting accurate paths of markdown files as is, but **before** cleaning the nestedPaths.
- *
- * If you wanna get a clean path resembling final route, use the function without "Raw" postfix.
- */
-export function makeRoutesOfNestedPathsRaw(
-  nestedPaths: RouteTree[],
-  prefix: string = "/",
-): string[] {
-  return nestedPaths.reduce((acc, { pathSegment, children }) => {
-    return [
-      ...acc,
-      ...(children
-        ? makeRoutesOfNestedPathsRaw(children, prefix + pathSegment + "/")
-        : [prefix + pathSegment]),
+      ...(children ? makeRoutesOfNestedPaths(children) : [path])
     ];
   }, [] as string[]);
 }
@@ -163,7 +152,7 @@ export function cacheBoundary<T, U>(factory: (param: U) => T) {
   let state: T | null = null;
   return (param: U) => {
     if (state) return state;
-    else return state = factory(param);
+    else return (state = factory(param));
   };
 }
 

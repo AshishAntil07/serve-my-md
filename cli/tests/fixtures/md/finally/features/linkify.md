@@ -49,7 +49,7 @@ These are markdown links, not auto-detected:
 
 [Explicit link](https://example.com)  
 [Link with title](https://example.com "Tooltip")  
-[Internal link](/getting-started)
+[Internal link](/guides/getting-started.md)
 
 ## Linkify + Markdown Links
 

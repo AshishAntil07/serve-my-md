@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,111 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="public-assets"><a href="#public-assets" class="heading-anchor">Public Assets</a></h1>
+<p>Test page for <code>publicPath</code> configuration and static asset handling.</p>
+<h2 id="publicpath-config"><a href="#publicpath-config" class="heading-anchor">publicPath Config</a></h2>
+<pre><code class="undefinedjson">{
+  &quot;publicPath&quot;: &quot;public&quot;
+}
+</code></pre>
+<h2 id="behavior"><a href="#behavior" class="heading-anchor">Behavior</a></h2>
+<p>When <code>publicPath</code> is set:</p>
+<ol>
+<li><strong>Auto-copy</strong>: Directory contents copied to web app's <code>public/</code> before Vite build</li>
+<li><strong>Auto-ignore</strong>: Directory excluded from markdown scanning (no need in <code>.smmignore</code>)</li>
+<li><strong>Accessible at root</strong>: Files served at <code>/filename.ext</code> from site root</li>
+</ol>
+<h2 id="this-fixtures-public--directory"><a href="#this-fixtures-public--directory" class="heading-anchor">This Fixture's public/ Directory</a></h2>
+<pre><code>finally/
+├── public/
+│   ├── og-default.png
+│   ├── og-wide.png
+│   ├── favicon.ico
+│   ├── logo.svg
+│   ├── demo.mp4
+│   ├── podcast.mp3
+│   └── custom.css
+├── smm.config.json
+└── ...
+</code></pre>
+<h2 id="asset-access"><a href="#asset-access" class="heading-anchor">Asset Access</a></h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>URL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>og-default.png</code></td>
+<td><code>/og-default.png</code></td>
+</tr>
+<tr>
+<td><code>favicon.ico</code></td>
+<td><code>/favicon.ico</code></td>
+</tr>
+<tr>
+<td><code>logo.svg</code></td>
+<td><code>/logo.svg</code></td>
+</tr>
+<tr>
+<td><code>custom.css</code></td>
+<td><code>/custom.css</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="in-markdown"><a href="#in-markdown" class="heading-anchor">In Markdown</a></h2>
+<p>Reference public assets with root-relative paths:</p>
+<pre><code class="undefinedmarkdown">![OG Image](/og-default.png)
+
+[Download PDF](/document.pdf)
+
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/custom.css&quot;&gt;
+</code></pre>
+<h2 id="in-config"><a href="#in-config" class="heading-anchor">In Config</a></h2>
+<p>Config references (favicon, logo, OG images) also use root-relative paths:</p>
+<pre><code class="undefinedjson">{
+  &quot;favicon&quot;: &quot;/favicon.ico&quot;,
+  &quot;logo&quot;: &quot;/logo.svg&quot;,
+  &quot;og&quot;: {
+    &quot;images&quot;: [{ &quot;image&quot;: &quot;/og-default.png&quot; }]
+  }
+}
+</code></pre>
+<h2 id="auto-exclude-verification"><a href="#auto-exclude-verification" class="heading-anchor">Auto-Exclude Verification</a></h2>
+<p>The <code>public/</code> directory should <strong>NOT</strong> appear in:</p>
+<ul>
+<li>Route tree</li>
+<li>Generated pages</li>
+<li>Search index</li>
+</ul>
+<h2 id="subdirectories-in-public-"><a href="#subdirectories-in-public-" class="heading-anchor">Subdirectories in public/</a></h2>
+<pre><code>public/
+  images/
+    photo.jpg
+  fonts/
+    custom.woff2
+  docs/
+    guide.pdf
+</code></pre>
+<p>Accessible at:</p>
+<ul>
+<li><code>/images/photo.jpg</code></li>
+<li><code>/fonts/custom.woff2</code></li>
+<li><code>/docs/guide.pdf</code></li>
+</ul>
+<h2 id="testing-checklist"><a href="#testing-checklist" class="heading-anchor">Testing Checklist</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> <code>public/</code> files copied to build output</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> <code>public/</code> NOT scanned as markdown routes</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Assets accessible at root-relative URLs</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Config references resolve correctly</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Subdirectories work</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Binary files (images, fonts) served correctly</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> No <code>.smmignore</code> entry needed for <code>public/</code></li>
+</ul>
+</div>
     
   </body>
 </html>

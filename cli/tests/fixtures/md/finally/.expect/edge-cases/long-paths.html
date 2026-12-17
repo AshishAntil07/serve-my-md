@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,70 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="edge-case-long-paths"><a href="#edge-case-long-paths" class="heading-anchor">Edge Case: Long Paths</a></h1>
+<p>Test page for deeply nested paths and long filenames.</p>
+<h2 id="deep-nesting-test"><a href="#deep-nesting-test" class="heading-anchor">Deep Nesting Test</a></h2>
+<p>This file is at: <code>finally/edge-cases/long-paths.md</code></p>
+<p>But the fixture also tests deeper nesting through directory structure.</p>
+<h2 id="long-filename-test"><a href="#long-filename-test" class="heading-anchor">Long Filename Test</a></h2>
+<p>The fixture includes files with very long names to test:</p>
+<ul>
+<li>Filesystem limits (255 chars typical)</li>
+<li>URL length limits</li>
+<li>Sidebar truncation</li>
+<li>Breadcrumb display</li>
+</ul>
+<h2 id="very-long-heading-test"><a href="#very-long-heading-test" class="heading-anchor">Very Long Heading Test</a></h2>
+<h3 id="this-is-a-very-long-heading-that-tests-how-the-system-handles-extremely-long-heading-text-that-might-cause-layout-issues-or-truncation-in-the-sidebar-or-breadcrumbs"><a href="#this-is-a-very-long-heading-that-tests-how-the-system-handles-extremely-long-heading-text-that-might-cause-layout-issues-or-truncation-in-the-sidebar-or-breadcrumbs" class="heading-anchor">This Is A Very Long Heading That Tests How The System Handles Extremely Long Heading Text That Might Cause Layout Issues Or Truncation In The Sidebar Or Breadcrumbs</a></h3>
+<p>Content under long heading.</p>
+<h2 id="very-long-paragraph"><a href="#very-long-paragraph" class="heading-anchor">Very Long Paragraph</a></h2>
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+<h2 id="long-code-lines"><a href="#long-code-lines" class="heading-anchor">Long Code Lines</a></h2>
+<pre><code class="undefinedjavascript">// This is a very long line of code that extends far beyond the typical 80-100 character limit to test horizontal scrolling and wrapping behavior in code blocks across different themes and viewport sizes
+const veryLongVariableNameThatDescribesExactlyWhatThisVariableDoesInGreatDetail = &quot;This is a very long string value that also tests how the code block handles long content without breaking layout&quot;;
+</code></pre>
+<h2 id="long-table"><a href="#long-table" class="heading-anchor">Long Table</a></h2>
+<table>
+<thead>
+<tr>
+<th>Very Long Column Header That Tests Width Handling</th>
+<th>Another Very Long Column Header For Testing</th>
+<th>Third Column With Extremely Long Header Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Short</td>
+<td>Short</td>
+<td>Short</td>
+</tr>
+<tr>
+<td>This is a very long cell content that tests wrapping</td>
+<td>Also long content for testing</td>
+<td>More long content</td>
+</tr>
+<tr>
+<td>Medium length content here</td>
+<td>Medium</td>
+<td>Medium length</td>
+</tr>
+</tbody>
+</table>
+<h2 id="long-url-links"><a href="#long-url-links" class="heading-anchor">Long URL Links</a></h2>
+<p><a href="https://example.com/very/long/path/that/goes/on/and/on/with/many/segments/to/test/url/handling/in/the/system/and/make/sure/it/works/correctly/even/with/very/long/urls/that/might/be/used/in/documentation">Very Long URL</a></p>
+<h2 id="testing-checklist"><a href="#testing-checklist" class="heading-anchor">Testing Checklist</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Deep nesting (5+ levels) works</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Long filenames (200+ chars) work</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Long headings don't break sidebar</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Long paragraphs wrap correctly</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Long code lines scroll horizontally</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Long table cells wrap</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Long URLs in links work</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Breadcrumb truncation works</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Search handles long content</li>
+</ul>
+</div>
     
   </body>
 </html>

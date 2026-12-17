@@ -5,7 +5,7 @@ export default defineConfig({
   format: ["esm"],
   external: ["ws", "mime-types"],
   splitting: false,
-  sourcemap: false,
+  sourcemap: true,
   platform: "node",
   target: "node22",
   dts: false,

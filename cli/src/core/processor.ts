@@ -1,18 +1,15 @@
 import { appState, routeState } from "@/lib/context.js";
 import {
   cacheBoundary,
-  cleanName,
   getIdentifier,
+  getTitleFromPath,
   slugifyText,
   traverseRecursive,
-  trimIndexFromPath,
 } from "@/utils/index.js";
 import type { SearchIndexPage, Route } from "@shared/index.js";
 import constants from "@shared/constants.json" with { type: "json" };
 import Token from "markdown-it/lib/token.mjs";
-import { getPath, getRouteFromPath } from "./scanner.js";
 import fs from "fs/promises";
-import path from "path";
 
 const DataAttributes = constants.DataAttributes;
 
@@ -20,23 +17,15 @@ export async function parseMD(
   filepath: string,
 ): Promise<{ searchIndex: SearchIndexPage; route: Route }> {
   const state = appState.getState();
+  const rState = routeState.getState();
 
-  const path = getPath(filepath);
+  const path = rState.files[filepath.slice(state.options.directory.length)];
 
   const tokens = state.mdParser.parse(await fs.readFile(filepath, "utf-8"), {});
 
   const { tokens: processedTokens, searchIndex } = await processTokens(tokens, {
     searchIndex: {
-      title:
-        cleanName(
-          trimIndexFromPath(filepath.slice(filepath.lastIndexOf("/") + 1)),
-        ) ||
-        trimIndexFromPath(
-          filepath.slice(
-            filepath.slice(0, filepath.lastIndexOf("/") - 1).lastIndexOf("/") + 1,
-            filepath.lastIndexOf("/"),
-          ),
-        ),
+      title: getTitleFromPath(filepath),
       route: path,
       sections: [
         {
@@ -221,23 +210,25 @@ function processLinkOpen(token: Token, _: ProcessorState) {
   const hrefAttr = token.attrGet("href");
   const rState = routeState.getState();
 
-  if (
-    hrefAttr &&
-    hrefAttr.endsWith(".md") &&
-    !hrefAttr.startsWith("http://") &&
-    !hrefAttr.startsWith("https://")
-  ) {
-    const pathname = hrefAttr.split(/[?#]/)[0];
-    const toSearch = pathname.replaceAll("%20", " ");
-    if (!rState.files.includes(toSearch)) {
-      token.attrPush([DataAttributes.DATA_INVALID_REFERENCE, pathname]);
-      console.log(toSearch);
-      console.log(rState.files);
-    }
+  if (!hrefAttr) return;
 
-    const newHref =
-      getRouteFromPath(pathname) + hrefAttr.slice(pathname.length);
-    token.attrSet("href", newHref);
+  const pathname = hrefAttr.split(/[?#]/)[0];
+
+  if (
+    pathname.endsWith(".md") &&
+    !hrefAttr.startsWith("http://") &&
+    !hrefAttr.startsWith("https://") &&
+    !hrefAttr.startsWith("//")
+  ) {
+    const toSearch = pathname.replaceAll("%20", " ");
+
+    if (!(toSearch in rState.files)) {
+      token.attrPush([DataAttributes.DATA_INVALID_REFERENCE, pathname]);
+      token.attrSet("href", "#");
+    } else {
+      const newHref = rState.files[toSearch] + hrefAttr.slice(pathname.length);
+      token.attrSet("href", newHref);
+    }
   }
 }
 

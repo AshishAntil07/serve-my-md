@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,61 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="feature-markdown-it-options"><a href="#feature-markdown-it-options" class="heading-anchor">Feature: Markdown-It Options</a></h1>
+<p>Test page for <code>markdownItOptions</code> configuration.</p>
+<h2 id="default-options"><a href="#default-options" class="heading-anchor">Default Options</a></h2>
+<pre><code class="undefinedjson">{
+  &quot;markdownItOptions&quot;: {
+    &quot;html&quot;: true,
+    &quot;xhtmlOut&quot;: true,
+    &quot;breaks&quot;: true,
+    &quot;langPrefix&quot;: &quot;language-&quot;,
+    &quot;linkify&quot;: true,
+    &quot;typographer&quot;: false
+  }
+}
+</code></pre>
+<h2 id="option-details"><a href="#option-details" class="heading-anchor">Option Details</a></h2>
+<h3 id="html-true"><a href="#html-true" class="heading-anchor">html: true</a></h3>
+<p>Allows raw HTML in markdown:</p>
+<div class="custom-alert">
+  <strong>Custom HTML!</strong> This div is rendered as HTML.
+</div>
+<h3 id="xhtmlout-true"><a href="#xhtmlout-true" class="heading-anchor">xhtmlOut: true</a></h3>
+<p>Self-closing tags use XHTML style: <code>&lt;br /&gt;</code> instead of <code>&lt;br&gt;</code></p>
+<h3 id="breaks-true"><a href="#breaks-true" class="heading-anchor">breaks: true</a></h3>
+<p>Single newlines become <code>&lt;br /&gt;</code>:
+Line one
+Line two (separated by single newline)</p>
+<h3 id="langprefix-language-"><a href="#langprefix-language-" class="heading-anchor">langPrefix: &quot;language-&quot;</a></h3>
+<p>Code blocks get <code>class=&quot;language-{lang}&quot;</code> for Prism.js highlighting.</p>
+<h3 id="linkify-true"><a href="#linkify-true" class="heading-anchor">linkify: true</a></h3>
+<p>Auto-detects URLs and emails:</p>
+<p><a href="https://example.com">https://example.com</a><br>
+email@test.com<br>
+<a href="http://www.example.com">www.example.com</a></p>
+<h3 id="typographer-false"><a href="#typographer-false" class="heading-anchor">typographer: false</a></h3>
+<p>Smart punctuation disabled (would convert quotes, dashes, ellipsis).</p>
+<h2 id="custom-options-test"><a href="#custom-options-test" class="heading-anchor">Custom Options Test</a></h2>
+<p>You can override any markdown-it option:</p>
+<pre><code class="undefinedjson">{
+  &quot;markdownItOptions&quot;: {
+    &quot;html&quot;: false,
+    &quot;breaks&quot;: false,
+    &quot;typographer&quot;: true
+  }
+}
+</code></pre>
+<h2 id="testing-checklist"><a href="#testing-checklist" class="heading-anchor">Testing Checklist</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> HTML renders when <code>html: true</code></li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> HTML escaped when <code>html: false</code></li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Line breaks work with <code>breaks: true</code></li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Linkify detects URLs/emails</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Lang prefix applied to code blocks</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> XHTML output for self-closing tags</li>
+</ul>
+</div>
     
   </body>
 </html>

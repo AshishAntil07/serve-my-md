@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,116 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="index-pages"><a href="#index-pages" class="heading-anchor">Index Pages</a></h1>
+<p>Test page for <code>index.md</code> behavior as landing pages.</p>
+<h2 id="indexmd-rules"><a href="#indexmd-rules" class="heading-anchor"><a href="http://index.md">index.md</a> Rules</a></h2>
+<h3 id="root-indexmd"><a href="#root-indexmd" class="heading-anchor">Root <a href="http://index.md">index.md</a></a></h3>
+<pre><code class="undefinedtext">docs/
+  index.md        → /
+</code></pre>
+<h3 id="directory-indexmd"><a href="#directory-indexmd" class="heading-anchor">Directory <a href="http://index.md">index.md</a></a></h3>
+<pre><code class="undefinedtext">docs/
+  guides/
+    index.md      → /guides
+    setup.md      → /guides/setup
+</code></pre>
+<h3 id="grouper---no-indexmd"><a href="#grouper---no-indexmd" class="heading-anchor">Grouper - NO <a href="http://index.md">index.md</a></a></h3>
+<pre><code class="undefinedtext">docs/
+  (Reference)/
+    api.md        → /api
+    # index.md NOT ALLOWED in grouper
+</code></pre>
+<h2 id="collapsible-vs-leaf"><a href="#collapsible-vs-leaf" class="heading-anchor">Collapsible vs Leaf</a></h2>
+<h3 id="collapsible-directory-has-children-+-indexmd"><a href="#collapsible-directory-has-children-+-indexmd" class="heading-anchor">Collapsible Directory (has children + <a href="http://index.md">index.md</a>)</a></h3>
+<pre><code class="undefinedtext">docs/
+  guides/
+    index.md      ← Landing page
+    setup.md      ← Child page
+    advanced.md   ← Child page
+</code></pre>
+<p><strong>Sidebar:</strong> Collapsible &quot;Guides&quot; with clickable &quot;Guides&quot; landing page</p>
+<h3 id="leaf-directory-only-indexmd-no-other-files"><a href="#leaf-directory-only-indexmd-no-other-files" class="heading-anchor">Leaf Directory (only <a href="http://index.md">index.md</a>, no other files)</a></h3>
+<pre><code class="undefinedtext">docs/
+  about/
+    index.md      ← Only file
+</code></pre>
+<p><strong>Sidebar:</strong> Non-collapsible &quot;About&quot; (leaf node, no children to show)</p>
+<h2 id="internal-mapping"><a href="#internal-mapping" class="heading-anchor">Internal Mapping</a></h2>
+<p>In the route tree, <code>index.md</code> maps to <code>&quot;&quot;</code> (empty string):</p>
+<pre><code class="undefinedjson">{
+  &quot;label&quot;: &quot;index.md&quot;,
+  &quot;pathSegment&quot;: &quot;index.md&quot;,
+  &quot;children&quot;: null
+}
+</code></pre>
+<p>Becomes route with <code>path: &quot;&quot;</code> at that level.</p>
+<h2 id="indexmd-with-trimindexfrompath"><a href="#indexmd-with-trimindexfrompath" class="heading-anchor"><a href="http://index.md">index.md</a> with trimIndexFromPath</a></h2>
+<pre><code class="undefinedtext">docs/
+  1. Introduction.md    → /introduction
+  guides/
+    1. Overview.md      → /guides/overview
+    index.md            → /guides
+</code></pre>
+<p>The numeric prefix is stripped from the <strong>file</strong>, not from the directory route.</p>
+<h2 id="test-cases"><a href="#test-cases" class="heading-anchor">Test Cases</a></h2>
+<h3 id="case-1-root-only-indexmd"><a href="#case-1-root-only-indexmd" class="heading-anchor">Case 1: Root only <a href="http://index.md">index.md</a></a></h3>
+<pre><code class="undefinedtext">docs/
+  index.md
+</code></pre>
+<p>Routes: <code>/</code></p>
+<h3 id="case-2-nested-indexmd"><a href="#case-2-nested-indexmd" class="heading-anchor">Case 2: Nested <a href="http://index.md">index.md</a></a></h3>
+<pre><code class="undefinedtext">docs/
+  index.md
+  guides/
+    index.md
+    setup.md
+  api/
+    v1.md
+</code></pre>
+<p>Routes:</p>
+<ul>
+<li><code>/</code></li>
+<li><code>/guides</code></li>
+<li><code>/guides/setup</code></li>
+<li><code>/api/v1</code></li>
+</ul>
+<h3 id="case-3-grouper-with-files-no-index"><a href="#case-3-grouper-with-files-no-index" class="heading-anchor">Case 3: Grouper with files (no index)</a></h3>
+<pre><code class="undefinedtext">docs/
+  (Reference)/
+    api.md
+    cli.md
+</code></pre>
+<p>Routes:</p>
+<ul>
+<li><code>/api</code></li>
+<li><code>/cli</code></li>
+</ul>
+<h3 id="case-4-mixed-regular-+-grouper"><a href="#case-4-mixed-regular-+-grouper" class="heading-anchor">Case 4: Mixed regular + grouper</a></h3>
+<pre><code class="undefinedtext">docs/
+  index.md
+  1. Getting Started.md
+  guides/
+    index.md
+    setup.md
+  (Reference)/
+    api.md
+</code></pre>
+<p>Routes:</p>
+<ul>
+<li><code>/</code></li>
+<li><code>/getting-started</code></li>
+<li><code>/guides</code></li>
+<li><code>/guides/setup</code></li>
+<li><code>/api</code></li>
+</ul>
+<p>Sidebar order:</p>
+<ol>
+<li>Home (<a href="http://index.md">index.md</a>)</li>
+<li>Getting Started</li>
+<li>Guides (collapsible)</li>
+<li>Reference (grouper)</li>
+</ol>
+</div>
     
   </body>
 </html>

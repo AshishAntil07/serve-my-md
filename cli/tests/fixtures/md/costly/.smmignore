@@ -1,3 +1,3 @@
-/dist
-/.expect
-/.ss
+dist
+.expect
+.ss

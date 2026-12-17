@@ -6,12 +6,12 @@ Test page for circular internal link detection.
 
 ### Self-Reference
 
-[Link to this page](/circular-links) — links to itself.
+[Link to this page](/edge-cases/circular-links.md) — links to itself.
 
 ### Two-Page Cycle
 
-- [Page A](/circular-links-a) (if exists)
-- [Page B](/circular-links-b) (if exists)
+- [Page A](/edge-cases/circular-links-a.md) (if exists)
+- [Page B](/edge-cases/circular-links-b.md) (if exists)
 
 Page A links to Page B, Page B links to Page A.
 
@@ -35,14 +35,14 @@ Currently, serve-my-md:
 
 ### Valid Internal Links
 
-[Home](/index)  
-[Getting Started](/getting-started)  
-[Markdown Rendering](/markdown-rendering)
+[Home](/index.md)  
+[Getting Started](/guides/getting-started.md)  
+[Markdown Rendering](</(2. Core Features)/markdown-rendering.md>)
 
 ### Invalid Internal Links (should be flagged)
 
-[Non-existent](/this-page-does-not-exist)  
-[Also missing](/another-missing-page)
+[Non-existent](/this-page-does-not-exist.md)  
+[Also missing](/another-missing-page.md)
 
 ### External Links (always valid)
 
@@ -51,8 +51,8 @@ Currently, serve-my-md:
 
 ### Relative Links
 
-[Parent](../index)  
-[Sibling](./unicode-filenames)
+[Parent](/index.md)  
+[Sibling](/edge-cases/unicode-filenames.md)
 
 ## Marked Invalid Links
 

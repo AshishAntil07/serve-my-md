@@ -1,9 +1,9 @@
-import { routesCacheContext } from '@/contexts';
 import Api from '@/lib/api';
 import { getIdentifier } from '@/lib/utils';
 import { useBaseStore } from '@/store/base.store';
 import { useLocation } from '@tanstack/react-router';
 import { useContext, useEffect } from 'react';
+import { routesCacheContext } from '@/contexts';
 
 export default function usePopulator() {
   const pathname = useLocation({
@@ -13,6 +13,8 @@ export default function usePopulator() {
   });
   const routesCache = useContext(routesCacheContext);
   const store = useBaseStore();
+
+  console.log(routesCache.debugId);
 
   useEffect(() => {
     if (!store.meta)
@@ -34,7 +36,7 @@ export default function usePopulator() {
         if (!searchIndex) return;
 
         store.setSearchIndex(searchIndex);
-      })
+      });
 
     if (!store.routeTree)
       Api.fetchRouteTree().then((routeTree) => {
@@ -61,5 +63,5 @@ export default function usePopulator() {
   useEffect(() => {
     if (routesCache.has(pathname))
       store.setCurrentRoute(routesCache.get(pathname)!);
-  }, [routesCache, pathname, store.setCurrentRoute]);
+  }, [routesCache, pathname, store.setCurrentRoute, store.currentRoute]);
 }

@@ -4,6 +4,6 @@ Regular directory `guides/` — collapsible in sidebar, included in URL.
 
 ## Pages
 
-- [Getting Started](/finally/guides/getting-started)
-- [Configuration](/finally/guides/configuration)
-- [Deployment](/finally/guides/deployment)
+- [Getting Started](/guides/getting-started.md)
+- [Configuration](/guides/configuration.md)
+- [Deployment](/guides/deployment.md)

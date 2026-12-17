@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,39 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="getting-started"><a href="#getting-started" class="heading-anchor">Getting Started</a></h1>
+<p>This grouper directory <code>(1. Getting Started)</code> demonstrates <strong>grouper</strong> functionality:</p>
+<ul>
+<li>Grouper directories are wrapped in parentheses: <code>(Name)</code></li>
+<li>They appear as labeled sections in the sidebar (not collapsible)</li>
+<li>They are <strong>excluded from URL pathnames</strong> - files inside sit at parent level</li>
+<li>They <strong>cannot contain <a href="http://index.md">index.md</a></strong></li>
+<li>They can be ordered with numeric prefixes: <code>(1. Name)</code></li>
+</ul>
+<h2 id="pages-in-this-grouper"><a href="#pages-in-this-grouper" class="heading-anchor">Pages in this Grouper</a></h2>
+<ul>
+<li><a href="/finally/installation">Installation</a></li>
+<li><a href="/finally/quick-start">Quick Start</a></li>
+<li><a href="/finally/config-basics">Configuration Basics</a></li>
+</ul>
+<h2 id="grouper-behavior-tests"><a href="#grouper-behavior-tests" class="heading-anchor">Grouper Behavior Tests</a></h2>
+<h3 id="url-path-test"><a href="#url-path-test" class="heading-anchor">URL Path Test</a></h3>
+<p>All files in this grouper should have URLs like:</p>
+<ul>
+<li><code>/finally/installation</code> (NOT <code>/finally/getting-started/installation</code>)</li>
+<li><code>/finally/quick-start</code></li>
+<li><code>/finally/config-basics</code></li>
+</ul>
+<h3 id="sidebar-rendering-test"><a href="#sidebar-rendering-test" class="heading-anchor">Sidebar Rendering Test</a></h3>
+<p>In the sidebar, this should render as:</p>
+<pre><code>Getting Started          ← Grouper label (not a link, not collapsible)
+  Installation
+  Quick Start
+  Configuration Basics
+</code></pre>
+<h3 id="ordering-test"><a href="#ordering-test" class="heading-anchor">Ordering Test</a></h3>
+<p>Groupers sort <strong>after</strong> all regular files/directories at the same level, ordered by their numeric prefix.</p>
+</div>
     
   </body>
 </html>

@@ -2,4 +2,4 @@
 
 The Exotic Electronics, delivering everywhere - from Nigeria to Nihon.
 
-- [Goalie Laptops](/costly/Electronic%20Items/Laptop.md)
+- [Goalie Laptops](</Electronic Items/Laptop.md>)

@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,161 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="reference-ignore-patterns"><a href="#reference-ignore-patterns" class="heading-anchor">Reference: Ignore Patterns</a></h1>
+<p>Complete reference for <code>.smmignore</code> syntax and behavior.</p>
+<h2 id="file-location"><a href="#file-location" class="heading-anchor">File Location</a></h2>
+<p>Place <code>.smmignore</code> at docs root (same level as <code>smm.config.json</code>).</p>
+<h2 id="syntax"><a href="#syntax" class="heading-anchor">Syntax</a></h2>
+<ul>
+<li><strong>Glob patterns</strong> — similar to <code>.gitignore</code></li>
+<li><strong>Line-by-line</strong> — each line is a pattern</li>
+<li><strong>Top-to-bottom</strong> — last match wins</li>
+<li><strong>Comments</strong> — lines starting with <code>#</code></li>
+<li><strong>Empty lines</strong> — ignored</li>
+<li><strong>Negation</strong> — <code>!</code> prefix to un-ignore</li>
+</ul>
+<h2 id="pattern-types"><a href="#pattern-types" class="heading-anchor">Pattern Types</a></h2>
+<h3 id="directory-patterns"><a href="#directory-patterns" class="heading-anchor">Directory Patterns</a></h3>
+<pre><code class="undefinedtext">drafts/**           # All files in drafts/
+private/**          # All files in private/
+node_modules/**     # Standard ignore
+</code></pre>
+<h3 id="file-patterns"><a href="#file-patterns" class="heading-anchor">File Patterns</a></h3>
+<pre><code class="undefinedtext">*.tmp               # All .tmp files
+*.log               # All .log files
+*.bak               # All .bak files
+</code></pre>
+<h3 id="specific-files"><a href="#specific-files" class="heading-anchor">Specific Files</a></h3>
+<pre><code class="undefinedtext">secret.md           # Exact file
+config.local.json   # Exact file
+</code></pre>
+<h3 id="negation-un-ignore"><a href="#negation-un-ignore" class="heading-anchor">Negation (Un-ignore)</a></h3>
+<pre><code class="undefinedtext">drafts/**           # Ignore all drafts
+!drafts/public.md   # But keep drafts/public.md
+</code></pre>
+<h2 id="evaluation-order"><a href="#evaluation-order" class="heading-anchor">Evaluation Order</a></h2>
+<p>Patterns evaluated <strong>top-to-bottom</strong>, <strong>last match wins</strong>:</p>
+<pre><code class="undefinedtext"># This works:
+*.md                # Ignore all .md
+!important.md       # But keep important.md
+
+# This doesn't work (wrong order):
+!important.md       # Un-ignore (no effect yet)
+*.md                # Ignore all .md (wins)
+</code></pre>
+<h2 id="special-cases"><a href="#special-cases" class="heading-anchor">Special Cases</a></h2>
+<h3 id="publicpath-auto-ignore"><a href="#publicpath-auto-ignore" class="heading-anchor">publicPath Auto-Ignore</a></h3>
+<p>If <code>publicPath</code> set in config, that directory <strong>automatically ignored</strong> — no need in <code>.smmignore</code>.</p>
+<pre><code class="undefinedjson">{
+  &quot;publicPath&quot;: &quot;public&quot;
+}
+</code></pre>
+<pre><code class="undefinedtext"># Not needed:
+# public/**
+</code></pre>
+<h3 id="absolute-vs-relative"><a href="#absolute-vs-relative" class="heading-anchor">Absolute vs Relative</a></h3>
+<p>Patterns matched against <strong>relative paths</strong> from docs root:</p>
+<pre><code class="undefinedtext"># These are equivalent (relative to docs root):
+drafts/notes.md
+./drafts/notes.md
+</code></pre>
+<h3 id="path-separators"><a href="#path-separators" class="heading-anchor">Path Separators</a></h3>
+<p>Use forward slashes <code>/</code> — works cross-platform.</p>
+<h2 id="common-patterns"><a href="#common-patterns" class="heading-anchor">Common Patterns</a></h2>
+<pre><code class="undefinedtext"># Node/Build
+node_modules/**
+dist/**
+build/**
+*.log
+
+# IDE/OS
+.vscode/**
+.idea/**
+.DS_Store
+Thumbs.db
+
+# Temp/Backup
+*.tmp
+*.bak
+*.swp
+*~
+.*.swp
+
+# Drafts/Private
+drafts/**
+private/**
+internal/**
+
+# Test output
+coverage/**
+.nyc_output/**
+.vitest/**
+
+# Config secrets
+*.local.json
+*.secret.*
+</code></pre>
+<h2 id="testing-ignore-patterns"><a href="#testing-ignore-patterns" class="heading-anchor">Testing Ignore Patterns</a></h2>
+<p>Build and check routes:</p>
+<pre><code class="undefinedbash">serve-my-md build -d ./docs
+# Check docs/dist/ for missing routes
+</code></pre>
+<p>Or inspect route tree in <code>.generated/paths.json</code>.</p>
+<h2 id="debugging"><a href="#debugging" class="heading-anchor">Debugging</a></h2>
+<p>Enable debug logging:</p>
+<pre><code class="undefinedbash">DEBUG=* serve-my-md build -d ./docs
+</code></pre>
+<p>Shows ignored files during scan.</p>
+<h2 id="edge-cases"><a href="#edge-cases" class="heading-anchor">Edge Cases</a></h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Matches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>foo</code></td>
+<td>File/dir named <code>foo</code> anywhere</td>
+</tr>
+<tr>
+<td><code>foo/</code></td>
+<td>Directory <code>foo</code> anywhere</td>
+</tr>
+<tr>
+<td><code>/foo</code></td>
+<td>File/dir <code>foo</code> at root only</td>
+</tr>
+<tr>
+<td><code>foo/*</code></td>
+<td>Direct children of <code>foo/</code></td>
+</tr>
+<tr>
+<td><code>foo/**</code></td>
+<td>All descendants of <code>foo/</code></td>
+</tr>
+<tr>
+<td><code>**/foo</code></td>
+<td>File/dir <code>foo</code> anywhere</td>
+</tr>
+<tr>
+<td><code>**/foo/**</code></td>
+<td>All descendants of any <code>foo/</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="testing-checklist"><a href="#testing-checklist" class="heading-anchor">Testing Checklist</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Basic glob patterns work</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Negation works (order-dependent)</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Comments ignored</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Empty lines ignored</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> publicPath auto-ignored</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Cross-platform paths work</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Last-match-wins behavior</li>
+</ul>
+</div>
     
   </body>
 </html>

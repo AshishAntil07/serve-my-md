@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,79 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="guide-getting-started"><a href="#guide-getting-started" class="heading-anchor">Guide: Getting Started</a></h1>
+<p>A comprehensive getting started guide.</p>
+<h2 id="prerequisites"><a href="#prerequisites" class="heading-anchor">Prerequisites</a></h2>
+<ul>
+<li>Node.js 18+</li>
+<li>npm/pnpm/yarn</li>
+<li>Git</li>
+</ul>
+<h2 id="installation"><a href="#installation" class="heading-anchor">Installation</a></h2>
+<h3 id="global-install"><a href="#global-install" class="heading-anchor">Global Install</a></h3>
+<pre><code class="undefinedbash">npm i -g serve-my-md
+</code></pre>
+<h3 id="local-install-recommended"><a href="#local-install-recommended" class="heading-anchor">Local Install (Recommended)</a></h3>
+<pre><code class="undefinedbash">npm i -D serve-my-md
+npx serve-my-md --directory ./docs
+</code></pre>
+<h2 id="create-your-first-docs"><a href="#create-your-first-docs" class="heading-anchor">Create Your First Docs</a></h2>
+<pre><code class="undefinedbash">mkdir my-docs
+cd my-docs
+
+# Create index.md
+cat &gt; index.md &lt;&lt; 'EOF'
+# Welcome
+
+This is my documentation site!
+EOF
+
+# Create a guide
+mkdir guides
+cat &gt; guides/index.md &lt;&lt; 'EOF'
+# Guides
+
+- [Installation](/guides/installation.md)
+- [Usage](/guides/usage.md)
+EOF
+
+cat &gt; guides/installation.md &lt;&lt; 'EOF'
+# Installation Guide
+
+Follow these steps to install.
+EOF
+</code></pre>
+<h2 id="run-development-server"><a href="#run-development-server" class="heading-anchor">Run Development Server</a></h2>
+<pre><code class="undefinedbash">serve-my-md --directory ./my-docs --interactive
+</code></pre>
+<p>Or specify directory directly:</p>
+<pre><code class="undefinedbash">serve-my-md -d ./my-docs
+</code></pre>
+<h2 id="build-for-production"><a href="#build-for-production" class="heading-anchor">Build for Production</a></h2>
+<pre><code class="undefinedbash">serve-my-md build -d ./my-docs
+</code></pre>
+<p>Output in <code>my-docs/dist/</code> — ready to deploy.</p>
+<h2 id="project-structure"><a href="#project-structure" class="heading-anchor">Project Structure</a></h2>
+<pre><code>my-docs/
+├── index.md           # Home page
+├── smm.config.json    # Optional config
+├── .smmignore         # Optional ignore rules
+├── public/            # Optional static assets
+├── guides/
+│   ├── index.md       # Guides landing
+│   ├── installation.md
+│   └── usage.md
+└── (Reference)/       # Grouper
+    ├── api.md
+    └── cli.md
+</code></pre>
+<h2 id="next-steps"><a href="#next-steps" class="heading-anchor">Next Steps</a></h2>
+<ul>
+<li><a href="/finally/guides/configuration">Configuration Guide</a></li>
+<li><a href="/finally/guides/deployment">Deployment Guide</a></li>
+<li><a href="/finally/api/cli-commands">CLI Reference</a></li>
+</ul>
+</div>
     
   </body>
 </html>

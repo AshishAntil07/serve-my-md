@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,119 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="keyboard-shortcuts"><a href="#keyboard-shortcuts" class="heading-anchor">Keyboard Shortcuts</a></h1>
+<p>Test page for keyboard navigation shortcuts.</p>
+<h2 id="supported-shortcuts"><a href="#supported-shortcuts" class="heading-anchor">Supported Shortcuts</a></h2>
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ctrl+Shift+F</code></td>
+<td>Open search</td>
+</tr>
+<tr>
+<td><code>Alt+Enter</code></td>
+<td>Next page</td>
+</tr>
+<tr>
+<td><code>Alt+Shift+Enter</code></td>
+<td>Previous page</td>
+</tr>
+<tr>
+<td><code>Escape</code></td>
+<td>Close search/modal</td>
+</tr>
+<tr>
+<td><code>Tab</code></td>
+<td>Navigate focusable elements</td>
+</tr>
+<tr>
+<td><code>Arrow keys</code></td>
+<td>Navigate search results</td>
+</tr>
+</tbody>
+</table>
+<h2 id="navigation-order"><a href="#navigation-order" class="heading-anchor">Navigation Order</a></h2>
+<p>Pages ordered by sidebar sequence (respects <code>sortRoutes</code> and <code>trimIndexFromPath</code>).</p>
+<h3 id="this-fixtures-page-order"><a href="#this-fixtures-page-order" class="heading-anchor">This Fixture's Page Order</a></h3>
+<ol>
+<li><code>/</code> (<a href="http://index.md">index.md</a> - Home)</li>
+<li><code>/installation</code> (Getting Started grouper)</li>
+<li><code>/quick-start</code></li>
+<li><code>/config-basics</code></li>
+<li><code>/markdown-rendering</code> (Core Features grouper)</li>
+<li><code>/routing-sidebar</code></li>
+<li><code>/groupers-directories</code></li>
+<li><code>/index-pages</code></li>
+<li><code>/file-ordering</code></li>
+<li><code>/opengraph-config</code> (Advanced grouper)</li>
+<li><code>/custom-fonts</code></li>
+<li><code>/public-assets</code></li>
+<li><code>/base-route</code></li>
+<li><code>/themes</code></li>
+<li><code>/search</code></li>
+<li><code>/keyboard-shortcuts</code></li>
+<li><code>/markdown-it-options</code> (Features dir)</li>
+<li><code>/prism-highlighting</code></li>
+<li><code>/linkify</code></li>
+<li><code>/task-lists</code></li>
+<li><code>/footnotes</code></li>
+<li><code>/getting-started</code> (Guides dir)</li>
+<li><code>/configuration</code></li>
+<li><code>/deployment</code></li>
+<li><code>/cli-commands</code> (API dir)</li>
+<li><code>/config-schema</code></li>
+<li><code>/js-api</code></li>
+<li><code>/markdown-syntax</code> (References dir)</li>
+<li><code>/config-options</code></li>
+<li><code>/ignore-patterns</code></li>
+<li><code>/empty-files</code> (Edge Cases dir)</li>
+<li><code>/unicode-filenames</code></li>
+<li><code>/long-paths</code></li>
+<li><code>/circular-links</code></li>
+<li><code>/mixed-content</code></li>
+</ol>
+<h2 id="shortcut-behavior"><a href="#shortcut-behavior" class="heading-anchor">Shortcut Behavior</a></h2>
+<h3 id="alt+enter-next-page"><a href="#alt+enter-next-page" class="heading-anchor">Alt+Enter (Next Page)</a></h3>
+<ul>
+<li>Navigates to next page in sequence</li>
+<li>Wraps to first page after last</li>
+<li>Updates URL and browser history</li>
+<li>Triggers client-side navigation (no reload)</li>
+</ul>
+<h3 id="alt+shift+enter-previous-page"><a href="#alt+shift+enter-previous-page" class="heading-anchor">Alt+Shift+Enter (Previous Page)</a></h3>
+<ul>
+<li>Navigates to previous page in sequence</li>
+<li>Wraps to last page before first</li>
+<li>Updates URL and browser history</li>
+</ul>
+<h3 id="search-shortcut"><a href="#search-shortcut" class="heading-anchor">Search Shortcut</a></h3>
+<p><code>Ctrl+Shift+F</code> opens search modal with focus on input.</p>
+<h2 id="focus-management"><a href="#focus-management" class="heading-anchor">Focus Management</a></h2>
+<ul>
+<li>Keyboard navigation respects focus order</li>
+<li>Skip links for accessibility</li>
+<li>Focus trapped in modals (search)</li>
+<li>Visible focus indicators</li>
+</ul>
+<h2 id="testing-checklist"><a href="#testing-checklist" class="heading-anchor">Testing Checklist</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> <code>Ctrl+Shift+F</code> opens search</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> <code>Alt+Enter</code> goes to next page</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> <code>Alt+Shift+Enter</code> goes to previous page</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Navigation wraps correctly</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> History updated (back button works)</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> No page reload on navigation</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Focus managed correctly</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Works in all themes</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Works on mobile (if applicable)</li>
+</ul>
+</div>
     
   </body>
 </html>

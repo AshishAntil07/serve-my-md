@@ -116,6 +116,10 @@
     }
   }
 
+  a[data-invalid-reference] {
+    @apply text-destructive;
+  }
+
   pre {
     @apply  text-sm font-mono;
   }

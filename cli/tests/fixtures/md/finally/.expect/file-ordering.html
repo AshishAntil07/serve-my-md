@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,132 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="file-ordering"><a href="#file-ordering" class="heading-anchor">File Ordering</a></h1>
+<p>Test page for numeric prefix ordering with <code>trimIndexFromPath</code>.</p>
+<h2 id="how-ordering-works"><a href="#how-ordering-works" class="heading-anchor">How Ordering Works</a></h2>
+<h3 id="sort-tiers-when-sortroutes-true"><a href="#sort-tiers-when-sortroutes-true" class="heading-anchor">Sort Tiers (when <code>sortRoutes: true</code>)</a></h3>
+<ol>
+<li><strong>Tier 1</strong>: <code>index.md</code> — <strong>always first</strong></li>
+<li><strong>Tier 2</strong>: Regular files &amp; directories — sorted by label (with numeric prefix)</li>
+<li><strong>Tier 3</strong>: Groupers <code>(Name)</code> — sorted by label (with numeric prefix), <strong>after all regular items</strong></li>
+</ol>
+<h3 id="numeric-prefix-format"><a href="#numeric-prefix-format" class="heading-anchor">Numeric Prefix Format</a></h3>
+<p>Files/directories can use: <code>1. Name.md</code>, <code>2. Name.md</code>, <code>10. Name.md</code>, etc.</p>
+<ul>
+<li>Prefix: digits + <code>. </code> (dot + space)</li>
+<li>Controls sort order within tier</li>
+<li>Stripped from URL when <code>trimIndexFromPath: true</code></li>
+</ul>
+<h2 id="trimindexfrompath-false-default"><a href="#trimindexfrompath-false-default" class="heading-anchor">trimIndexFromPath: false (default)</a></h2>
+<pre><code class="undefinedtext">docs/
+  index.md
+  1. Getting Started.md
+  2. CLI Reference.md
+  10. Advanced Topics.md
+  guides/
+    index.md
+    1. Setup.md
+    2. Usage.md
+</code></pre>
+<p>Routes:</p>
+<pre><code>/                    ← index.md
+/1-getting-started
+/2-cli-reference
+/10-advanced-topics
+/guides
+/guides/1-setup
+/guides/2-usage
+</code></pre>
+<p>Sidebar order: index, 1., 2., 10., guides/ (lexicographic: &quot;1&quot; &lt; &quot;10&quot; &lt; &quot;2&quot;)</p>
+<h2 id="trimindexfrompath-true"><a href="#trimindexfrompath-true" class="heading-anchor">trimIndexFromPath: true</a></h2>
+<p>Same structure, config: <code>&quot;trimIndexFromPath&quot;: true</code></p>
+<p>Routes:</p>
+<pre><code>/                    ← index.md
+/getting-started
+/cli-reference
+/advanced-topics
+/guides
+/guides/setup
+/guides/usage
+</code></pre>
+<p>Sidebar order: <strong>still</strong> index, 1., 2., 10., guides/ (sort uses RAW labels before trimming)</p>
+<h2 id="grouper-ordering"><a href="#grouper-ordering" class="heading-anchor">Grouper Ordering</a></h2>
+<p>Groupers use <strong>separate sort tier</strong> — never collide with file indexes.</p>
+<pre><code class="undefinedtext">docs/
+  index.md
+  1. Overview.md
+  (1. Guide)/
+    setup.md
+  (2. Reference)/
+    api.md
+  guides/
+    index.md
+    setup.md
+</code></pre>
+<p>With <code>trimIndexFromPath: true</code>:</p>
+<p>Routes:</p>
+<pre><code>/                    ← index.md
+/overview            ← 1. Overview.md
+/setup               ← (1. Guide)/setup.md
+/api                 ← (2. Reference)/api.md
+/guides              ← guides/index.md
+/guides/setup        ← guides/setup.md
+</code></pre>
+<p>Sidebar order:</p>
+<ol>
+<li>Home (<a href="http://index.md">index.md</a>)</li>
+<li>Overview (1. file)</li>
+<li>Guides (regular dir)</li>
+<li>Guide (1. grouper) — <strong>after ALL regular</strong></li>
+<li>Reference (2. grouper)</li>
+</ol>
+<h2 id="index-collision-proof"><a href="#index-collision-proof" class="heading-anchor">Index Collision Proof</a></h2>
+<p>This structure has NO conflicts:</p>
+<pre><code class="undefinedtext">docs/
+  1. First.md
+  2. Second.md
+  (1. First Grouper)/
+    a.md
+  (2. Second Grouper)/
+    b.md
+  guides/
+    1. First.md
+    2. Second.md
+  (3. Third Grouper)/
+    c.md
+</code></pre>
+<ul>
+<li>File <code>1. First.md</code> and grouper <code>(1. First Grouper)</code> — different tiers</li>
+<li>File <code>2. Second.md</code> and grouper <code>(2. Second Grouper)</code> — different tiers</li>
+<li>Directory <code>guides/1. First.md</code> — separate scope</li>
+</ul>
+<h2 id="lexicographic-sort-details"><a href="#lexicographic-sort-details" class="heading-anchor">Lexicographic Sort Details</a></h2>
+<p>Within each tier, sort uses <code>localeCompare</code> on <strong>raw labels</strong>:</p>
+<pre><code>&quot;1. A&quot; &lt; &quot;10. B&quot; &lt; &quot;2. C&quot;  (string compare)
+</code></pre>
+<p>To get natural sort, use zero-padding:</p>
+<pre><code>&quot;01. A&quot; &lt; &quot;02. B&quot; &lt; &quot;10. C&quot;
+</code></pre>
+<h2 id="edge-cases"><a href="#edge-cases" class="heading-anchor">Edge Cases</a></h2>
+<h3 id="no-indexmd-at-root"><a href="#no-indexmd-at-root" class="heading-anchor">No <a href="http://index.md">index.md</a> at root</a></h3>
+<p>First regular file/dir becomes effective landing (but no explicit <code>/</code> route)</p>
+<h3 id="duplicate-numeric-prefixes"><a href="#duplicate-numeric-prefixes" class="heading-anchor">Duplicate numeric prefixes</a></h3>
+<pre><code class="undefinedtext">1. Alpha.md
+1. Beta.md
+</code></pre>
+<p>Sorted by full label: &quot;1. <a href="http://Alpha.md">Alpha.md</a>&quot; &lt; &quot;1. <a href="http://Beta.md">Beta.md</a>&quot;</p>
+<h3 id="mixed-with-non-prefixed"><a href="#mixed-with-non-prefixed" class="heading-anchor">Mixed with non-prefixed</a></h3>
+<pre><code class="undefinedtext">1. First.md
+Zebra.md
+2. Second.md
+</code></pre>
+<p>Order: &quot;1. <a href="http://First.md">First.md</a>&quot;, &quot;2. <a href="http://Second.md">Second.md</a>&quot;, &quot;<a href="http://Zebra.md">Zebra.md</a>&quot; (prefixed sort before non-prefixed in localeCompare)</p>
+<h3 id="very-large-numbers"><a href="#very-large-numbers" class="heading-anchor">Very large numbers</a></h3>
+<pre><code class="undefinedtext">1. One.md
+999. Last.md
+</code></pre>
+<p>Works fine — string compare handles it (but &quot;100&quot; &lt; &quot;2&quot; lexicographically!)</p>
+</div>
     
   </body>
 </html>

@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,164 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="routing--sidebar"><a href="#routing--sidebar" class="heading-anchor">Routing &amp; Sidebar</a></h1>
+<p>Test page for routing and sidebar behavior.</p>
+<h2 id="route-generation-rules"><a href="#route-generation-rules" class="heading-anchor">Route Generation Rules</a></h2>
+<h3 id="indexmd-→-landing-page"><a href="#indexmd-→-landing-page" class="heading-anchor"><a href="http://index.md">index.md</a> → Landing Page</a></h3>
+<ul>
+<li><code>index.md</code> maps to <code>/</code> (empty path segment)</li>
+<li>Never appears in URL pathname</li>
+<li>Serves as directory landing page</li>
+</ul>
+<pre><code class="undefinedtext">docs/
+  index.md          → /
+  about.md          → /about
+</code></pre>
+<h3 id="regular-files"><a href="#regular-files" class="heading-anchor">Regular Files</a></h3>
+<ul>
+<li>Filename (minus <code>.md</code>) becomes path segment</li>
+<li>Slugified: lowercase, spaces→<code>-</code>, punctuation removed</li>
+</ul>
+<pre><code class="undefinedtext">docs/
+  getting-started.md  → /getting-started
+  API Reference.md    → /api-reference
+</code></pre>
+<h3 id="regular-directories"><a href="#regular-directories" class="heading-anchor">Regular Directories</a></h3>
+<ul>
+<li>Directory name becomes path segment</li>
+<li>Can have <code>index.md</code> as landing page</li>
+</ul>
+<pre><code class="undefinedtext">docs/
+  guides/
+    index.md    → /guides
+    setup.md    → /guides/setup
+</code></pre>
+<h3 id="groupers-name"><a href="#groupers-name" class="heading-anchor">Groupers <code>(Name)</code></a></h3>
+<ul>
+<li>Parentheses indicate grouper</li>
+<li><strong>Excluded from URL</strong> entirely</li>
+<li>Files inside sit at grouper's parent level</li>
+<li>Cannot have <code>index.md</code></li>
+</ul>
+<pre><code class="undefinedtext">docs/
+  (Reference)/
+    api.md      → /api
+    cli.md      → /cli
+</code></pre>
+<h2 id="slugification-rules"><a href="#slugification-rules" class="heading-anchor">Slugification Rules</a></h2>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Getting Started.md</code></td>
+<td><code>getting-started</code></td>
+</tr>
+<tr>
+<td><code>API Reference.md</code></td>
+<td><code>api-reference</code></td>
+</tr>
+<tr>
+<td><code>File_Name.md</code></td>
+<td><code>file-name</code></td>
+</tr>
+<tr>
+<td><code>File.Name.md</code></td>
+<td><code>file-name</code></td>
+</tr>
+<tr>
+<td><code>File (Name).md</code></td>
+<td><code>file-name</code></td>
+</tr>
+<tr>
+<td><code>1. Introduction.md</code></td>
+<td><code>1-introduction</code> (or <code>introduction</code> with trim)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sidebar-rendering"><a href="#sidebar-rendering" class="heading-anchor">Sidebar Rendering</a></h2>
+<h3 id="sort-order-when-sortroutes-true"><a href="#sort-order-when-sortroutes-true" class="heading-anchor">Sort Order (when <code>sortRoutes: true</code>)</a></h3>
+<ol>
+<li><code>index.md</code> <strong>always first</strong></li>
+<li>Regular files/directories (by label, numeric prefix)</li>
+<li>Groupers <code>(Name)</code> <strong>last</strong> (by label, numeric prefix)</li>
+</ol>
+<h3 id="example-structure--output"><a href="#example-structure--output" class="heading-anchor">Example Structure &amp; Output</a></h3>
+<pre><code class="undefinedtext">docs/
+  index.md
+  1. Getting Started.md
+  2. CLI Reference.md
+  guides/
+    index.md
+    setup.md
+  (1. Guide)/
+    routing.md
+  (2. Config)/
+    smm-config.md
+</code></pre>
+<p><strong>Sidebar:</strong></p>
+<pre><code>Home                          ← index.md first
+Getting Started               ← numeric prefix
+CLI Reference
+Guides                        ← regular dir (collapsible)
+  Guides                      ← index.md landing
+  Setup
+Guide                         ← grouper (after ALL regular)
+  Routing
+Config                        ← next grouper
+  SMM Config
+</code></pre>
+<h2 id="trimindexfrompath"><a href="#trimindexfrompath" class="heading-anchor">trimIndexFromPath</a></h2>
+<table>
+<thead>
+<tr>
+<th>Config</th>
+<th>Filename</th>
+<th>Route</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>false</code></td>
+<td><code>1. intro.md</code></td>
+<td><code>/1-intro</code></td>
+</tr>
+<tr>
+<td><code>true</code></td>
+<td><code>1. intro.md</code></td>
+<td><code>/intro</code></td>
+</tr>
+<tr>
+<td><code>false</code></td>
+<td><code>2. guide.md</code></td>
+<td><code>/2-guide</code></td>
+</tr>
+<tr>
+<td><code>true</code></td>
+<td><code>2. guide.md</code></td>
+<td><code>/guide</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="baseroute"><a href="#baseroute" class="heading-anchor">baseRoute</a></h2>
+<p>When <code>baseRoute: &quot;/docs&quot;</code> is set:</p>
+<ul>
+<li>Rewrites internal <code>.md</code> links with the <code>/docs</code> prefix</li>
+<li><code>[Link](/page.md)</code> → navigates to <code>/docs/page</code></li>
+<li>Change baseRoute in one place, all links adapt</li>
+</ul>
+<h2 id="grouper-index-collision"><a href="#grouper-index-collision" class="heading-anchor">Grouper Index Collision</a></h2>
+<p>Grouper numeric prefixes <strong>never collide</strong> with file/directory prefixes:</p>
+<ul>
+<li>Groupers always sort <strong>after</strong> all regular items</li>
+<li>Grouper <code>1. Guide</code> and file <code>1. Intro</code> operate in separate tiers</li>
+<li>No conflict possible</li>
+</ul>
+</div>
     
   </body>
 </html>

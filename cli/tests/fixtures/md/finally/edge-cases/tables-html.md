@@ -32,7 +32,7 @@ Test page for GFM tables and HTML in markdown edge cases.
 | **Bold** | `**text**` | **text** |
 | *Italic* | `*text*` | *text* |
 | `Code` | `` `code` `` | `code` |
-| [Link](/test) | `[text](/url)` | [text](/url) |
+| [Link](/index.md) | `[text](/url.md)` | [text](/url.md) |
 | ![Img](/x.png) | `![alt](/url)` | ![alt](/url) |
 | ~~Strike~~ | `~~text~~` | ~~text~~ |
 | Footnote[^t1] | `[^1]` | [^1] |

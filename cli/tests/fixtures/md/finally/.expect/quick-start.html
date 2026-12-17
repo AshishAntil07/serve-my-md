@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,67 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="quick-start"><a href="#quick-start" class="heading-anchor">Quick Start</a></h1>
+<p>Get up and running with serve-my-md in minutes.</p>
+<h2 id="install"><a href="#install" class="heading-anchor">Install</a></h2>
+<pre><code class="undefinedbash">npm i -g serve-my-md
+</code></pre>
+<h2 id="run"><a href="#run" class="heading-anchor">Run</a></h2>
+<pre><code class="undefinedbash">serve-my-md --directory ./my-docs
+</code></pre>
+<h2 id="what-happens"><a href="#what-happens" class="heading-anchor">What Happens</a></h2>
+<ol>
+<li>Scans <code>my-docs/</code> for <code>.md</code> files</li>
+<li>Builds route tree from directory structure</li>
+<li>Parses markdown to HTML</li>
+<li>Generates static HTML files (SSG)</li>
+<li>Outputs to <code>my-docs/dist/</code></li>
+</ol>
+<h2 id="directory-structure-example"><a href="#directory-structure-example" class="heading-anchor">Directory Structure Example</a></h2>
+<pre><code class="undefinedtext">my-docs/
+├── index.md           ← Landing page → /
+├── guides/
+│   ├── index.md       → /guides
+│   └── setup.md       → /guides/setup
+├── (Reference)/       ← Grouper (no URL segment)
+│   ├── api.md         → /api
+│   └── cli.md         → /cli
+└── smm.config.json    ← Optional config
+</code></pre>
+<h2 id="key-concepts"><a href="#key-concepts" class="heading-anchor">Key Concepts</a></h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>index.md</code></td>
+<td>Landing page, no URL segment</td>
+</tr>
+<tr>
+<td>Regular dir</td>
+<td>Collapsible sidebar, in URL</td>
+</tr>
+<tr>
+<td><code>(Grouper)</code></td>
+<td>Sidebar label, NOT in URL</td>
+</tr>
+<tr>
+<td>Numeric prefix</td>
+<td><code>1. file.md</code> for ordering</td>
+</tr>
+</tbody>
+</table>
+<h2 id="next-steps"><a href="#next-steps" class="heading-anchor">Next Steps</a></h2>
+<ul>
+<li><a href="/finally/config-basics">Configuration Basics</a></li>
+<li><a href="/finally/markdown-rendering">Markdown Rendering</a></li>
+<li><a href="/finally/routing-sidebar">Routing &amp; Sidebar</a></li>
+</ul>
+</div>
     
   </body>
 </html>

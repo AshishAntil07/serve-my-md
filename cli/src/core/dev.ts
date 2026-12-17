@@ -21,7 +21,7 @@ const wsInjection = `<script>
 
     ws.addEventListener("message", ({ data }) => {
       if (data === "reload") {
-        location.reload();
+        document.getElementById("invalidateStore")?.click();
       }
     });
 
@@ -135,7 +135,10 @@ async function buildVirtualFileRegistry(
         state.finalConfig.publicPath!,
         filePath,
       );
-      const virtualPath = path.join("/", relativePath);
+      const virtualPath = path.join(
+        state.finalConfig.baseRoute || "/",
+        relativePath,
+      );
 
       const contentType = mime.lookup(filePath) || "application/octet-stream";
 

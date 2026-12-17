@@ -115,8 +115,8 @@ Config                        ← next grouper
 
 When `baseRoute: "/docs"` is set:
 
-- All internal links auto-prepend `/docs`
-- `[Link](/page)` → navigates to `/docs/page`
+- Rewrites internal `.md` links with the `/docs` prefix
+- `[Link](/page.md)` → navigates to `/docs/page`
 - Change baseRoute in one place, all links adapt
 
 ## Grouper Index Collision

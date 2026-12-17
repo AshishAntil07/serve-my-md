@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,142 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="opengraph-configuration"><a href="#opengraph-configuration" class="heading-anchor">OpenGraph Configuration</a></h1>
+<p>Test page for comprehensive OpenGraph meta tag generation.</p>
+<h2 id="opengraph-config-schema"><a href="#opengraph-config-schema" class="heading-anchor">OpenGraph Config Schema</a></h2>
+<pre><code class="undefinedtypescript">interface OpenGraph {
+  title?: string;
+  type?: string;
+  url?: string;
+  description?: string;
+  site_name?: string;
+  determiner?: &quot;a&quot; | &quot;an&quot; | &quot;the&quot; | &quot;auto&quot; | &quot;&quot;;
+  locale?: string;
+  &quot;locale:alternate&quot;?: string[];
+  images?: OpenGraphImage[];
+  videos?: OpenGraphVideo[];
+  audios?: OpenGraphAudio[];
+}
+
+interface OpenGraphImage {
+  image: string;
+  &quot;image:secure_url&quot;?: string;
+  &quot;image:type&quot;?: string;
+  &quot;image:width&quot;?: number;
+  &quot;image:height&quot;?: number;
+  &quot;image:alt&quot;?: string;
+}
+
+interface OpenGraphVideo {
+  video: string;
+  &quot;video:secure_url&quot;?: string;
+  &quot;video:type&quot;?: string;
+  &quot;video:width&quot;?: number;
+  &quot;video:height&quot;?: number;
+}
+
+interface OpenGraphAudio {
+  audio: string;
+  &quot;audio:secure_url&quot;?: string;
+  &quot;audio:type&quot;?: string;
+}
+</code></pre>
+<h2 id="this-fixtures-config"><a href="#this-fixtures-config" class="heading-anchor">This Fixture's Config</a></h2>
+<pre><code class="undefinedjson">{
+  &quot;og&quot;: {
+    &quot;title&quot;: &quot;Finally Test Suite&quot;,
+    &quot;description&quot;: &quot;Comprehensive test of all serve-my-md features&quot;,
+    &quot;type&quot;: &quot;website&quot;,
+    &quot;url&quot;: &quot;https://example.com/finally&quot;,
+    &quot;site_name&quot;: &quot;Finally Test Suite&quot;,
+    &quot;determiner&quot;: &quot;the&quot;,
+    &quot;locale&quot;: &quot;en_US&quot;,
+    &quot;locale:alternate&quot;: [&quot;fr_FR&quot;, &quot;de_DE&quot;, &quot;ja_JP&quot;],
+    &quot;images&quot;: [
+      {
+        &quot;image&quot;: &quot;/og-default.png&quot;,
+        &quot;image:width&quot;: 1200,
+        &quot;image:height&quot;: 630,
+        &quot;image:alt&quot;: &quot;Finally Test Suite - Default OG Image&quot;,
+        &quot;image:type&quot;: &quot;image/png&quot;
+      },
+      {
+        &quot;image&quot;: &quot;/og-wide.png&quot;,
+        &quot;image:width&quot;: 1920,
+        &quot;image:height&quot;: 1080,
+        &quot;image:alt&quot;: &quot;Wide OG Image&quot;,
+        &quot;image:type&quot;: &quot;image/png&quot;
+      }
+    ],
+    &quot;videos&quot;: [
+      {
+        &quot;video&quot;: &quot;/demo.mp4&quot;,
+        &quot;video:type&quot;: &quot;video/mp4&quot;,
+        &quot;video:width&quot;: 1280,
+        &quot;video:height&quot;: 720
+      }
+    ],
+    &quot;audios&quot;: [
+      {
+        &quot;audio&quot;: &quot;/podcast.mp3&quot;,
+        &quot;audio:type&quot;: &quot;audio/mpeg&quot;
+      }
+    ]
+  }
+}
+</code></pre>
+<h2 id="generated-meta-tags"><a href="#generated-meta-tags" class="heading-anchor">Generated Meta Tags</a></h2>
+<p>This config generates the following <code>&lt;meta&gt;</code> tags in <code>&lt;head&gt;</code>:</p>
+<pre><code class="undefinedhtml">&lt;meta property=&quot;og:title&quot; content=&quot;Finally Test Suite&quot;&gt;
+&lt;meta property=&quot;og:description&quot; content=&quot;Comprehensive test of all serve-my-md features&quot;&gt;
+&lt;meta property=&quot;og:type&quot; content=&quot;website&quot;&gt;
+&lt;meta property=&quot;og:url&quot; content=&quot;https://example.com/finally&quot;&gt;
+&lt;meta property=&quot;og:site_name&quot; content=&quot;Finally Test Suite&quot;&gt;
+&lt;meta property=&quot;og:determiner&quot; content=&quot;the&quot;&gt;
+&lt;meta property=&quot;og:locale&quot; content=&quot;en_US&quot;&gt;
+&lt;meta property=&quot;og:locale:alternate&quot; content=&quot;fr_FR&quot;&gt;
+&lt;meta property=&quot;og:locale:alternate&quot; content=&quot;de_DE&quot;&gt;
+&lt;meta property=&quot;og:locale:alternate&quot; content=&quot;ja_JP&quot;&gt;
+&lt;meta property=&quot;og:image&quot; content=&quot;/og-default.png&quot;&gt;
+&lt;meta property=&quot;og:image:width&quot; content=&quot;1200&quot;&gt;
+&lt;meta property=&quot;og:image:height&quot; content=&quot;630&quot;&gt;
+&lt;meta property=&quot;og:image:alt&quot; content=&quot;Finally Test Suite - Default OG Image&quot;&gt;
+&lt;meta property=&quot;og:image:type&quot; content=&quot;image/png&quot;&gt;
+&lt;meta property=&quot;og:image&quot; content=&quot;/og-wide.png&quot;&gt;
+&lt;meta property=&quot;og:image:width&quot; content=&quot;1920&quot;&gt;
+&lt;meta property=&quot;og:image:height&quot; content=&quot;1080&quot;&gt;
+&lt;meta property=&quot;og:image:alt&quot; content=&quot;Wide OG Image&quot;&gt;
+&lt;meta property=&quot;og:image:type&quot; content=&quot;image/png&quot;&gt;
+&lt;meta property=&quot;og:video&quot; content=&quot;/demo.mp4&quot;&gt;
+&lt;meta property=&quot;og:video:type&quot; content=&quot;video/mp4&quot;&gt;
+&lt;meta property=&quot;og:video:width&quot; content=&quot;1280&quot;&gt;
+&lt;meta property=&quot;og:video:height&quot; content=&quot;720&quot;&gt;
+&lt;meta property=&quot;og:audio&quot; content=&quot;/podcast.mp3&quot;&gt;
+&lt;meta property=&quot;og:audio:type&quot; content=&quot;audio/mpeg&quot;&gt;
+</code></pre>
+<h2 id="array-handling"><a href="#array-handling" class="heading-anchor">Array Handling</a></h2>
+<p>Arrays like <code>locale:alternate</code> produce <strong>one meta tag per value</strong>.</p>
+<p>Object arrays (images, videos, audios) render each property as flat <code>og:*</code> tags.</p>
+<h2 id="per-page-override-future"><a href="#per-page-override-future" class="heading-anchor">Per-Page Override (Future)</a></h2>
+<p>Future feature: per-page OpenGraph from frontmatter:</p>
+<pre><code class="undefinedmarkdown">---
+og:
+  title: &quot;Custom Page Title&quot;
+  description: &quot;Page-specific description&quot;
+  images:
+    - image: &quot;/page-og.png&quot;
+---
+</code></pre>
+<h2 id="testing-checklist"><a href="#testing-checklist" class="heading-anchor">Testing Checklist</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> All meta tags present in generated HTML</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Multiple images render correctly</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Video/audio tags render correctly</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Locale alternates render as separate tags</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Special characters in values handled</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Relative image paths work with baseRoute</li>
+</ul>
+</div>
     
   </body>
 </html>

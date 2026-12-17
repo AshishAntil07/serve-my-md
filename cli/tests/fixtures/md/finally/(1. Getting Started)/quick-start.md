@@ -47,6 +47,6 @@ my-docs/
 
 ## Next Steps
 
-- [Configuration Basics](/finally/config-basics)
-- [Markdown Rendering](/finally/markdown-rendering)
-- [Routing & Sidebar](/finally/routing-sidebar)
+- [Configuration Basics](</(1. Getting Started)/config-basics.md>)
+- [Markdown Rendering](</(2. Core Features)/markdown-rendering.md>)
+- [Routing & Sidebar](</(2. Core Features)/routing-sidebar.md>)

@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,74 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="edge-case-unicode-filenames"><a href="#edge-case-unicode-filenames" class="heading-anchor">Edge Case: Unicode Filenames</a></h1>
+<p>Test page for Unicode characters in filenames and content.</p>
+<h2 id="unicode-in-content"><a href="#unicode-in-content" class="heading-anchor">Unicode in Content</a></h2>
+<h3 id="emoji"><a href="#emoji" class="heading-anchor">Emoji</a></h3>
+<p>🎉 🚀 💯 🎨 📝 🔧 ⚡ 🌟 🎯 🎪</p>
+<h3 id="cjk-characters"><a href="#cjk-characters" class="heading-anchor">CJK Characters</a></h3>
+<p>中文 日本語 한국어</p>
+<h3 id="mixed-scripts"><a href="#mixed-scripts" class="heading-anchor">Mixed Scripts</a></h3>
+<p>English 中文 日本語 한국어 English</p>
+<h3 id="rtl-scripts"><a href="#rtl-scripts" class="heading-anchor">RTL Scripts</a></h3>
+<p>עברית العربية فارسی</p>
+<h3 id="special-symbols"><a href="#special-symbols" class="heading-anchor">Special Symbols</a></h3>
+<p>∑ ∏ √ ∞ ≈ ≠ ≤ ≥ ± ÷ × ∂ ∫</p>
+<h3 id="currency"><a href="#currency" class="heading-anchor">Currency</a></h3>
+<p>$ € £ ¥ ₩ ₹ ₽</p>
+<h3 id="math-like"><a href="#math-like" class="heading-anchor">Math-like</a></h3>
+<p>$E = mc^2$ (plain text, not rendered)</p>
+<h2 id="unicode-in-filenames-test-via-directory-structure"><a href="#unicode-in-filenames-test-via-directory-structure" class="heading-anchor">Unicode in Filenames (Test via Directory Structure)</a></h2>
+<p>This page tests that the build handles Unicode in:</p>
+<ul>
+<li>File paths</li>
+<li>Route generation</li>
+<li>Search indexing</li>
+<li>Internal links</li>
+</ul>
+<h2 id="internal-links-with-unicode"><a href="#internal-links-with-unicode" class="heading-anchor">Internal Links with Unicode</a></h2>
+<p><a href="/finally/edge-cases/unicode-filenames">Link to Unicode page</a> (this page)</p>
+<h2 id="search-test"><a href="#search-test" class="heading-anchor">Search Test</a></h2>
+<p>Search for these terms:</p>
+<ul>
+<li><code>中文</code></li>
+<li><code>日本語</code></li>
+<li><code>한국어</code></li>
+<li><code>🎉</code></li>
+<li><code>🚀</code></li>
+</ul>
+<h2 id="heading-anchors-with-unicode"><a href="#heading-anchors-with-unicode" class="heading-anchor">Heading Anchors with Unicode</a></h2>
+<h3 id="中文标题"><a href="#中文标题" class="heading-anchor">中文标题</a></h3>
+<p>Chinese heading</p>
+<h3 id="日本語の見出し"><a href="#日本語の見出し" class="heading-anchor">日本語の見出し</a></h3>
+<p>Japanese heading</p>
+<h3 id="한국어-제목"><a href="#한국어-제목" class="heading-anchor">한국어 제목</a></h3>
+<p>Korean heading</p>
+<h3 id="🎉-emoji-heading"><a href="#🎉-emoji-heading" class="heading-anchor">🎉 Emoji Heading</a></h3>
+<p>Emoji heading</p>
+<h2 id="code-with-unicode"><a href="#code-with-unicode" class="heading-anchor">Code with Unicode</a></h2>
+<pre><code class="undefinedjavascript">const messages = {
+  en: &quot;Hello&quot;,
+  zh: &quot;你好&quot;,
+  ja: &quot;こんにちは&quot;,
+  ko: &quot;안녕하세요&quot;,
+  emoji: &quot;🎉🚀&quot;
+};
+
+console.log(messages.zh); // 你好
+</code></pre>
+<h2 id="testing-checklist"><a href="#testing-checklist" class="heading-anchor">Testing Checklist</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Unicode filenames don't break build</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Routes generated correctly</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Search indexes Unicode content</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Internal links work</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Heading anchors work</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Code blocks preserve Unicode</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Sidebar displays Unicode</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Breadcrumbs show Unicode</li>
+</ul>
+</div>
     
   </body>
 </html>

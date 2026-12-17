@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,188 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="edge-case-footnotes--task-lists"><a href="#edge-case-footnotes--task-lists" class="heading-anchor">Edge Case: Footnotes &amp; Task Lists</a></h1>
+<p>Test page for footnotes and task lists in complex scenarios.</p>
+<h2 id="footnotes-edge-cases"><a href="#footnotes-edge-cases" class="heading-anchor">Footnotes Edge Cases</a></h2>
+<h3 id="many-footnotes"><a href="#many-footnotes" class="heading-anchor">Many Footnotes</a></h3>
+<p>This page has many footnotes<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup>, including references<sup class="footnote-ref"><a href="#fn2" id="fnref2">[2]</a></sup> to the same footnote<sup class="footnote-ref"><a href="#fn2" id="fnref2:1">[2:1]</a></sup> multiple times<sup class="footnote-ref"><a href="#fn2" id="fnref2:2">[2:2]</a></sup>, and footnotes in different contexts<sup class="footnote-ref"><a href="#fn3" id="fnref3">[3]</a></sup>.</p>
+<h3 id="footnotes-in-all-contexts"><a href="#footnotes-in-all-contexts" class="heading-anchor">Footnotes in All Contexts</a></h3>
+<p>Paragraph footnote<sup class="footnote-ref"><a href="#fn4" id="fnref4">[4]</a></sup>.</p>
+<ul>
+<li>List item footnote<sup class="footnote-ref"><a href="#fn5" id="fnref5">[5]</a></sup></li>
+<li>Another list footnote<sup class="footnote-ref"><a href="#fn6" id="fnref6">[6]</a></sup></li>
+</ul>
+<ol>
+<li>Ordered item footnote<sup class="footnote-ref"><a href="#fn7" id="fnref7">[7]</a></sup></li>
+<li>Another ordered footnote<sup class="footnote-ref"><a href="#fn8" id="fnref8">[8]</a></sup></li>
+</ol>
+<blockquote>
+<p>Blockquote footnote<sup class="footnote-ref"><a href="#fn9" id="fnref9">[9]</a></sup></p>
+<blockquote>
+<p>Nested blockquote footnote<sup class="footnote-ref"><a href="#fn10" id="fnref10">[10]</a></sup></p>
+</blockquote>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Footnote<sup class="footnote-ref"><a href="#fn11" id="fnref11">[11]</a></sup></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cell</td>
+<td>Content</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="undefinedmarkdown">Code block with [^fake] footnote (not real)
+</code></pre>
+<div>
+HTML block with footnote[^h1] (if HTML enabled)
+</div>
+<h3 id="long-footnotes"><a href="#long-footnotes" class="heading-anchor">Long Footnotes</a></h3>
+<h3 id="footnote-backlinks"><a href="#footnote-backlinks" class="heading-anchor">Footnote Backlinks</a></h3>
+<p>Each footnote should have a backlink (↩) to return to the reference point.</p>
+<h2 id="task-lists-edge-cases"><a href="#task-lists-edge-cases" class="heading-anchor">Task Lists Edge Cases</a></h2>
+<h3 id="all-states"><a href="#all-states" class="heading-anchor">All States</a></h3>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Unchecked</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Checked</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Another unchecked</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Another checked</li>
+</ul>
+<h3 id="nested-tasks"><a href="#nested-tasks" class="heading-anchor">Nested Tasks</a></h3>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Parent task
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Child 1</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Child 2 (done)
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Grandchild</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Grandchild done</li>
+</ul>
+</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Child 3</li>
+</ul>
+</li>
+</ul>
+<h3 id="mixed-with-regular-lists"><a href="#mixed-with-regular-lists" class="heading-anchor">Mixed with Regular Lists</a></h3>
+<ol class="contains-task-list">
+<li>Ordered item</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Task in ordered list</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Completed task</li>
+<li>Regular item</li>
+</ol>
+<ul class="contains-task-list">
+<li>Regular bullet</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Task in bullet list</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Completed task</li>
+<li>Another bullet</li>
+</ul>
+<h3 id="tasks-with-rich-content"><a href="#tasks-with-rich-content" class="heading-anchor">Tasks with Rich Content</a></h3>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> <strong>Bold</strong> task with <em>italic</em></li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> <code>Code</code> task with <a href="/finally/">link</a></li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Task with footnote<sup class="footnote-ref"><a href="#fn12" id="fnref12">[12]</a></sup></li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> <s>Strikethrough</s> task</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Task with <code>inline code</code> and <strong>bold</strong></li>
+</ul>
+<h3 id="tasks-in-blockquotes"><a href="#tasks-in-blockquotes" class="heading-anchor">Tasks in Blockquotes</a></h3>
+<blockquote>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Quoted task</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Quoted completed</li>
+<li>Regular quoted item</li>
+</ul>
+</blockquote>
+<h3 id="tasks-in-tables"><a href="#tasks-in-tables" class="heading-anchor">Tasks in Tables</a></h3>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[ ] Task in table</td>
+<td>Pending</td>
+</tr>
+<tr>
+<td>[x] Done task</td>
+<td>Complete</td>
+</tr>
+</tbody>
+</table>
+<h3 id="many-tasks"><a href="#many-tasks" class="heading-anchor">Many Tasks</a></h3>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Task 1</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Task 2</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Task 3</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Task 4</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Task 5</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Task 6</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Task 7</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Task 8</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Task 9</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Task 10</li>
+</ul>
+<h2 id="combined-footnotes-in-tasks"><a href="#combined-footnotes-in-tasks" class="heading-anchor">Combined: Footnotes in Tasks</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Task with footnote<sup class="footnote-ref"><a href="#fn13" id="fnref13">[13]</a></sup></li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Completed task with footnote<sup class="footnote-ref"><a href="#fn14" id="fnref14">[14]</a></sup></li>
+</ul>
+<h2 id="testing-checklist"><a href="#testing-checklist" class="heading-anchor">Testing Checklist</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Many footnotes render correctly</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Shared footnotes work</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Footnotes in all contexts work</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Long footnotes with formatting work</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Backlinks present</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> All task states render</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Nested tasks work</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Mixed with regular lists</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Tasks with rich content</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Tasks in blockquotes</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Tasks in tables</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Footnotes in tasks work</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Checkboxes disabled in static HTML</li>
+</ul>
+<hr class="footnotes-sep">
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn1" class="footnote-item"><p>First footnote with <strong>formatting</strong>. <a href="#fnref1" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn2" class="footnote-item"><p>Shared footnote referenced multiple times. <a href="#fnref2" class="footnote-backref">↩︎</a> <a href="#fnref2:1" class="footnote-backref">↩︎</a> <a href="#fnref2:2" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn3" class="footnote-item"><p>Footnote in different context. <a href="#fnref3" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn4" class="footnote-item"><p>Paragraph footnote. <a href="#fnref4" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn5" class="footnote-item"><p>List footnote 1. <a href="#fnref5" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn6" class="footnote-item"><p>List footnote 2. <a href="#fnref6" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn7" class="footnote-item"><p>Ordered list footnote 1. <a href="#fnref7" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn8" class="footnote-item"><p>Ordered list footnote 2. <a href="#fnref8" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn9" class="footnote-item"><p>Blockquote footnote. <a href="#fnref9" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn10" class="footnote-item"><p>Nested blockquote footnote. <a href="#fnref10" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn11" class="footnote-item"><p>Table footnote. <a href="#fnref11" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn12" class="footnote-item"><p>Task footnote. <a href="#fnref12" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn13" class="footnote-item"><p>Footnote in unchecked task. <a href="#fnref13" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn14" class="footnote-item"><p>Footnote in checked task. <a href="#fnref14" class="footnote-backref">↩︎</a></p>
+</li>
+</ol>
+</section>
+</div>
     
   </body>
 </html>

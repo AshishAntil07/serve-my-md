@@ -10,9 +10,9 @@ This grouper directory `(1. Getting Started)` demonstrates **grouper** functiona
 
 ## Pages in this Grouper
 
-- [Installation](/finally/installation)
-- [Quick Start](/finally/quick-start)
-- [Configuration Basics](/finally/config-basics)
+- [Installation](</(1. Getting Started)/installation.md>)
+- [Quick Start](</(1. Getting Started)/quick-start.md>)
+- [Configuration Basics](</(1. Getting Started)/config-basics.md>)
 
 ## Grouper Behavior Tests
 

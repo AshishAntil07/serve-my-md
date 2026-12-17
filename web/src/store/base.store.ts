@@ -36,7 +36,9 @@ export const useBaseStore = create<
       meta: undefined,
       registry: undefined,
       routeTree: undefined,
-      currentRoute: undefined
+      searchIndex: undefined,
+      currentRoute: undefined,
+      is404: false
     })),
   clearCurrentRoute: () =>
     set(() => ({ currentRoute: undefined }))

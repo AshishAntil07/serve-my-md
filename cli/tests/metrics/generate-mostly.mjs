@@ -44,8 +44,8 @@ const features = {
   links: [
     "[External link](https://example.com)",
     "[Link with title](https://example.com \"Example Site\")",
-    "[Internal link](/getting-started)",
-    "[Relative link](../other-page)",
+    "[Internal link](/index.md)",
+    "[Relative link](/index.md)",
     "<https://autolink.com>",
     "<email@example.com>",
   ],
@@ -150,7 +150,7 @@ function createDeepNestingFiles(count = 50) {
         ensureDir(currentDir);
       }
 
-      const content = `${generateFrontmatter(`Nesting Depth ${depth} - File ${i + 1}`, ["nesting", `depth-${depth}`], "nesting")}# Nesting Level ${depth}\n\nThis file is at depth ${depth} in the directory structure.\n\nPath: \`${pathParts.join("/")}\`\n\n## Features at this level\n\n- **Depth**: ${depth}\n- **Index**: ${i + 1}\n- **Features**: Headings, lists, code, links\n\n### Code Example\n\n\`\`\`javascript\nconst depth = ${depth};\nconsole.log(\`Current depth: \${depth}\`);\n\`\`\`\n\n### List\n\n1. Level 1\n2. Level 2\n3. Level 3\n\n> Blockquote at depth ${depth}\n\n[Link to root](/)`;
+      const content = `${generateFrontmatter(`Nesting Depth ${depth} - File ${i + 1}`, ["nesting", `depth-${depth}`], "nesting")}# Nesting Level ${depth}\n\nThis file is at depth ${depth} in the directory structure.\n\nPath: \`${pathParts.join("/")}\`\n\n## Features at this level\n\n- **Depth**: ${depth}\n- **Index**: ${i + 1}\n- **Features**: Headings, lists, code, links\n\n### Code Example\n\n\`\`\`javascript\nconst depth = ${depth};\nconsole.log(\`Current depth: \${depth}\`);\n\`\`\`\n\n### List\n\n1. Level 1\n2. Level 2\n3. Level 3\n\n> Blockquote at depth ${depth}\n\n[Link to root](/index.md)`;
 
       writeFile(path.join(currentDir, `file-${String(i + 1).padStart(3, "0")}.md`), content);
     }
@@ -193,7 +193,7 @@ function createSpecialCharFiles(count = 50) {
     const baseName = specialNames[nameIndex];
     const filename = i < specialNames.length ? baseName : `special-${String(i + 1).padStart(3, "0")}-${baseName}`;
 
-    const content = `${generateFrontmatter(`Special Chars: ${baseName}`, ["special-chars", "filenames"], "special-chars")}# Special Characters in Filename\n\nOriginal filename: \`${baseName}\`\n\n## Content with Special Characters\n\n- **Spaces and punctuation**: Test various chars\n- **Unicode**: 🎉 🚀 💯 中文 日本語 한국어 🇺🇸🇬🇧🇯🇵\n- **Escaped**: \\*asterisk\\* \\_underscore\\_ \\\`backtick\\\`\n- **HTML entities**: < > & " '\n\n### Code with special chars\n\n\`\`\`text\nFilename: ${baseName}\nPath: /special-chars/${baseName}\n\`\`\`\n\n[Link back to index](/)`;
+    const content = `${generateFrontmatter(`Special Chars: ${baseName}`, ["special-chars", "filenames"], "special-chars")}# Special Characters in Filename\n\nOriginal filename: \`${baseName}\`\n\n## Content with Special Characters\n\n- **Spaces and punctuation**: Test various chars\n- **Unicode**: 🎉 🚀 💯 中文 日本語 한국어 🇺🇸🇬🇧🇯🇵\n- **Escaped**: \\*asterisk\\* \\_underscore\\_ \\\`backtick\\\`\n- **HTML entities**: < > & " '\n\n### Code with special chars\n\n\`\`\`text\nFilename: ${baseName}\nPath: /special-chars/${baseName}\n\`\`\`\n\n[Link back to index](/index.md)`;
 
     writeFile(path.join(dir, filename), content);
   }
@@ -221,20 +221,20 @@ function createLargeFiles(count = 20) {
 
 function createIndexFiles() {
   // Root index
-  writeFile(path.join(BASE_DIR, "index.md"), `# Mostly Markdown Features\n\nThis fixture demonstrates most markdown features supported by serve-my-md.\n\n## Feature Categories\n\n- [Basic Elements](/basic)\n- [Combined Features](/combined)\n- [Deep Nesting](/nesting)\n- [Special Characters in Filenames](/special-chars)\n- [Large Files](/large)\n- [Edge Cases](/edge-cases)\n`);
+  writeFile(path.join(BASE_DIR, "index.md"), `# Mostly Markdown Features\n\nThis fixture demonstrates most markdown features supported by serve-my-md.\n\n## Feature Categories\n\n- [Basic Elements](/headings/index.md)\n- [Combined Features](/combined/index.md)\n- [Deep Nesting](/nesting/index.md)\n- [Special Characters in Filenames](/special-chars/index.md)\n- [Large Files](/large/index.md)\n- [Edge Cases](/edge-cases/index.md)\n`);
 
   // Category indexes
   Object.keys(features).forEach(feature => {
     const dir = path.join(BASE_DIR, feature);
     ensureDir(dir);
-    writeFile(path.join(dir, "index.md"), `# ${feature.charAt(0).toUpperCase() + feature.slice(1)} Examples\n\nThis directory contains examples of **${feature}**.\n\n${features[feature].slice(0, 3).map((item, i) => `### Example ${i + 1}\n\n${item}`).join("\n\n")}\n\n[Back to index](/)`);
+    writeFile(path.join(dir, "index.md"), `# ${feature.charAt(0).toUpperCase() + feature.slice(1)} Examples\n\nThis directory contains examples of **${feature}**.\n\n${features[feature].slice(0, 3).map((item, i) => `### Example ${i + 1}\n\n${item}`).join("\n\n")}\n\n[Back to index](/index.md)`);
   });
 
   // Other category indexes
   ["combined", "nesting", "special-chars", "large", "edge-cases"].forEach(cat => {
     const dir = path.join(BASE_DIR, cat);
     ensureDir(dir);
-    writeFile(path.join(dir, "index.md"), `# ${cat.charAt(0).toUpperCase() + cat.slice(1)} Examples\n\nThis directory contains **${cat}** test files.\n\n[Back to index](/)`);
+    writeFile(path.join(dir, "index.md"), `# ${cat.charAt(0).toUpperCase() + cat.slice(1)} Examples\n\nThis directory contains **${cat}** test files.\n\n[Back to index](/index.md)`);
   });
 }
 
@@ -248,15 +248,15 @@ function createEdgeCaseFiles(count = 100) {
     { name: "only-heading", content: "# Just a Heading" },
     { name: "only-code-block", content: '```\nJust code\n```' },
     { name: "deeply-nested-lists", content: "- Level 1\n  - Level 2\n    - Level 3\n      - Level 4\n        - Level 5\n          - Level 6" },
-    { name: "many-links", content: Array(20).fill(0).map((_, i) => `[Link ${i + 1}](/link-${i + 1})`).join("\n") },
+    { name: "many-links", content: Array(20).fill(0).map((_, i) => `[Link ${i + 1}](/link-${i + 1}.md)`).join("\n") },
     { name: "many-images", content: Array(10).fill(0).map((_, i) => `![Image ${i + 1}](/img-${i + 1}.png)`).join("\n") },
     { name: "unicode-heavy", content: "Unicode test: " + "🎉🚀💯中文日本語한국어".repeat(100) },
     { name: "long-lines", content: "A".repeat(10000) },
     { name: "many-footnotes", content: "Text with footnotes.\n" + Array(20).fill(0).map((_, i) => `[^fn${i}]: Footnote ${i + 1} content.`).join("\n") + "\n" + Array(20).fill(0).map((_, i) => `Reference[^fn${i}]`).join(" ") },
     { name: "mixed-list-types", content: "- Unordered 1\n1. Ordered 1\n- Unordered 2\n2. Ordered 2\n- [ ] Task 1\n- [x] Task 2" },
-    { name: "table-with-special-chars", content: "| Col 1 | Col 2 |\n|-------|-------|\n| A | B |\n| *Bold* | _Italic_ |\n| \`Code\` | [Link](/test) |\n| > Quote | <html>tag</html> |" },
-    { name: "heading-with-special-chars", content: "# Heading with *italic* and **bold** and `code` and [link](/test)" },
-    { name: "blockquote-with-everything", content: "> # Heading in quote\n> \n> - List item\n> \n> \`\`\`\n> code in quote\n> \`\`\`\n> \n> [Link](/test) and ![Image](/img.png)" },
+    { name: "table-with-special-chars", content: "| Col 1 | Col 2 |\n|-------|-------|\n| A | B |\n| *Bold* | _Italic_ |\n| \`Code\` | [Link](/test.md) |\n| > Quote | <html>tag</html> |" },
+    { name: "heading-with-special-chars", content: "# Heading with *italic* and **bold** and `code` and [link](/test.md)" },
+    { name: "blockquote-with-everything", content: "> # Heading in quote\n> \n> - List item\n> \n> \`\`\`\n> code in quote\n> \`\`\`\n> \n> [Link](/test.md) and ![Image](/img.png)" },
     { name: "html-comments", content: "<!-- This is a comment -->\n\nVisible content\n\n<!-- Another comment -->" },
     { name: "definition-lists", content: "Term 1\n: Definition 1\n\nTerm 2\n: Definition 2a\n: Definition 2b" },
     { name: "abbreviations", content: "*[HTML]: HyperText Markup Language\n*[CSS]: Cascading Style Sheets\n\nHTML and CSS are web technologies." },

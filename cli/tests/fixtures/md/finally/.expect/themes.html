@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,122 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="themes"><a href="#themes" class="heading-anchor">Themes</a></h1>
+<p>Test page for theme configuration (light/dark/auto).</p>
+<h2 id="theme-config"><a href="#theme-config" class="heading-anchor">Theme Config</a></h2>
+<pre><code class="undefinedjson">{
+  &quot;defaultTheme&quot;: &quot;auto&quot;
+}
+</code></pre>
+<h2 id="theme-values"><a href="#theme-values" class="heading-anchor">Theme Values</a></h2>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&quot;light&quot;</code></td>
+<td>Force light mode</td>
+</tr>
+<tr>
+<td><code>&quot;dark&quot;</code></td>
+<td>Force dark mode</td>
+</tr>
+<tr>
+<td><code>&quot;auto&quot;</code></td>
+<td>Follow system preference (default)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="this-fixture"><a href="#this-fixture" class="heading-anchor">This Fixture</a></h2>
+<ul>
+<li><code>defaultTheme: &quot;auto&quot;</code> — follows system preference</li>
+<li>User can toggle via theme button in header</li>
+</ul>
+<h2 id="theme-toggle"><a href="#theme-toggle" class="heading-anchor">Theme Toggle</a></h2>
+<p>The web app includes a theme toggle button (sun/moon icon) in the header.</p>
+<p>Clicking it:</p>
+<ol>
+<li>Toggles theme immediately</li>
+<li>Persists preference in <code>localStorage</code></li>
+<li>Overrides <code>defaultTheme</code> for future visits</li>
+</ol>
+<h2 id="css-variables"><a href="#css-variables" class="heading-anchor">CSS Variables</a></h2>
+<p>Themes controlled via CSS custom properties:</p>
+<pre><code class="undefinedcss">:root {
+  --color-bg: #ffffff;
+  --color-text: #1a1a1a;
+  --color-muted: #666666;
+  --color-border: #e0e0e0;
+  --color-code-bg: #f5f5f5;
+}
+
+[data-theme=&quot;dark&quot;] {
+  --color-bg: #0d1117;
+  --color-text: #e6edf3;
+  --color-muted: #8b949e;
+  --color-border: #30363d;
+  --color-code-bg: #161b22;
+}
+</code></pre>
+<h2 id="theme-aware-content"><a href="#theme-aware-content" class="heading-anchor">Theme-Aware Content</a></h2>
+<h3 id="code-blocks"><a href="#code-blocks" class="heading-anchor">Code Blocks</a></h3>
+<p>Code blocks use <code>--color-code-bg</code> for background — works in both themes.</p>
+<pre><code class="undefinedjavascript">// This code block adapts to theme
+function themeAware() {
+  const theme = document.documentElement.dataset.theme;
+  return theme === &quot;dark&quot; ? &quot;🌙&quot; : &quot;☀️&quot;;
+}
+</code></pre>
+<h3 id="tables"><a href="#tables" class="heading-anchor">Tables</a></h3>
+<p>Tables use theme-aware borders and backgrounds.</p>
+<table>
+<thead>
+<tr>
+<th>Theme</th>
+<th>Background</th>
+<th>Text</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Light</td>
+<td>White</td>
+<td>Dark</td>
+</tr>
+<tr>
+<td>Dark</td>
+<td>Dark</td>
+<td>Light</td>
+</tr>
+</tbody>
+</table>
+<h3 id="blockquotes"><a href="#blockquotes" class="heading-anchor">Blockquotes</a></h3>
+<blockquote>
+<p>Blockquotes adapt to theme colors automatically.</p>
+</blockquote>
+<h2 id="system-preference-detection"><a href="#system-preference-detection" class="heading-anchor">System Preference Detection</a></h2>
+<p>On <code>&quot;auto&quot;</code>:</p>
+<ol>
+<li>Checks <code>prefers-color-scheme</code> media query</li>
+<li>Applies matching theme on first load</li>
+<li>Listens for changes (updates automatically)</li>
+</ol>
+<h2 id="testing-checklist"><a href="#testing-checklist" class="heading-anchor">Testing Checklist</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> <code>defaultTheme: &quot;light&quot;</code> forces light</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> <code>defaultTheme: &quot;dark&quot;</code> forces dark</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> <code>defaultTheme: &quot;auto&quot;</code> follows system</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Toggle button switches theme</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Preference persists in localStorage</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> System preference change updates theme (auto mode)</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> All components theme-aware (sidebar, content, code, tables)</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> No flash of wrong theme on load</li>
+</ul>
+</div>
     
   </body>
 </html>

@@ -99,42 +99,37 @@ export async function generateHtml(
 export interface BuildDistRoutesFromRouteTreeOptions {
   routeTree: RouteTree[];
   groupedRoutes: Partial<Record<string, Route[]>>;
-  distPath: string;
-  baseRoute: string;
+  baseRoutedDistPath: string;
+  targetDistPath: string;
   write: Writer;
-  prefix?: string;
 }
 export async function buildDistRoutesFromRouteTree({
   routeTree,
   groupedRoutes,
-  distPath,
-  baseRoute,
+  targetDistPath,
+  baseRoutedDistPath,
   write,
-  prefix = "/",
 }: BuildDistRoutesFromRouteTreeOptions): Promise<void> {
   for (const node of routeTree) {
     if (node.children) {
       await buildDistRoutesFromRouteTree({
         routeTree: node.children,
         groupedRoutes,
-        distPath,
+        targetDistPath,
+        baseRoutedDistPath,
         write,
-        prefix: path.join(prefix, node.isGrouper ? "" : node.pathSegment),
-        baseRoute,
       });
     } else {
       const distRoutePath =
         path.join(
-          distPath,
-          baseRoute,
-          prefix,
-          node.pathSegment.replace("/", ""),
-          node.pathSegment ? "" : "/index.html",
-        ) + (node.pathSegment === "" ? "" : ".html");
+          targetDistPath,
+          node.path,
+          node.isIndex ? "/index.html":"",
+        ) + (node.isIndex ? "" : ".html");
 
       const html = await generateHtml(
-        path.join(distPath, baseRoute),
-        groupedRoutes[path.posix.join(prefix, node.pathSegment)]?.[0]?.content,
+        baseRoutedDistPath, //? baseRoutedDistPath cuz it looks for assets in that directory, without which it'll crash.
+        groupedRoutes[node.path]?.[0]?.content,
       );
       await write(distRoutePath, html, "text/html");
     }

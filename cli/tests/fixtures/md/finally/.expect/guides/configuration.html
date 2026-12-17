@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,181 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="guide-configuration"><a href="#guide-configuration" class="heading-anchor">Guide: Configuration</a></h1>
+<p>Complete guide to configuring serve-my-md.</p>
+<h2 id="smmconfigjson"><a href="#smmconfigjson" class="heading-anchor">smm.config.json</a></h2>
+<p>Place at docs root. All options optional — merged with defaults.</p>
+<h3 id="minimal-config"><a href="#minimal-config" class="heading-anchor">Minimal Config</a></h3>
+<pre><code class="undefinedjson">{
+  &quot;rootTitle&quot;: &quot;My Docs&quot;,
+  &quot;baseRoute&quot;: &quot;/docs&quot;
+}
+</code></pre>
+<h3 id="full-config"><a href="#full-config" class="heading-anchor">Full Config</a></h3>
+<pre><code class="undefinedjson">{
+  &quot;rootTitle&quot;: &quot;My Documentation&quot;,
+  &quot;description&quot;: &quot;Comprehensive docs for my project&quot;,
+  &quot;baseRoute&quot;: &quot;/docs&quot;,
+  &quot;outDir&quot;: &quot;dist&quot;,
+  &quot;publicPath&quot;: &quot;public&quot;,
+  &quot;defaultTheme&quot;: &quot;auto&quot;,
+  &quot;favicon&quot;: &quot;/favicon.ico&quot;,
+  &quot;logo&quot;: &quot;/logo.svg&quot;,
+  &quot;name&quot;: &quot;My Project&quot;,
+  &quot;showNameWithLogo&quot;: true,
+  &quot;sortRoutes&quot;: true,
+  &quot;trimIndexFromPath&quot;: true,
+  &quot;version&quot;: &quot;2.1.0&quot;,
+  &quot;markdownItOptions&quot;: {
+    &quot;html&quot;: true,
+    &quot;breaks&quot;: true,
+    &quot;linkify&quot;: true,
+    &quot;typographer&quot;: false
+  },
+  &quot;fonts&quot;: {
+    &quot;title&quot;: { &quot;name&quot;: &quot;Inter&quot;, &quot;url&quot;: &quot;https://fonts.googleapis.com/...&quot; },
+    &quot;body&quot;: { &quot;name&quot;: &quot;Source Serif 4&quot;, &quot;url&quot;: &quot;https://fonts.googleapis.com/...&quot; },
+    &quot;mono&quot;: { &quot;name&quot;: &quot;JetBrains Mono&quot;, &quot;url&quot;: &quot;https://fonts.googleapis.com/...&quot; }
+  },
+  &quot;og&quot;: {
+    &quot;title&quot;: &quot;My Docs&quot;,
+    &quot;description&quot;: &quot;Documentation for my project&quot;,
+    &quot;type&quot;: &quot;website&quot;,
+    &quot;site_name&quot;: &quot;My Docs&quot;,
+    &quot;images&quot;: [{ &quot;image&quot;: &quot;/og.png&quot;, &quot;image:width&quot;: 1200, &quot;image:height&quot;: 630 }]
+  }
+}
+</code></pre>
+<h2 id="option-reference"><a href="#option-reference" class="heading-anchor">Option Reference</a></h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Required</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rootTitle</code></td>
+<td>No</td>
+<td>&quot;Serve My MD&quot;</td>
+<td>HTML <code>&lt;title&gt;</code></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>No</td>
+<td>&quot;A simple markdown...&quot;</td>
+<td>Meta description</td>
+</tr>
+<tr>
+<td><code>baseRoute</code></td>
+<td>No</td>
+<td>&quot;/&quot;</td>
+<td>URL prefix</td>
+</tr>
+<tr>
+<td><code>outDir</code></td>
+<td>No</td>
+<td>&quot;dist&quot;</td>
+<td>Build output dir</td>
+</tr>
+<tr>
+<td><code>publicPath</code></td>
+<td>No</td>
+<td>-</td>
+<td>Static assets dir</td>
+</tr>
+<tr>
+<td><code>defaultTheme</code></td>
+<td>No</td>
+<td>&quot;dark&quot;</td>
+<td>&quot;light&quot;|&quot;dark&quot;|&quot;auto&quot;</td>
+</tr>
+<tr>
+<td><code>favicon</code></td>
+<td>No</td>
+<td>&quot;&quot;</td>
+<td>Favicon path</td>
+</tr>
+<tr>
+<td><code>logo</code></td>
+<td>No</td>
+<td>&quot;&quot;</td>
+<td>Logo path</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>No</td>
+<td>&quot;Serve My MD&quot;</td>
+<td>Brand name</td>
+</tr>
+<tr>
+<td><code>showNameWithLogo</code></td>
+<td>No</td>
+<td>true</td>
+<td>Show name with logo</td>
+</tr>
+<tr>
+<td><code>sortRoutes</code></td>
+<td>No</td>
+<td>true</td>
+<td>Sort sidebar</td>
+</tr>
+<tr>
+<td><code>trimIndexFromPath</code></td>
+<td>No</td>
+<td>false</td>
+<td>Strip numeric prefixes</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>No</td>
+<td>-</td>
+<td>Version string</td>
+</tr>
+<tr>
+<td><code>markdownItOptions</code></td>
+<td>No</td>
+<td>{}</td>
+<td>markdown-it config</td>
+</tr>
+<tr>
+<td><code>fonts</code></td>
+<td>No</td>
+<td>{}</td>
+<td>Font config</td>
+</tr>
+<tr>
+<td><code>og</code></td>
+<td>No</td>
+<td>{}</td>
+<td>OpenGraph config</td>
+</tr>
+</tbody>
+</table>
+<h2 id="smmignore"><a href="#smmignore" class="heading-anchor">.smmignore</a></h2>
+<p>Place at docs root. Glob patterns, top-to-bottom evaluation.</p>
+<pre><code class="undefinedtext"># Comments start with #
+drafts/**
+private/**
+!private/keep.md  # Un-ignore
+*.tmp
+*.log
+</code></pre>
+<h2 id="config-precedence"><a href="#config-precedence" class="heading-anchor">Config Precedence</a></h2>
+<ol>
+<li>Built-in defaults</li>
+<li><code>smm.config.json</code> (your overrides)</li>
+<li>CLI flags (if any)</li>
+</ol>
+<h2 id="testing-config"><a href="#testing-config" class="heading-anchor">Testing Config</a></h2>
+<p>Validate config by building:</p>
+<pre><code class="undefinedbash">serve-my-md build -d ./docs
+</code></pre>
+<p>Check <code>dist/</code> for output.</p>
+</div>
     
   </body>
 </html>

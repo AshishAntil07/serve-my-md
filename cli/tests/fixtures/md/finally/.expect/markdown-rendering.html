@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,262 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="markdown-rendering"><a href="#markdown-rendering" class="heading-anchor">Markdown Rendering</a></h1>
+<p>Test page for <strong>markdown-it</strong> rendering with all supported features.</p>
+<h2 id="headings"><a href="#headings" class="heading-anchor">Headings</a></h2>
+<h1 id="heading-1"><a href="#heading-1" class="heading-anchor">Heading 1</a></h1>
+<h2 id="heading-2"><a href="#heading-2" class="heading-anchor">Heading 2</a></h2>
+<h3 id="heading-3"><a href="#heading-3" class="heading-anchor">Heading 3</a></h3>
+<h4 id="heading-4"><a href="#heading-4" class="heading-anchor">Heading 4</a></h4>
+<h5 id="heading-5"><a href="#heading-5" class="heading-anchor">Heading 5</a></h5>
+<h6 id="heading-6"><a href="#heading-6" class="heading-anchor">Heading 6</a></h6>
+<h2 id="text-formatting"><a href="#text-formatting" class="heading-anchor">Text Formatting</a></h2>
+<p><strong>Bold text</strong><br>
+<em>Italic text</em><br>
+<em><strong>Bold and italic</strong></em><br>
+<s>Strikethrough</s><br>
+<code>Inline code</code><br>
+<strong>Bold with <em>nested italic</em></strong></p>
+<h2 id="lists"><a href="#lists" class="heading-anchor">Lists</a></h2>
+<h3 id="unordered"><a href="#unordered" class="heading-anchor">Unordered</a></h3>
+<ul>
+<li>Item 1</li>
+<li>Item 2
+<ul>
+<li>Nested 2.1</li>
+<li>Nested 2.2</li>
+</ul>
+</li>
+<li>Item 3</li>
+</ul>
+<h3 id="ordered"><a href="#ordered" class="heading-anchor">Ordered</a></h3>
+<ol>
+<li>First item</li>
+<li>Second item
+<ol>
+<li>Nested ordered</li>
+<li>Another nested</li>
+</ol>
+</li>
+<li>Third item</li>
+</ol>
+<h3 id="task-lists"><a href="#task-lists" class="heading-anchor">Task Lists</a></h3>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Unchecked task</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Completed task</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Another task</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Done task</li>
+</ul>
+<h2 id="blockquotes"><a href="#blockquotes" class="heading-anchor">Blockquotes</a></h2>
+<blockquote>
+<p>Simple blockquote
+Continued on next line</p>
+</blockquote>
+<blockquote>
+<p><strong>Bold in blockquote</strong>
+<em>Italic in blockquote</em>
+<code>Code in blockquote</code>
+<a href="/finally/">Link in blockquote</a></p>
+</blockquote>
+<blockquote>
+<p>Nested blockquote</p>
+<blockquote>
+<p>Deeper level</p>
+<blockquote>
+<p>Even deeper</p>
+</blockquote>
+</blockquote>
+</blockquote>
+<h2 id="code-blocks"><a href="#code-blocks" class="heading-anchor">Code Blocks</a></h2>
+<h3 id="javascript"><a href="#javascript" class="heading-anchor">JavaScript</a></h3>
+<pre><code class="undefinedjavascript">function fibonacci(n) {
+  if (n &lt;= 1) return n;
+  return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+console.log(fibonacci(10)); // 55
+</code></pre>
+<h3 id="python"><a href="#python" class="heading-anchor">Python</a></h3>
+<pre><code class="undefinedpython">def hello(name: str) -&gt; str:
+    return f&quot;Hello, {name}!&quot;
+
+print(hello(&quot;World&quot;))
+</code></pre>
+<h3 id="bash"><a href="#bash" class="heading-anchor">Bash</a></h3>
+<pre><code class="undefinedbash"># Deploy script
+npm run build
+rsync -avz dist/ user@server:/var/www/docs/
+</code></pre>
+<h3 id="json"><a href="#json" class="heading-anchor">JSON</a></h3>
+<pre><code class="undefinedjson">{
+  &quot;name&quot;: &quot;serve-my-md&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;features&quot;: [&quot;markdown&quot;, &quot;static-site&quot;, &quot;search&quot;]
+}
+</code></pre>
+<h3 id="no-language"><a href="#no-language" class="heading-anchor">No Language</a></h3>
+<pre><code>Plain text code block
+No syntax highlighting
+</code></pre>
+<h2 id="tables"><a href="#tables" class="heading-anchor">Tables</a></h2>
+<h3 id="basic-table"><a href="#basic-table" class="heading-anchor">Basic Table</a></h3>
+<table>
+<thead>
+<tr>
+<th>Header 1</th>
+<th>Header 2</th>
+<th>Header 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cell 1</td>
+<td>Cell 2</td>
+<td>Cell 3</td>
+</tr>
+<tr>
+<td>Cell 4</td>
+<td>Cell 5</td>
+<td>Cell 6</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aligned-table"><a href="#aligned-table" class="heading-anchor">Aligned Table</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Left</th>
+<th style="text-align:center">Center</th>
+<th style="text-align:right">Right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">L1</td>
+<td style="text-align:center">C1</td>
+<td style="text-align:right">R1</td>
+</tr>
+<tr>
+<td style="text-align:left">L2</td>
+<td style="text-align:center">C2</td>
+<td style="text-align:right">R2</td>
+</tr>
+<tr>
+<td style="text-align:left">L3</td>
+<td style="text-align:center">C3</td>
+<td style="text-align:right">R3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="complex-table"><a href="#complex-table" class="heading-anchor">Complex Table</a></h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Supported</th>
+<th>Plugin</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Headings</td>
+<td>✅</td>
+<td>Core</td>
+<td>h1-h6</td>
+</tr>
+<tr>
+<td>Tables</td>
+<td>✅</td>
+<td>Core</td>
+<td>GFM style</td>
+</tr>
+<tr>
+<td>Footnotes</td>
+<td>✅</td>
+<td>markdown-it-footnote</td>
+<td><code>[^1]</code></td>
+</tr>
+<tr>
+<td>Task Lists</td>
+<td>✅</td>
+<td>markdown-it-task-lists</td>
+<td><code>- [ ]</code></td>
+</tr>
+<tr>
+<td>Syntax Highlight</td>
+<td>✅</td>
+<td>Prism.js</td>
+<td>Auto-load langs</td>
+</tr>
+<tr>
+<td>HTML</td>
+<td>✅</td>
+<td>Core</td>
+<td><code>html: true</code></td>
+</tr>
+<tr>
+<td>Typographer</td>
+<td>❌</td>
+<td>-</td>
+<td>Disabled default</td>
+</tr>
+</tbody>
+</table>
+<h2 id="horizontal-rules"><a href="#horizontal-rules" class="heading-anchor">Horizontal Rules</a></h2>
+<hr>
+<hr>
+<hr>
+<h2 id="links"><a href="#links" class="heading-anchor">Links</a></h2>
+<p><a href="https://example.com">External link</a><br>
+<a href="https://example.com" title="Example Site">Link with title</a><br>
+<a href="/finally/guides/getting-started">Internal link</a><br>
+<a href="/finally/guides/getting-started">Relative link</a><br>
+<a href="https://autolink.com">https://autolink.com</a><br>
+<a href="mailto:email@example.com">email@example.com</a></p>
+<h2 id="images"><a href="#images" class="heading-anchor">Images</a></h2>
+<p><img src="https://example.com/image.png" alt="Alt text" data-invalid-source="https://example.com/image.png"><br>
+<img src="https://example.com/image.png" alt="Image with title" title="Tooltip" data-invalid-source="https://example.com/image.png"><br>
+<img src="/assets/logo.png" alt="Local image" data-invalid-source="/assets/logo.png"></p>
+<h2 id="footnotes"><a href="#footnotes" class="heading-anchor">Footnotes</a></h2>
+<p>Here's a sentence with a footnote<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup>.</p>
+<p>Another footnote reference<sup class="footnote-ref"><a href="#fn2" id="fnref2">[2]</a></sup>.</p>
+<h2 id="html-in-markdown"><a href="#html-in-markdown" class="heading-anchor">HTML in Markdown</a></h2>
+<div class="custom-container">
+  <h4>Custom HTML Block</h4>
+  <p>This is rendered as raw HTML because <code>html: true</code> in config.</p>
+</div>
+<details>
+<summary>Click to expand</summary>
+Hidden content revealed on click!
+</details>
+<!-- HTML comment (not rendered) -->
+<h2 id="definition-lists-if-supported"><a href="#definition-lists-if-supported" class="heading-anchor">Definition Lists (if supported)</a></h2>
+<p>Term 1
+: Definition 1</p>
+<p>Term 2
+: Definition 2a
+: Definition 2b</p>
+<h2 id="abbreviations-if-supported"><a href="#abbreviations-if-supported" class="heading-anchor">Abbreviations (if supported)</a></h2>
+<p>*[HTML]: HyperText Markup Language
+*[CSS]: Cascading Style Sheets
+*[JS]: JavaScript</p>
+<p>HTML and CSS are web technologies. JS makes them interactive.</p>
+<h2 id="sub-superscript-if-typographer-enabled"><a href="#sub-superscript-if-typographer-enabled" class="heading-anchor">Sub/Superscript (if typographer enabled)</a></h2>
+<p>H~2~O and X^2^</p>
+<h2 id="smart-punctuation-if-typographer-enabled"><a href="#smart-punctuation-if-typographer-enabled" class="heading-anchor">Smart Punctuation (if typographer enabled)</a></h2>
+<p>&quot;Smart quotes&quot; and 'single quotes' and -- dashes -- and --- em dashes --- and ... ellipsis ...</p>
+<hr class="footnotes-sep">
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn1" class="footnote-item"><p>This is the first footnote with <strong>bold</strong> text. <a href="#fnref1" class="footnote-backref">↩︎</a></p>
+</li>
+<li id="fn2" class="footnote-item"><p>This is the second footnote. It can have multiple paragraphs.</p>
+<p>Indented paragraph in footnote. <a href="#fnref2" class="footnote-backref">↩︎</a></p>
+</li>
+</ol>
+</section>
+</div>
     
   </body>
 </html>

@@ -4,8 +4,8 @@ Regular directory `edge-cases/` — collapsible in sidebar, included in URL.
 
 ## Pages
 
-- [Empty Files](/finally/edge-cases/empty-files)
-- [Unicode Filenames](/finally/edge-cases/unicode-filenames)
-- [Long Paths](/finally/edge-cases/long-paths)
-- [Circular Links](/finally/edge-cases/circular-links)
-- [Mixed Content](/finally/edge-cases/mixed-content)
+- [Empty Files](/edge-cases/empty-files.md)
+- [Unicode Filenames](/edge-cases/unicode-filenames.md)
+- [Long Paths](/edge-cases/long-paths.md)
+- [Circular Links](/edge-cases/circular-links.md)
+- [Mixed Content](/edge-cases/mixed-content.md)

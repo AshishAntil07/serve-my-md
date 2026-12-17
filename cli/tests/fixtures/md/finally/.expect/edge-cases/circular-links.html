@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,64 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="edge-case-circular-links"><a href="#edge-case-circular-links" class="heading-anchor">Edge Case: Circular Links</a></h1>
+<p>Test page for circular internal link detection.</p>
+<h2 id="circular-link-scenarios"><a href="#circular-link-scenarios" class="heading-anchor">Circular Link Scenarios</a></h2>
+<h3 id="self-reference"><a href="#self-reference" class="heading-anchor">Self-Reference</a></h3>
+<p><a href="/finally/edge-cases/circular-links">Link to this page</a> — links to itself.</p>
+<h3 id="two-page-cycle"><a href="#two-page-cycle" class="heading-anchor">Two-Page Cycle</a></h3>
+<ul>
+<li><a href="#" data-invalid-reference="/edge-cases/circular-links-a.md">Page A</a> (if exists)</li>
+<li><a href="#" data-invalid-reference="/edge-cases/circular-links-b.md">Page B</a> (if exists)</li>
+</ul>
+<p>Page A links to Page B, Page B links to Page A.</p>
+<h3 id="three-page-cycle"><a href="#three-page-cycle" class="heading-anchor">Three-Page Cycle</a></h3>
+<p>Page A → Page B → Page C → Page A</p>
+<h3 id="chain-with-cycle"><a href="#chain-with-cycle" class="heading-anchor">Chain with Cycle</a></h3>
+<p>Page A → Page B → Page C → Page D → Page B (cycle at B)</p>
+<h2 id="link-validation-current-behavior"><a href="#link-validation-current-behavior" class="heading-anchor">Link Validation (Current Behavior)</a></h2>
+<p>Currently, serve-my-md:</p>
+<ol>
+<li>Parses all markdown links</li>
+<li>Checks if <code>.md</code> extension links resolve to existing files</li>
+<li>Marks invalid references with <code>data-invalid-reference</code> attribute</li>
+<li>Does NOT prevent build — only warns</li>
+</ol>
+<h2 id="test-links"><a href="#test-links" class="heading-anchor">Test Links</a></h2>
+<h3 id="valid-internal-links"><a href="#valid-internal-links" class="heading-anchor">Valid Internal Links</a></h3>
+<p><a href="/finally/">Home</a><br>
+<a href="/finally/guides/getting-started">Getting Started</a><br>
+<a href="/finally/markdown-rendering">Markdown Rendering</a></p>
+<h3 id="invalid-internal-links-should-be-flagged"><a href="#invalid-internal-links-should-be-flagged" class="heading-anchor">Invalid Internal Links (should be flagged)</a></h3>
+<p><a href="#" data-invalid-reference="/this-page-does-not-exist.md">Non-existent</a><br>
+<a href="#" data-invalid-reference="/another-missing-page.md">Also missing</a></p>
+<h3 id="external-links-always-valid"><a href="#external-links-always-valid" class="heading-anchor">External Links (always valid)</a></h3>
+<p><a href="https://example.com">Example</a><br>
+<a href="https://github.com">GitHub</a></p>
+<h3 id="relative-links"><a href="#relative-links" class="heading-anchor">Relative Links</a></h3>
+<p><a href="/finally/">Parent</a><br>
+<a href="/finally/edge-cases/unicode-filenames">Sibling</a></p>
+<h2 id="marked-invalid-links"><a href="#marked-invalid-links" class="heading-anchor">Marked Invalid Links</a></h2>
+<p>Invalid <code>.md</code> links get <code>data-invalid-reference</code> attribute for styling:</p>
+<pre><code class="undefinedhtml">&lt;a href=&quot;/missing&quot; data-invalid-reference=&quot;/missing&quot;&gt;Missing&lt;/a&gt;
+</code></pre>
+<p>Can style with CSS:</p>
+<pre><code class="undefinedcss">a[data-invalid-reference] {
+  color: red;
+  text-decoration: line-through;
+}
+</code></pre>
+<h2 id="testing-checklist"><a href="#testing-checklist" class="heading-anchor">Testing Checklist</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Self-references don't crash</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Two-page cycles don't crash</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Invalid <code>.md</code> links flagged</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Valid links work normally</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> External links untouched</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Relative links resolve</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Build completes with invalid links</li>
+</ul>
+</div>
     
   </body>
 </html>

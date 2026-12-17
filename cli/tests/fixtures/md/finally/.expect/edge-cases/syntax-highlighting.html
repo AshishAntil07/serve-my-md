@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,122 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="edge-case-syntax-highlighting"><a href="#edge-case-syntax-highlighting" class="heading-anchor">Edge Case: Syntax Highlighting</a></h1>
+<p>Test page for Prism.js syntax highlighting edge cases.</p>
+<h2 id="language-auto-detection"><a href="#language-auto-detection" class="heading-anchor">Language Auto-Detection</a></h2>
+<p>Prism auto-loads languages not in core bundle.</p>
+<h3 id="core-languages-built-in"><a href="#core-languages-built-in" class="heading-anchor">Core Languages (Built-in)</a></h3>
+<pre><code class="undefinedjavascript">// JavaScript - core
+const x = 1;
+</code></pre>
+<pre><code class="undefinedpython"># Python - core
+x = 1
+</code></pre>
+<pre><code class="undefinedcss">/* CSS - core */
+.x { color: red; }
+</code></pre>
+<h3 id="auto-loaded-languages"><a href="#auto-loaded-languages" class="heading-anchor">Auto-Loaded Languages</a></h3>
+<pre><code class="undefinedrust">// Rust - auto-loaded
+fn main() { println!(&quot;hello&quot;); }
+</code></pre>
+<pre><code class="undefinedgo">// Go - auto-loaded
+package main
+func main() { println(&quot;hello&quot;) }
+</code></pre>
+<pre><code class="undefinedkotlin">// Kotlin - auto-loaded
+fun main() { println(&quot;hello&quot;) }
+</code></pre>
+<pre><code class="undefinedswift">// Swift - auto-loaded
+print(&quot;hello&quot;)
+</code></pre>
+<pre><code class="undefinedtypescript">// TypeScript - auto-loaded
+const x: number = 1;
+</code></pre>
+<pre><code class="undefinedjsx">// JSX - auto-loaded
+const Comp = () =&gt; &lt;div&gt;Hello&lt;/div&gt;;
+</code></pre>
+<pre><code class="undefinedtsx">// TSX - auto-loaded
+const Comp = () =&gt; &lt;div&gt;Hello&lt;/div&gt;;
+</code></pre>
+<pre><code class="undefinedvue">// Vue - auto-loaded
+&lt;script setup&gt;
+const msg = 'hello'
+&lt;/script&gt;
+&lt;template&gt;&lt;div&gt;{{ msg }}&lt;/div&gt;&lt;/template&gt;
+</code></pre>
+<pre><code class="undefinedsvelte">// Svelte - auto-loaded
+&lt;script&gt;
+  let msg = 'hello'
+&lt;/script&gt;
+&lt;div&gt;{msg}&lt;/div&gt;
+</code></pre>
+<h2 id="edge-cases"><a href="#edge-cases" class="heading-anchor">Edge Cases</a></h2>
+<h3 id="unknown-language"><a href="#unknown-language" class="heading-anchor">Unknown Language</a></h3>
+<pre><code class="undefinedunknownlang">This language doesn't exist
+Should render as plain text
+</code></pre>
+<h3 id="empty-language"><a href="#empty-language" class="heading-anchor">Empty Language</a></h3>
+<pre><code>No language specified
+Plain text block
+</code></pre>
+<h3 id="language-with-special-chars"><a href="#language-with-special-chars" class="heading-anchor">Language with Special Chars</a></h3>
+<pre><code class="undefinedc++">// C++ - special chars in name
+#include &lt;iostream&gt;
+int main() { std::cout &lt;&lt; &quot;hello&quot;; }
+</code></pre>
+<pre><code class="undefinedc#">// C# - special chars
+using System;
+class Program { static void Main() { Console.WriteLine(&quot;hello&quot;); } }
+</code></pre>
+<pre><code class="undefinedf#">// F# - special chars
+printfn &quot;hello&quot;
+</code></pre>
+<pre><code class="undefinedobjective-c">// Objective-C - special chars
+#import &lt;Foundation/Foundation.h&gt;
+int main() { NSLog(@&quot;hello&quot;); return 0; }
+</code></pre>
+<h3 id="very-long-lines"><a href="#very-long-lines" class="heading-anchor">Very Long Lines</a></h3>
+<pre><code class="undefinedjavascript">// This line is extremely long to test horizontal scrolling behavior in code blocks and whether it breaks layout or wraps correctly across different viewport sizes and themes
+const veryLongVariableNameThatDescribesExactlyWhatThisVariableDoesInGreatDetailForTestingPurposes = &quot;This is also a very long string value that tests how the code block handles long content without breaking the layout or causing overflow issues&quot;;
+</code></pre>
+<h3 id="special-characters-in-code"><a href="#special-characters-in-code" class="heading-anchor">Special Characters in Code</a></h3>
+<pre><code class="undefinedjavascript">const special = &quot;Unicode: 中文 日本語 한국어 🎉🚀&quot;;
+const escaped = &quot;Quotes: \&quot;double\&quot; 'single' `backtick`&quot;;
+const symbols = &quot;Symbols: ∑ ∏ √ ∞ ≈ ≠ ≤ ≥ ± ÷ ×&quot;;
+const emoji = &quot;😀 😃 😄 😁 😆 😅 😂 🤣 🥲 ☺️ 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😗 😙 😚 😋 😛 😜 🤪 😝 🤑 🤗 🤭 🤫 🤔 🤐 🤨 😐 😑 😶 😏 😒 🙄 😬 🤥 😳 😟 😕 🙁 ☹️ 😮 😯 😲 😳 🥺 😦 😧 😨 😰 😥 😢 😭 😱 😖 😣 😞 😓 😩 😫 🥱 😤 😡 😠 🤬 😷 🤒 🤕 🤢 🤮 🤧 😷 🤒 🤕 🤢 🤮 🤧&quot;;
+</code></pre>
+<h3 id="nested-code-blocks-markdown-in-code"><a href="#nested-code-blocks-markdown-in-code" class="heading-anchor">Nested Code Blocks (Markdown in Code)</a></h3>
+<pre><code class="undefinedmarkdown">```javascript
+// This is code inside a markdown code block
+function test() {
+  return &quot;nested&quot;;
+}
+```
+</code></pre>
+<h3 id="line-highlighting-not-supported-by-default"><a href="#line-highlighting-not-supported-by-default" class="heading-anchor">Line Highlighting (Not Supported by Default)</a></h3>
+<pre><code class="undefinedjavascript">function test() {
+  const a = 1;  // No line highlighting by default
+  const b = 2;
+  return a + b;
+}
+</code></pre>
+<h2 id="theme-adaptation"><a href="#theme-adaptation" class="heading-anchor">Theme Adaptation</a></h2>
+<p>Code blocks should adapt to light/dark themes via CSS variables.</p>
+<h2 id="testing-checklist"><a href="#testing-checklist" class="heading-anchor">Testing Checklist</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Core languages highlight</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Auto-loaded languages highlight</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Unknown language falls back to plain text</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Empty language = plain text</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Special chars in language names work</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Very long lines scroll horizontally</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Unicode in code preserved</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Emoji in code preserved</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Nested code blocks work</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Theme adaptation works</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> No errors on auto-load</li>
+</ul>
+</div>
     
   </body>
 </html>

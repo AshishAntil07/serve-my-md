@@ -68,30 +68,29 @@ function SidebarComponent({
   const nestedLinks = useMemo(() => {
     const buildLinks = (
       pairs: typeof paths,
-      prefix: string
     ): Array<JSX.Element | null> => {
       return !loading
-        ? pairs!.map(({ label, children, isGrouper, pathSegment }, i) => {
-          if (prefix !== '/' && !label) return null;
+        ? pairs!.map(({ label, children, isGrouper, path }, i) => {
+          if (path.slice(baseRoute.length) !== "/" && !label) return null;
 
           return children ? (
             isGrouper ? (
               <SidebarGrouper key={i} label={label}>
-                {buildLinks(children, prefix)}
+                {buildLinks(children)}
               </SidebarGrouper>
             ) : (
               <SidebarCollapsible
                 key={i}
                 label={label}
-                href={prefix + '/' + pathSegment}
+                href={path}
               >
-                {buildLinks(children, prefix + '/' + pathSegment)}
+                {buildLinks(children)}
               </SidebarCollapsible>
             )
           ) : (
             <SidebarLink
               key={i}
-              href={prefix + '/' + pathSegment}
+              href={path}
               label={label}
             />
           );
@@ -110,7 +109,7 @@ function SidebarComponent({
             </React.Fragment>
           ];
     };
-    return buildLinks(paths, baseRoute || '/');
+    return buildLinks(paths);
   }, [loading, paths, baseRoute]);
 
   return (

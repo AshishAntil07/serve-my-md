@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,161 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="configuration-basics"><a href="#configuration-basics" class="heading-anchor">Configuration Basics</a></h1>
+<p>Learn how to customize your site with <code>smm.config.json</code>.</p>
+<h2 id="config-file"><a href="#config-file" class="heading-anchor">Config File</a></h2>
+<p>Create <code>smm.config.json</code> at your docs root:</p>
+<pre><code class="undefinedjson">{
+  &quot;rootTitle&quot;: &quot;My Documentation&quot;,
+  &quot;description&quot;: &quot;Awesome docs for my project&quot;,
+  &quot;baseRoute&quot;: &quot;/docs&quot;,
+  &quot;defaultTheme&quot;: &quot;dark&quot;,
+  &quot;sortRoutes&quot;: true,
+  &quot;trimIndexFromPath&quot;: true
+}
+</code></pre>
+<h2 id="all-config-options"><a href="#all-config-options" class="heading-anchor">All Config Options</a></h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Type</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rootTitle</code></td>
+<td>string</td>
+<td>&quot;Serve My MD&quot;</td>
+<td>Document <code>&lt;title&gt;</code></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>string</td>
+<td>&quot;A simple markdown...&quot;</td>
+<td>Meta description</td>
+</tr>
+<tr>
+<td><code>baseRoute</code></td>
+<td>string</td>
+<td>&quot;/&quot;</td>
+<td>Route prefix</td>
+</tr>
+<tr>
+<td><code>outDir</code></td>
+<td>string</td>
+<td>&quot;dist&quot;</td>
+<td>Output directory</td>
+</tr>
+<tr>
+<td><code>publicPath</code></td>
+<td>string</td>
+<td>-</td>
+<td>Static assets dir</td>
+</tr>
+<tr>
+<td><code>defaultTheme</code></td>
+<td>string</td>
+<td>&quot;dark&quot;</td>
+<td>Initial theme</td>
+</tr>
+<tr>
+<td><code>favicon</code></td>
+<td>string</td>
+<td>&quot;&quot;</td>
+<td>Favicon path/URL</td>
+</tr>
+<tr>
+<td><code>logo</code></td>
+<td>string</td>
+<td>&quot;&quot;</td>
+<td>Logo path/URL</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>&quot;Serve My MD&quot;</td>
+<td>Brand name</td>
+</tr>
+<tr>
+<td><code>showNameWithLogo</code></td>
+<td>boolean</td>
+<td>true</td>
+<td>Show name beside logo</td>
+</tr>
+<tr>
+<td><code>sortRoutes</code></td>
+<td>boolean</td>
+<td>true</td>
+<td>Sort route tree</td>
+</tr>
+<tr>
+<td><code>trimIndexFromPath</code></td>
+<td>boolean</td>
+<td>false</td>
+<td>Strip numeric prefixes</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>string</td>
+<td>-</td>
+<td>Version string</td>
+</tr>
+<tr>
+<td><code>markdownItOptions</code></td>
+<td>object</td>
+<td>{}</td>
+<td>markdown-it options</td>
+</tr>
+<tr>
+<td><code>fonts</code></td>
+<td>object</td>
+<td>{}</td>
+<td>Font configuration</td>
+</tr>
+<tr>
+<td><code>og</code></td>
+<td>object</td>
+<td>{}</td>
+<td>OpenGraph config</td>
+</tr>
+</tbody>
+</table>
+<h2 id="config-merging"><a href="#config-merging" class="heading-anchor">Config Merging</a></h2>
+<p>Your config is <strong>merged over defaults</strong>. Only specify what you want to override.</p>
+<h2 id="font-configuration"><a href="#font-configuration" class="heading-anchor">Font Configuration</a></h2>
+<pre><code class="undefinedjson">{
+  &quot;fonts&quot;: {
+    &quot;title&quot;: { &quot;name&quot;: &quot;Inter&quot;, &quot;url&quot;: &quot;https://fonts.googleapis.com/...&quot; },
+    &quot;body&quot;: { &quot;name&quot;: &quot;Source Serif 4&quot;, &quot;url&quot;: &quot;https://fonts.googleapis.com/...&quot; },
+    &quot;mono&quot;: { &quot;name&quot;: &quot;JetBrains Mono&quot;, &quot;url&quot;: &quot;https://fonts.googleapis.com/...&quot; }
+  }
+}
+</code></pre>
+<h2 id="opengraph-configuration"><a href="#opengraph-configuration" class="heading-anchor">OpenGraph Configuration</a></h2>
+<pre><code class="undefinedjson">{
+  &quot;og&quot;: {
+    &quot;title&quot;: &quot;My Docs&quot;,
+    &quot;description&quot;: &quot;Documentation for my project&quot;,
+    &quot;type&quot;: &quot;website&quot;,
+    &quot;site_name&quot;: &quot;My Docs&quot;,
+    &quot;images&quot;: [{ &quot;image&quot;: &quot;/og.png&quot;, &quot;image:width&quot;: 1200, &quot;image:height&quot;: 630 }]
+  }
+}
+</code></pre>
+<h2 id="markdown-it-options"><a href="#markdown-it-options" class="heading-anchor">Markdown-It Options</a></h2>
+<pre><code class="undefinedjson">{
+  &quot;markdownItOptions&quot;: {
+    &quot;html&quot;: true,
+    &quot;breaks&quot;: true,
+    &quot;linkify&quot;: true,
+    &quot;typographer&quot;: false
+  }
+}
+</code></pre>
+</div>
     
   </body>
 </html>

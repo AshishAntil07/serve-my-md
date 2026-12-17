@@ -28,7 +28,7 @@ Just code
 
 ## Only Link
 
-[Link](/test)
+[Link](/index.md)
 
 ## Only Image
 
@@ -70,6 +70,6 @@ Text
 
 ---
 
-[Link](/test)
+[Link](/index.md)
 
 `code`

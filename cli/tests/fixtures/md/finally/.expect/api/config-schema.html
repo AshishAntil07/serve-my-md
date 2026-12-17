@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,190 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="api-config-schema"><a href="#api-config-schema" class="heading-anchor">API: Config Schema</a></h1>
+<p>Complete JSON Schema for <code>smm.config.json</code>.</p>
+<h2 id="typescript-interface"><a href="#typescript-interface" class="heading-anchor">TypeScript Interface</a></h2>
+<pre><code class="undefinedtypescript">interface SmmConfig {
+  rootTitle?: string;
+  description?: string;
+  markdownItOptions?: Record&lt;string, any&gt;;
+  baseRoute?: string;
+  outDir?: string;
+  publicPath?: string;
+  defaultTheme?: string;
+  favicon?: string;
+  logo?: string;
+  name?: string;
+  showNameWithLogo?: boolean;
+  og?: OpenGraph;
+  sortRoutes?: boolean;
+  trimIndexFromPath?: boolean;
+  version?: string;
+  fonts?: {
+    title?: FontConfig;
+    body?: FontConfig;
+    mono?: FontConfig;
+  };
+}
+
+interface FontConfig {
+  name: string;
+  url?: string;
+}
+
+interface OpenGraph {
+  title?: string;
+  type?: string;
+  url?: string;
+  description?: string;
+  site_name?: string;
+  determiner?: &quot;a&quot; | &quot;an&quot; | &quot;the&quot; | &quot;auto&quot; | &quot;&quot;;
+  locale?: string;
+  &quot;locale:alternate&quot;?: string[];
+  images?: OpenGraphImage[];
+  videos?: OpenGraphVideo[];
+  audios?: OpenGraphAudio[];
+}
+
+interface OpenGraphImage {
+  image: string;
+  &quot;image:secure_url&quot;?: string;
+  &quot;image:type&quot;?: string;
+  &quot;image:width&quot;?: number;
+  &quot;image:height&quot;?: number;
+  &quot;image:alt&quot;?: string;
+}
+
+interface OpenGraphVideo {
+  video: string;
+  &quot;video:secure_url&quot;?: string;
+  &quot;video:type&quot;?: string;
+  &quot;video:width&quot;?: number;
+  &quot;video:height&quot;?: number;
+}
+
+interface OpenGraphAudio {
+  audio: string;
+  &quot;audio:secure_url&quot;?: string;
+  &quot;audio:type&quot;?: string;
+}
+</code></pre>
+<h2 id="json-schema-draft"><a href="#json-schema-draft" class="heading-anchor">JSON Schema (Draft)</a></h2>
+<pre><code class="undefinedjson">{
+  &quot;$schema&quot;: &quot;http://json-schema.org/draft-07/schema#&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;properties&quot;: {
+    &quot;rootTitle&quot;: { &quot;type&quot;: &quot;string&quot; },
+    &quot;description&quot;: { &quot;type&quot;: &quot;string&quot; },
+    &quot;markdownItOptions&quot;: { &quot;type&quot;: &quot;object&quot; },
+    &quot;baseRoute&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;pattern&quot;: &quot;^/.*&quot; },
+    &quot;outDir&quot;: { &quot;type&quot;: &quot;string&quot; },
+    &quot;publicPath&quot;: { &quot;type&quot;: &quot;string&quot; },
+    &quot;defaultTheme&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;light&quot;, &quot;dark&quot;, &quot;auto&quot;] },
+    &quot;favicon&quot;: { &quot;type&quot;: &quot;string&quot; },
+    &quot;logo&quot;: { &quot;type&quot;: &quot;string&quot; },
+    &quot;name&quot;: { &quot;type&quot;: &quot;string&quot; },
+    &quot;showNameWithLogo&quot;: { &quot;type&quot;: &quot;boolean&quot; },
+    &quot;sortRoutes&quot;: { &quot;type&quot;: &quot;boolean&quot; },
+    &quot;trimIndexFromPath&quot;: { &quot;type&quot;: &quot;boolean&quot; },
+    &quot;version&quot;: { &quot;type&quot;: &quot;string&quot; },
+    &quot;fonts&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;title&quot;: { &quot;$ref&quot;: &quot;#/definitions/font&quot; },
+        &quot;body&quot;: { &quot;$ref&quot;: &quot;#/definitions/font&quot; },
+        &quot;mono&quot;: { &quot;$ref&quot;: &quot;#/definitions/font&quot; }
+      }
+    },
+    &quot;og&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;title&quot;: { &quot;type&quot;: &quot;string&quot; },
+        &quot;type&quot;: { &quot;type&quot;: &quot;string&quot; },
+        &quot;url&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uri&quot; },
+        &quot;description&quot;: { &quot;type&quot;: &quot;string&quot; },
+        &quot;site_name&quot;: { &quot;type&quot;: &quot;string&quot; },
+        &quot;determiner&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;a&quot;, &quot;an&quot;, &quot;the&quot;, &quot;auto&quot;, &quot;&quot;] },
+        &quot;locale&quot;: { &quot;type&quot;: &quot;string&quot; },
+        &quot;locale:alternate&quot;: { &quot;type&quot;: &quot;array&quot;, &quot;items&quot;: { &quot;type&quot;: &quot;string&quot; } },
+        &quot;images&quot;: { &quot;type&quot;: &quot;array&quot;, &quot;items&quot;: { &quot;$ref&quot;: &quot;#/definitions/ogImage&quot; } },
+        &quot;videos&quot;: { &quot;type&quot;: &quot;array&quot;, &quot;items&quot;: { &quot;$ref&quot;: &quot;#/definitions/ogVideo&quot; } },
+        &quot;audios&quot;: { &quot;type&quot;: &quot;array&quot;, &quot;items&quot;: { &quot;$ref&quot;: &quot;#/definitions/ogAudio&quot; } }
+      }
+    }
+  },
+  &quot;definitions&quot;: {
+    &quot;font&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;required&quot;: [&quot;name&quot;],
+      &quot;properties&quot;: {
+        &quot;name&quot;: { &quot;type&quot;: &quot;string&quot; },
+        &quot;url&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;format&quot;: &quot;uri&quot; }
+      }
+    },
+    &quot;ogImage&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;required&quot;: [&quot;image&quot;],
+      &quot;properties&quot;: {
+        &quot;image&quot;: { &quot;type&quot;: &quot;string&quot; },
+        &quot;image:secure_url&quot;: { &quot;type&quot;: &quot;string&quot; },
+        &quot;image:type&quot;: { &quot;type&quot;: &quot;string&quot; },
+        &quot;image:width&quot;: { &quot;type&quot;: &quot;integer&quot;, &quot;minimum&quot;: 1 },
+        &quot;image:height&quot;: { &quot;type&quot;: &quot;integer&quot;, &quot;minimum&quot;: 1 },
+        &quot;image:alt&quot;: { &quot;type&quot;: &quot;string&quot; }
+      }
+    },
+    &quot;ogVideo&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;required&quot;: [&quot;video&quot;],
+      &quot;properties&quot;: {
+        &quot;video&quot;: { &quot;type&quot;: &quot;string&quot; },
+        &quot;video:secure_url&quot;: { &quot;type&quot;: &quot;string&quot; },
+        &quot;video:type&quot;: { &quot;type&quot;: &quot;string&quot; },
+        &quot;video:width&quot;: { &quot;type&quot;: &quot;integer&quot;, &quot;minimum&quot;: 1 },
+        &quot;video:height&quot;: { &quot;type&quot;: &quot;integer&quot;, &quot;minimum&quot;: 1 }
+      }
+    },
+    &quot;ogAudio&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;required&quot;: [&quot;audio&quot;],
+      &quot;properties&quot;: {
+        &quot;audio&quot;: { &quot;type&quot;: &quot;string&quot; },
+        &quot;audio:secure_url&quot;: { &quot;type&quot;: &quot;string&quot; },
+        &quot;audio:type&quot;: { &quot;type&quot;: &quot;string&quot; }
+      }
+    }
+  }
+}
+</code></pre>
+<h2 id="defaults"><a href="#defaults" class="heading-anchor">Defaults</a></h2>
+<pre><code class="undefinedjson">{
+  &quot;rootTitle&quot;: &quot;Serve My MD&quot;,
+  &quot;description&quot;: &quot;A simple markdown to static site builder.&quot;,
+  &quot;baseRoute&quot;: &quot;/&quot;,
+  &quot;defaultTheme&quot;: &quot;dark&quot;,
+  &quot;markdownItOptions&quot;: {
+    &quot;html&quot;: true,
+    &quot;xhtmlOut&quot;: true,
+    &quot;breaks&quot;: true,
+    &quot;langPrefix&quot;: &quot;language-&quot;,
+    &quot;linkify&quot;: true,
+    &quot;typographer&quot;: false
+  },
+  &quot;outDir&quot;: &quot;dist&quot;,
+  &quot;favicon&quot;: &quot;&quot;,
+  &quot;logo&quot;: &quot;&quot;,
+  &quot;name&quot;: &quot;Serve My MD&quot;,
+  &quot;showNameWithLogo&quot;: true,
+  &quot;sortRoutes&quot;: true,
+  &quot;trimIndexFromPath&quot;: false
+}
+</code></pre>
+<h2 id="validation-future"><a href="#validation-future" class="heading-anchor">Validation (Future)</a></h2>
+<p>Future: Zod-based validation with JSON Schema export.</p>
+<pre><code class="undefinedbash">serve-my-md doctor --validate-config
+</code></pre>
+</div>
     
   </body>
 </html>

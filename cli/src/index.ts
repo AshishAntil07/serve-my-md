@@ -114,7 +114,10 @@ md.linkify.set({ fuzzyEmail: false });
 
 if (finalConfig.publicPath)
   finalConfig.publicPath = path.join(partialState.options.directory, finalConfig.publicPath);
-  
+
+if (finalConfig.baseRoute)
+  finalConfig.baseRoute = finalConfig.baseRoute.replace(/\/+$/, "");
+
 const state: SharedState = {
   ...partialState,
   finalConfig,

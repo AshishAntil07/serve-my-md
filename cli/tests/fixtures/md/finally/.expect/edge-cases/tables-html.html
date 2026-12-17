@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,286 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="edge-case-tables--html"><a href="#edge-case-tables--html" class="heading-anchor">Edge Case: Tables &amp; HTML</a></h1>
+<p>Test page for GFM tables and HTML in markdown edge cases.</p>
+<h2 id="tables-edge-cases"><a href="#tables-edge-cases" class="heading-anchor">Tables Edge Cases</a></h2>
+<h3 id="basic-table"><a href="#basic-table" class="heading-anchor">Basic Table</a></h3>
+<table>
+<thead>
+<tr>
+<th>Header 1</th>
+<th>Header 2</th>
+<th>Header 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cell 1</td>
+<td>Cell 2</td>
+<td>Cell 3</td>
+</tr>
+<tr>
+<td>Cell 4</td>
+<td>Cell 5</td>
+<td>Cell 6</td>
+</tr>
+</tbody>
+</table>
+<h3 id="alignment"><a href="#alignment" class="heading-anchor">Alignment</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Left</th>
+<th style="text-align:center">Center</th>
+<th style="text-align:right">Right</th>
+<th>None</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">L</td>
+<td style="text-align:center">C</td>
+<td style="text-align:right">R</td>
+<td>N</td>
+</tr>
+</tbody>
+</table>
+<h3 id="empty-cells"><a href="#empty-cells" class="heading-anchor">Empty Cells</a></h3>
+<table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td>3</td>
+</tr>
+<tr>
+<td></td>
+<td>5</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>8</td>
+<td>9</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cells-with-rich-content"><a href="#cells-with-rich-content" class="heading-anchor">Cells with Rich Content</a></h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Markdown</th>
+<th>Rendered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bold</strong></td>
+<td><code>**text**</code></td>
+<td><strong>text</strong></td>
+</tr>
+<tr>
+<td><em>Italic</em></td>
+<td><code>*text*</code></td>
+<td><em>text</em></td>
+</tr>
+<tr>
+<td><code>Code</code></td>
+<td><code>`code`</code></td>
+<td><code>code</code></td>
+</tr>
+<tr>
+<td><a href="/finally/">Link</a></td>
+<td><code>[text](/url.md)</code></td>
+<td><a href="#" data-invalid-reference="/url.md">text</a></td>
+</tr>
+<tr>
+<td><img src="/x.png" alt="Img" data-invalid-source="/x.png"></td>
+<td><code>![alt](/url)</code></td>
+<td><img src="/url" alt="alt" data-invalid-source="/url"></td>
+</tr>
+<tr>
+<td><s>Strike</s></td>
+<td><code>~~text~~</code></td>
+<td><s>text</s></td>
+</tr>
+<tr>
+<td>Footnote<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup></td>
+<td><code>[^1]</code></td>
+<td>[^1]</td>
+</tr>
+</tbody>
+</table>
+<h3 id="very-wide-table"><a href="#very-wide-table" class="heading-anchor">Very Wide Table</a></h3>
+<table>
+<thead>
+<tr>
+<th>Col 1</th>
+<th>Col 2</th>
+<th>Col 3</th>
+<th>Col 4</th>
+<th>Col 5</th>
+<th>Col 6</th>
+<th>Col 7</th>
+<th>Col 8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>B</td>
+<td>C</td>
+<td>D</td>
+<td>E</td>
+<td>F</td>
+<td>G</td>
+<td>H</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<h3 id="table-with-unicode"><a href="#table-with-unicode" class="heading-anchor">Table with Unicode</a></h3>
+<table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Code</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chinese</td>
+<td><code>中文</code></td>
+<td>你好世界</td>
+</tr>
+<tr>
+<td>Japanese</td>
+<td><code>日本語</code></td>
+<td>こんにちは世界</td>
+</tr>
+<tr>
+<td>Korean</td>
+<td><code>한국어</code></td>
+<td>안녕하세요 세계</td>
+</tr>
+<tr>
+<td>Emoji</td>
+<td><code>🎉</code></td>
+<td>🎉🚀💯</td>
+</tr>
+</tbody>
+</table>
+<h2 id="html-in-markdown-edge-cases"><a href="#html-in-markdown-edge-cases" class="heading-anchor">HTML in Markdown Edge Cases</a></h2>
+<p>Enabled via <code>markdownItOptions.html: true</code>.</p>
+<h3 id="block-html"><a href="#block-html" class="heading-anchor">Block HTML</a></h3>
+<div class="custom-container">
+  <h4>Custom HTML Block</h4>
+  <p>This div is rendered as raw HTML.</p>
+  <ul>
+    <li>HTML list item 1</li>
+    <li>HTML list item 2</li>
+  </ul>
+</div>
+<h3 id="inline-html"><a href="#inline-html" class="heading-anchor">Inline HTML</a></h3>
+<p>Text with <span style="color: red;">inline HTML</span> and <strong>bold HTML</strong>.</p>
+<h3 id="html-with-markdown-inside"><a href="#html-with-markdown-inside" class="heading-anchor">HTML with Markdown Inside</a></h3>
+<div class="markdown-inside">
+<h2 id="markdown-inside-html"><a href="#markdown-inside-html" class="heading-anchor">Markdown Inside HTML</a></h2>
+<p>This <strong>works</strong> because <code>markdownItOptions.html: true</code>.</p>
+<ul>
+<li>List item 1</li>
+<li>List item 2</li>
+</ul>
+<pre><code class="undefinedjavascript">// Code inside HTML
+console.log(&quot;nested&quot;);
+</code></pre>
+</div>
+<h3 id="self-closing-tags-xhtml-output"><a href="#self-closing-tags-xhtml-output" class="heading-anchor">Self-Closing Tags (XHTML Output)</a></h3>
+<br />
+<hr />
+<img src="/test.png" alt="Test" />
+<input type="text" disabled />
+<h3 id="html-comments"><a href="#html-comments" class="heading-anchor">HTML Comments</a></h3>
+<!-- This is an HTML comment -->
+<p>Visible content</p>
+<!-- Another comment -->
+<h3 id="details-summary"><a href="#details-summary" class="heading-anchor">Details/Summary</a></h3>
+<details>
+<summary>Click to expand</summary>
+<p>Hidden content revealed on click!</p>
+<ul>
+<li>List item</li>
+<li><strong>Bold</strong> in details</li>
+</ul>
+<pre><code class="undefinedjavascript">// Code in details
+console.log(&quot;hidden&quot;);
+</code></pre>
+</details>
+<h3 id="script-style-tags"><a href="#script-style-tags" class="heading-anchor">Script/Style Tags</a></h3>
+<script>
+// This script tag rendered as-is (not executed in static HTML)
+console.log("This won't execute in static HTML");
+</script>
+<style>
+/* This style won't apply (scoped to component in SPA) */
+.test { color: red; }
+</style>
+<h3 id="invalid-html"><a href="#invalid-html" class="heading-anchor">Invalid HTML</a></h3>
+<div>Unclosed div
+<p>Paragraph after unclosed div
+<h3 id="mixed-html-and-markdown"><a href="#mixed-html-and-markdown" class="heading-anchor">Mixed HTML and Markdown</a></h3>
+<p><strong>Markdown bold</strong> then <span>HTML span</span> then <em>markdown italic</em>.</p>
+<blockquote>
+<p><strong>Markdown quote</strong> with <em>HTML emphasis</em>.</p>
+</blockquote>
+<ol>
+<li><strong>Markdown ordered</strong> with <strong>HTML strong</strong></li>
+<li><em>Markdown italic</em> with <code>HTML code</code></li>
+</ol>
+<h2 id="testing-checklist"><a href="#testing-checklist" class="heading-anchor">Testing Checklist</a></h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Basic tables render</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Alignment works</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Empty cells handled</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Rich content in cells works</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Wide tables scroll horizontally</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Unicode in tables works</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Block HTML renders</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Inline HTML renders</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Markdown in HTML works</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Self-closing tags (XHTML)</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> HTML comments preserved</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Details/summary works</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Script/style tags rendered (not executed)</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Invalid HTML handled gracefully</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Mixed HTML/markdown works</li>
+</ul>
+<hr class="footnotes-sep">
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn1" class="footnote-item"><p>Table footnote. <a href="#fnref1" class="footnote-backref">↩︎</a></p>
+</li>
+</ol>
+</section>
+</div>
     
   </body>
 </html>

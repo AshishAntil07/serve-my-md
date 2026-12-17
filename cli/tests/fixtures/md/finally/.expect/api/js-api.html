@@ -37,8 +37,8 @@
 <meta property="og:audio" content="/podcast.mp3">
 <meta property="og:audio:type" content="audio/mpeg">
     <title>Finally - Comprehensive Feature Test</title>
-    <link rel="stylesheet" href="/finally/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/finally/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/finally/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/finally/assets/index-4wYkD3wq.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -83,7 +83,73 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__</div>
+    <div id="app">__smm_static_temp_content__<h1 id="api-javascript-api"><a href="#api-javascript-api" class="heading-anchor">API: JavaScript API</a></h1>
+<p>Programmatic usage of serve-my-md (future feature).</p>
+<h2 id="current-status"><a href="#current-status" class="heading-anchor">Current Status</a></h2>
+<p><strong>Not yet available</strong> — serve-my-md is CLI-only currently.</p>
+<p>Planned for future release.</p>
+<h2 id="planned-api"><a href="#planned-api" class="heading-anchor">Planned API</a></h2>
+<pre><code class="undefinedtypescript">// Future API
+interface BuildOptions {
+  directory: string;
+  config?: Partial&lt;SmmConfig&gt;;
+  ignore?: string[];
+  onProgress?: (stage: string) =&gt; void;
+}
+
+interface BuildResult {
+  routes: Route[];
+  outputDir: string;
+  assets: Asset[];
+}
+
+async function build(options: BuildOptions): Promise&lt;BuildResult&gt;;
+async function dev(options: BuildOptions): Promise&lt;DevServer&gt;;
+</code></pre>
+<h2 id="example-usage-future"><a href="#example-usage-future" class="heading-anchor">Example Usage (Future)</a></h2>
+<pre><code class="undefinedjavascript">import { build, dev } from 'serve-my-md';
+
+// Build static site
+const result = await build({
+  directory: './docs',
+  config: {
+    rootTitle: 'My Docs',
+    baseRoute: '/docs',
+    defaultTheme: 'dark'
+  },
+  onProgress: (stage) =&gt; console.log(`Building: ${stage}`)
+});
+
+console.log(`Built ${result.routes.length} pages to ${result.outputDir}`);
+
+// Start dev server
+const server = await dev({
+  directory: './docs',
+  port: 3000
+});
+
+server.on('change', (file) =&gt; console.log(`Changed: ${file}`));
+</code></pre>
+<h2 id="use-cases"><a href="#use-cases" class="heading-anchor">Use Cases</a></h2>
+<ul>
+<li>Integrate into custom build pipelines</li>
+<li>Generate docs in CI/CD programmatically</li>
+<li>Custom plugin system</li>
+<li>Multi-site generation</li>
+<li>Watch mode integration</li>
+</ul>
+<h2 id="current-workaround"><a href="#current-workaround" class="heading-anchor">Current Workaround</a></h2>
+<p>Use CLI in scripts:</p>
+<pre><code class="undefinedjson">{
+  &quot;scripts&quot;: {
+    &quot;build:docs&quot;: &quot;serve-my-md build -d ./docs&quot;,
+    &quot;dev:docs&quot;: &quot;serve-my-md dev -d ./docs&quot;
+  }
+}
+</code></pre>
+<pre><code class="undefinedbash">npm run build:docs
+</code></pre>
+</div>
     
   </body>
 </html>
