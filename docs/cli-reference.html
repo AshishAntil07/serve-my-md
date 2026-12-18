@@ -13,10 +13,17 @@
     <meta property="og:title" content="Serve My MD Docs">
 <meta property="og:description" content="Documentation for serve-my-md, a CLI tool to generate static docs sites from markdown.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://serve-my-md.ashishantil.dev">
 <meta property="og:site_name" content="Serve My MD Docs">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://serve-my-md.ashishantil.dev/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Serve My MD Docs">
     <title>Serve My MD Docs</title>
-    <link rel="stylesheet" href="/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/assets/index-B8RLIGlU.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -64,7 +71,7 @@
     <div id="app">__smm_static_temp_content__<h1 id="cli-reference"><a href="#cli-reference" class="heading-anchor">CLI Reference</a></h1>
 <p><code>serve-my-md</code> has two commands: <code>build</code> and <code>dev</code>.</p>
 <h2 id="build"><a href="#build" class="heading-anchor"><code>build</code></a></h2>
-<pre><code class="undefinedbash">serve-my-md build [options]
+<pre class="language-bash"><code class="language-bash">serve-my-md build <span class="token punctuation">[</span>options<span class="token punctuation">]</span>
 </code></pre>
 <p>Builds the static site for a directory.</p>
 <table>
@@ -96,7 +103,7 @@
 </ol>
 <p>The default output directory is <code>dist/</code>; set <code>outDir</code> in config to change it. Output is nested under <code>baseRoute</code> when one is configured. See <a href="/build-output-and-assets">Build Output and Assets</a>.</p>
 <h2 id="dev"><a href="#dev" class="heading-anchor"><code>dev</code></a></h2>
-<pre><code class="undefinedbash">serve-my-md dev [options]
+<pre class="language-bash"><code class="language-bash">serve-my-md dev <span class="token punctuation">[</span>options<span class="token punctuation">]</span>
 </code></pre>
 <p>Starts a local development server.</p>
 <table>
@@ -117,7 +124,7 @@
 </tr>
 </tbody>
 </table>
-<p>The dev server builds the site into memory, watches the docs tree, and reloads connected browsers after changes. It does not write build output to disk. See <a href="/development-server">Development Server</a>.</p>
+<p>The dev server builds the site into memory, watches the docs tree, and refreshes connected browsers in place after changes (it clears the client-side cache and re-fetches data instead of reloading the tab). It does not write build output to disk. No prior <code>build</code> is needed. See <a href="/development-server">Development Server</a>.</p>
 <h2 id="global-options"><a href="#global-options" class="heading-anchor">Global options</a></h2>
 <ul>
 <li><code>-h, --help</code> — show help for the CLI or a command.</li>
@@ -125,7 +132,7 @@
 </ul>
 <h2 id="build-output-ssg"><a href="#build-output-ssg" class="heading-anchor">Build output (SSG)</a></h2>
 <p>Every route gets its own <code>.html</code> file with pre-rendered markdown content in the DOM. Vite-built CSS and JS assets are copied from the installed web package, and runtime data is written to <code>page_data/</code>:</p>
-<pre><code class="undefinedtext">dist/
+<pre class="language-text"><code class="language-text">dist/
   index.html
   getting-started.html
   guides/
@@ -173,13 +180,15 @@
 </ul>
 <h2 id="link-and-image-validation-markers"><a href="#link-and-image-validation-markers" class="heading-anchor">Link and image validation markers</a></h2>
 <ul>
-<li>Internal markdown links ending in <code>.md</code> that do not resolve to a scanned file get a <code>data-invalid-reference</code> attribute on the rendered anchor.</li>
+<li>Internal markdown links ending in <code>.md</code> that do not resolve to a scanned file get a <code>data-invalid-reference</code> attribute on the rendered anchor, and the anchor's <code>href</code> is set to <code>#</code>.</li>
 <li>Image sources that are not present under <code>publicPath</code> get a <code>data-invalid-source</code> attribute on the rendered image.</li>
+<li>Invalid internal links are also styled as errors in the rendered page.</li>
 </ul>
-<p>These markers do not fail the build; they are hooks for styling or CI checks.</p>
+<p>These markers do not fail the build; they are hooks for styling or CI checks. The in-page Orb reads them to show a per-page issue list in both dev and production.</p>
+<p>See <a href="/development-server">Development Server</a>.</p>
 <h2 id="logging"><a href="#logging" class="heading-anchor">Logging</a></h2>
 <p>Debug logging is opt-in:</p>
-<pre><code class="undefinedbash">DEBUG=true serve-my-md build -d ./docs
+<pre class="language-bash"><code class="language-bash"><span class="token assign-left variable">DEBUG</span><span class="token operator">=</span>true serve-my-md build <span class="token parameter variable">-d</span> ./docs
 </code></pre>
 <h2 id="removed-in-v2"><a href="#removed-in-v2" class="heading-anchor">Removed in v2</a></h2>
 <ul>

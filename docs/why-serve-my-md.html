@@ -13,10 +13,17 @@
     <meta property="og:title" content="Serve My MD Docs">
 <meta property="og:description" content="Documentation for serve-my-md, a CLI tool to generate static docs sites from markdown.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://serve-my-md.ashishantil.dev">
 <meta property="og:site_name" content="Serve My MD Docs">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://serve-my-md.ashishantil.dev/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Serve My MD Docs">
     <title>Serve My MD Docs</title>
-    <link rel="stylesheet" href="/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/assets/index-B8RLIGlU.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -65,7 +72,7 @@
 <h2 id="zero-friction-static-site"><a href="#zero-friction-static-site" class="heading-anchor">Zero-friction static site</a></h2>
 <p>serve-my-md generates a <strong>completely static site</strong> — every page is a standalone HTML file with pre-rendered content. No server, no database, no build-time backend. Deploy anywhere: CDN, GitHub Pages, Netlify, Vercel, S3, or a simple static file server.</p>
 <h2 id="a-real-development-workflow"><a href="#a-real-development-workflow" class="heading-anchor">A real development workflow</a></h2>
-<p>The <code>dev</code> command serves your site locally, watches markdown, config, and asset files, and reloads open pages as soon as something changes. It rebuilds in memory — no stale <code>dist/</code> folder to clean up while you iterate.</p>
+<p>The <code>dev</code> command serves your site locally, watches markdown, config, and asset files, and refreshes open pages in place as soon as something changes. It rebuilds in memory — no stale <code>dist/</code> folder to clean up while you iterate.</p>
 <h2 id="blazing-fast"><a href="#blazing-fast" class="heading-anchor">Blazing fast</a></h2>
 <p>Static HTML means instant first paint. After load, the React SPA takes over for seamless client-side navigation with intent-based preloading.</p>
 <h2 id="rich-markdown-support"><a href="#rich-markdown-support" class="heading-anchor">Rich markdown support</a></h2>
@@ -79,7 +86,7 @@
 <p>Every build emits a structured search index covering page titles, section headings, previews, and keywords. The search UI uses that index to return section-level results with direct anchors — no separate indexing step or external service.</p>
 <h2 id="custom-ordering"><a href="#custom-ordering" class="heading-anchor">Custom ordering</a></h2>
 <p>Control your page order with numeric filename prefixes:</p>
-<pre><code class="undefinedtext">1. intro.md
+<pre class="language-text"><code class="language-text">1. intro.md
 2. setup.md
 3. advanced.md
 </code></pre>
@@ -95,7 +102,7 @@
 <li>Semantic HTML structure</li>
 </ul>
 <h2 id="broken-references-are-visible"><a href="#broken-references-are-visible" class="heading-anchor">Broken references are visible</a></h2>
-<p>Internal markdown links that point at missing pages and image sources that are not present under <code>publicPath</code> are marked with <code>data-invalid-reference</code> / <code>data-invalid-source</code> attributes. You can style those markers or check for them in CI without breaking a build.</p>
+<p>Internal markdown links that point at missing pages and image sources that are not present under <code>publicPath</code> are marked with <code>data-invalid-reference</code> / <code>data-invalid-source</code> attributes. Broken links render with <code>href=&quot;#&quot;</code> and are styled as errors instead of navigating to a wrong page. The in-page <strong>Orb</strong> gives you a per-page list of those issues — in the dev server and in production builds — without making the build fail. You can also style those markers or check for them in CI.</p>
 <h2 id="great-user-experience"><a href="#great-user-experience" class="heading-anchor">Great user experience</a></h2>
 <ul>
 <li><strong>Site-wide search</strong> — instant full-text search with keyboard shortcut (Ctrl+Shift+F)</li>

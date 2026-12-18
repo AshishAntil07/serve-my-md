@@ -6,7 +6,7 @@ serve-my-md generates a **completely static site** — every page is a standalon
 
 ## A real development workflow
 
-The `dev` command serves your site locally, watches markdown, config, and asset files, and reloads open pages as soon as something changes. It rebuilds in memory — no stale `dist/` folder to clean up while you iterate.
+The `dev` command serves your site locally, watches markdown, config, and asset files, and refreshes open pages in place as soon as something changes. It rebuilds in memory — no stale `dist/` folder to clean up while you iterate.
 
 ## Blazing fast
 
@@ -50,7 +50,7 @@ Every page is a full HTML document with:
 
 ## Broken references are visible
 
-Internal markdown links that point at missing pages and image sources that are not present under `publicPath` are marked with `data-invalid-reference` / `data-invalid-source` attributes. You can style those markers or check for them in CI without breaking a build.
+Internal markdown links that point at missing pages and image sources that are not present under `publicPath` are marked with `data-invalid-reference` / `data-invalid-source` attributes. Broken links render with `href="#"` and are styled as errors instead of navigating to a wrong page. The in-page **Orb** gives you a per-page list of those issues — in the dev server and in production builds — without making the build fail. You can also style those markers or check for them in CI.
 
 ## Great user experience
 

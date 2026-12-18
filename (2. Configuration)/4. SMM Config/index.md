@@ -44,7 +44,7 @@ export interface SmmConfig {
 
 ## Path-related options in v2
 
-- `baseRoute` prefixes routes **and** nests the output directory.
+- `baseRoute` prefixes routes **and** nests the output directory. Trailing slashes are normalized, so `/docs` and `/docs/` behave the same.
 - `outDir` is resolved relative to the docs root.
 - `publicPath` is copied directly into the output and excluded from markdown scanning.
 

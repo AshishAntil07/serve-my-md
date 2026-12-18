@@ -13,10 +13,17 @@
     <meta property="og:title" content="Serve My MD Docs">
 <meta property="og:description" content="Documentation for serve-my-md, a CLI tool to generate static docs sites from markdown.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://serve-my-md.ashishantil.dev">
 <meta property="og:site_name" content="Serve My MD Docs">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://serve-my-md.ashishantil.dev/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Serve My MD Docs">
     <title>Serve My MD Docs</title>
-    <link rel="stylesheet" href="/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/assets/index-B8RLIGlU.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -79,7 +86,7 @@
 </ul>
 <p>Groupers are useful for visually grouping related pages without adding extra URL segments.</p>
 <p>Example:</p>
-<pre><code class="undefinedtext">docs/
+<pre class="language-text"><code class="language-text">docs/
   (Guides)/
     setup.md
     usage.md
@@ -90,7 +97,7 @@
 <li><code>/usage</code></li>
 </ul>
 <p>Sidebar:</p>
-<pre><code class="undefinedtext">Guides          ← grouper label (not a link)
+<pre class="language-text"><code class="language-text">Guides          ← grouper label (not a link)
   Setup
   Usage
 </code></pre>
@@ -105,7 +112,7 @@
 <li>Within each group (regulars and groupers), ordering is controlled by numeric prefixes and <code>localeCompare</code>.</li>
 </ul>
 <p>Example:</p>
-<pre><code class="undefinedtext">docs/
+<pre class="language-text"><code class="language-text">docs/
   index.md
   1. Getting Started.md
   2. CLI Reference.md
@@ -117,7 +124,7 @@
     structure.md
 </code></pre>
 <p>Sidebar order:</p>
-<pre><code class="undefinedtext">Home              ← index.md first
+<pre class="language-text"><code class="language-text">Home              ← index.md first
 Getting Started
 CLI Reference
 Guide             ← grouper label (after all regular files)
@@ -134,7 +141,7 @@ Examples          ← last grouper
 <li>are included in pathname segments of child files</li>
 </ul>
 <p>Example:</p>
-<pre><code class="undefinedtext">docs/
+<pre class="language-text"><code class="language-text">docs/
   guides/
     index.md
     setup.md
@@ -154,7 +161,7 @@ Examples          ← last grouper
 <p>The index prefix in filenames does not conflict with grouper indexes — they operate in separate sort tiers.</p>
 <h2 id="baseroute-and-routing"><a href="#baseroute-and-routing" class="heading-anchor"><code>baseRoute</code> and routing</a></h2>
 <p>When <code>baseRoute</code> is set, every route is prefixed with it:</p>
-<pre><code class="undefinedjson">{ &quot;baseRoute&quot;: &quot;/docs&quot; }
+<pre class="language-json"><code class="language-json"><span class="token punctuation">{</span> <span class="token property">"baseRoute"</span><span class="token operator">:</span> <span class="token string">"/docs"</span> <span class="token punctuation">}</span>
 </code></pre>
 <ul>
 <li><code>/setup</code> in markdown becomes <code>/docs/setup</code>.</li>

@@ -72,10 +72,11 @@ Search indexing used to be a future goal. v2 builds `page_data/search_index.json
 
 ## New in v2
 
-- `dev` command with file watching and live reload.
+- `dev` command with file watching and in-place refresh (no full page reload).
 - Build-time search index and section-level search results.
 - Heading anchors generated automatically.
-- `data-invalid-reference` / `data-invalid-source` markers for broken links and images.
+- `data-invalid-reference` / `data-invalid-source` markers for broken links and images; invalid links render as `href="#"`.
+- In-page Orb that lists broken references per page in both dev and production.
 
 ## Migration checklist
 

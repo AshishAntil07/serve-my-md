@@ -13,10 +13,17 @@
     <meta property="og:title" content="Serve My MD Docs">
 <meta property="og:description" content="Documentation for serve-my-md, a CLI tool to generate static docs sites from markdown.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://serve-my-md.ashishantil.dev">
 <meta property="og:site_name" content="Serve My MD Docs">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://serve-my-md.ashishantil.dev/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Serve My MD Docs">
     <title>Serve My MD Docs</title>
-    <link rel="stylesheet" href="/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/assets/index-B8RLIGlU.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -67,7 +74,7 @@
 <li><code>rootTitle</code>: document title.</li>
 <li><code>description</code>: default description.</li>
 <li><code>markdownItOptions</code>: markdown-it constructor options.</li>
-<li><code>baseRoute</code>: route base prefix; also nests the output directory.</li>
+<li><code>baseRoute</code>: route base prefix; also nests the output directory. Trailing slashes are normalized.</li>
 <li><code>outDir</code>: output directory name, relative to the docs root (default <code>&quot;dist&quot;</code>).</li>
 <li><code>publicPath</code>: directory to copy into the output and exclude from scanning.</li>
 <li><code>defaultTheme</code>: initial theme.</li>
@@ -82,39 +89,39 @@
 <li><code>fonts</code>: title/body/mono font names and optional stylesheet URLs.</li>
 </ul>
 <h2 id="default-values-used-when-user-config-is-missing"><a href="#default-values-used-when-user-config-is-missing" class="heading-anchor">Default values used when user config is missing</a></h2>
-<pre><code class="undefinedjson">{
-  &quot;rootTitle&quot;: &quot;Serve My MD&quot;,
-  &quot;description&quot;: &quot;A simple markdown to static site builder.&quot;,
-  &quot;baseRoute&quot;: &quot;/&quot;,
-  &quot;defaultTheme&quot;: &quot;dark&quot;,
-  &quot;markdownItOptions&quot;: {
-    &quot;html&quot;: true,
-    &quot;xhtmlOut&quot;: true,
-    &quot;breaks&quot;: true,
-    &quot;langPrefix&quot;: &quot;language-&quot;,
-    &quot;linkify&quot;: true,
-    &quot;typographer&quot;: false
-  },
-  &quot;outDir&quot;: &quot;dist&quot;,
-  &quot;favicon&quot;: &quot;&quot;,
-  &quot;logo&quot;: &quot;&quot;,
-  &quot;name&quot;: &quot;Serve My MD&quot;,
-  &quot;showNameWithLogo&quot;: true,
-  &quot;sortRoutes&quot;: true,
-  &quot;trimIndexFromPath&quot;: false
-}
+<pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"rootTitle"</span><span class="token operator">:</span> <span class="token string">"Serve My MD"</span><span class="token punctuation">,</span>
+  <span class="token property">"description"</span><span class="token operator">:</span> <span class="token string">"A simple markdown to static site builder."</span><span class="token punctuation">,</span>
+  <span class="token property">"baseRoute"</span><span class="token operator">:</span> <span class="token string">"/"</span><span class="token punctuation">,</span>
+  <span class="token property">"defaultTheme"</span><span class="token operator">:</span> <span class="token string">"dark"</span><span class="token punctuation">,</span>
+  <span class="token property">"markdownItOptions"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+    <span class="token property">"html"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+    <span class="token property">"xhtmlOut"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+    <span class="token property">"breaks"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+    <span class="token property">"langPrefix"</span><span class="token operator">:</span> <span class="token string">"language-"</span><span class="token punctuation">,</span>
+    <span class="token property">"linkify"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+    <span class="token property">"typographer"</span><span class="token operator">:</span> <span class="token boolean">false</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token property">"outDir"</span><span class="token operator">:</span> <span class="token string">"dist"</span><span class="token punctuation">,</span>
+  <span class="token property">"favicon"</span><span class="token operator">:</span> <span class="token string">""</span><span class="token punctuation">,</span>
+  <span class="token property">"logo"</span><span class="token operator">:</span> <span class="token string">""</span><span class="token punctuation">,</span>
+  <span class="token property">"name"</span><span class="token operator">:</span> <span class="token string">"Serve My MD"</span><span class="token punctuation">,</span>
+  <span class="token property">"showNameWithLogo"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+  <span class="token property">"sortRoutes"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+  <span class="token property">"trimIndexFromPath"</span><span class="token operator">:</span> <span class="token boolean">false</span>
+<span class="token punctuation">}</span>
 </code></pre>
 <h2 id="example"><a href="#example" class="heading-anchor">Example</a></h2>
-<pre><code class="undefinedjson">{
-  &quot;rootTitle&quot;: &quot;My Docs&quot;,
-  &quot;description&quot;: &quot;Team documentation&quot;,
-  &quot;baseRoute&quot;: &quot;/docs&quot;,
-  &quot;defaultTheme&quot;: &quot;dark&quot;,
-  &quot;sortRoutes&quot;: true,
-  &quot;trimIndexFromPath&quot;: true,
-  &quot;publicPath&quot;: &quot;public&quot;,
-  &quot;outDir&quot;: &quot;site&quot;
-}
+<pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"rootTitle"</span><span class="token operator">:</span> <span class="token string">"My Docs"</span><span class="token punctuation">,</span>
+  <span class="token property">"description"</span><span class="token operator">:</span> <span class="token string">"Team documentation"</span><span class="token punctuation">,</span>
+  <span class="token property">"baseRoute"</span><span class="token operator">:</span> <span class="token string">"/docs"</span><span class="token punctuation">,</span>
+  <span class="token property">"defaultTheme"</span><span class="token operator">:</span> <span class="token string">"dark"</span><span class="token punctuation">,</span>
+  <span class="token property">"sortRoutes"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+  <span class="token property">"trimIndexFromPath"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+  <span class="token property">"publicPath"</span><span class="token operator">:</span> <span class="token string">"public"</span><span class="token punctuation">,</span>
+  <span class="token property">"outDir"</span><span class="token operator">:</span> <span class="token string">"site"</span>
+<span class="token punctuation">}</span>
 </code></pre>
 <p>With this config:</p>
 <ul>

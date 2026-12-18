@@ -31,12 +31,13 @@ A tiny CLI that turns markdown files into a fast, SEO-friendly static docs site.
 
 ## What's new in v2
 
-- **`dev` command** — local development server with file watching and live reload.
+- **`dev` command** — local development server with file watching and in-place data refresh.
 - **`build` subcommand** — explicit build command: `serve-my-md build -d .`
 - **Build-time search index** — structured, section-level search data.
 - **New output layout** — `page_data/` artefacts alongside pre-rendered pages.
 - **baseRoute-aware output** — routes and files nested under your configured base.
-- **Link and image validation markers** — broken references surfaced as `data-*` attributes.
+- **Link and image validation markers** — broken references surfaced as `data-*` attributes, with invalid links rendered as `href="#"`.
+- **In-page issue Orb** — a floating, per-page list of broken links and images, shipped in both dev and production.
 
 ## Future goals
 

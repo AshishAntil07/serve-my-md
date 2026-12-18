@@ -13,10 +13,17 @@
     <meta property="og:title" content="Serve My MD Docs">
 <meta property="og:description" content="Documentation for serve-my-md, a CLI tool to generate static docs sites from markdown.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://serve-my-md.ashishantil.dev">
 <meta property="og:site_name" content="Serve My MD Docs">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://serve-my-md.ashishantil.dev/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Serve My MD Docs">
     <title>Serve My MD Docs</title>
-    <link rel="stylesheet" href="/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/assets/index-B8RLIGlU.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -126,11 +133,11 @@
 <li>Do not include <code>baseRoute</code> in the link. Include the grouper directory (<code>(1. Guide)</code>) and any numeric filename prefixes exactly as they appear on disk.</li>
 <li>Wrap destinations that contain spaces in angle brackets: <code>[Example](&lt;/1. Example MD.md&gt;)</code>. Without angle brackets, markdown-it does not parse the destination as a link.</li>
 <li>Always spell out <code>index.md</code> when linking to a directory landing page.</li>
-<li>Links that do not end in <code>.md</code> are treated as plain URLs and are left untouched. External links (<code>http://</code>, <code>https://</code>) are never rewritten.</li>
+<li>Links that do not end in <code>.md</code> are treated as plain URLs and are left untouched. External links (<code>http://</code>, <code>https://</code>) and protocol-relative links (<code>//example.com/...</code>) are never rewritten.</li>
 </ul>
-<p>If the <code>.md</code> target does not resolve to a file that was scanned, the rendered anchor still points at the computed route but also receives <code>data-invalid-reference</code>, making broken links easy to detect.</p>
+<p>If the <code>.md</code> target does not resolve to a file that was scanned, the anchor is given <code>data-invalid-reference</code> and its <code>href</code> is set to <code>#</code> instead of a broken route, so clicking it cannot navigate somewhere wrong. These links are also styled as errors, and the in-page Orb lists them. See <a href="/development-server">Development Server</a>.</p>
 <h2 id="images"><a href="#images" class="heading-anchor">Images</a></h2>
-<p>Images are rendered as normal markdown images. Sources that are not found under <code>publicPath</code> receive <code>data-invalid-source</code>.</p>
+<p>Images are rendered as normal markdown images. Sources that are not found under <code>publicPath</code> receive <code>data-invalid-source</code> and are surfaced by the in-page Orb together with invalid links.</p>
 <p>Remote images are not copied or transformed — host them yourself or place them under <code>publicPath</code>.</p>
 <h2 id="search-index"><a href="#search-index" class="heading-anchor">Search index</a></h2>
 <p>During parsing, the CLI builds a search index per page:</p>

@@ -13,10 +13,17 @@
     <meta property="og:title" content="Serve My MD Docs">
 <meta property="og:description" content="Documentation for serve-my-md, a CLI tool to generate static docs sites from markdown.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://serve-my-md.ashishantil.dev">
 <meta property="og:site_name" content="Serve My MD Docs">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://serve-my-md.ashishantil.dev/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Serve My MD Docs">
     <title>Serve My MD Docs</title>
-    <link rel="stylesheet" href="/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/assets/index-B8RLIGlU.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -69,7 +76,7 @@
 <li>Output is written under <code>&lt;outDir&gt;/&lt;baseRoute&gt;/</code>, so <code>outDir: &quot;dist&quot;</code> and <code>baseRoute: &quot;/docs&quot;</code> produces <code>dist/docs/</code>.</li>
 <li>The generated HTML references assets under the base route as well.</li>
 </ul>
-<p>Change the base in one place and every link and output file follows.</p>
+<p>Change the base in one place and every link and output file follows. Trailing slashes in <code>baseRoute</code> are normalized when the CLI loads config, so <code>/docs</code> and <code>/docs/</code> behave the same.</p>
 <h2 id="sorting-and-indexing"><a href="#sorting-and-indexing" class="heading-anchor">Sorting and indexing</a></h2>
 <p>Pages, directories, and groupers are sorted automatically when <code>sortRoutes: true</code>:</p>
 <ol>
@@ -137,12 +144,13 @@
 <p>The search UI queries this index locally, so no external search service is required.</p>
 <h2 id="broken-link-and-image-markers"><a href="#broken-link-and-image-markers" class="heading-anchor">Broken link and image markers</a></h2>
 <ul>
-<li>Unresolved internal <code>.md</code> links receive <code>data-invalid-reference</code>.</li>
+<li>Unresolved internal <code>.md</code> links receive <code>data-invalid-reference</code> and render with <code>href=&quot;#&quot;</code> so they cannot navigate to a wrong page.</li>
 <li>Image sources not found under <code>publicPath</code> receive <code>data-invalid-source</code>.</li>
+<li>Invalid internal links are also styled as errors in the rendered page.</li>
 </ul>
-<p>These attributes make broken references easy to find and style without making the build fail.</p>
+<p>These attributes make broken references easy to find and style without making the build fail. The in-page <strong>Orb</strong> uses them to show a per-page issue list in both the dev server and production builds. See <a href="/development-server">Development Server</a>.</p>
 <h2 id="development-server-live-reload"><a href="#development-server-live-reload" class="heading-anchor">Development server live reload</a></h2>
-<p><code>serve-my-md dev</code> rebuilds the site in memory when watched files change, then notifies connected browsers over a WebSocket to reload. A small reload script is injected before <code>&lt;/head&gt;</code> only in dev responses — it is never written into the production build.</p>
+<p><code>serve-my-md dev</code> rebuilds the site in memory when watched files change, then notifies connected browsers over a WebSocket. Instead of reloading the whole browser tab, the injected script clears the client-side route cache and app data store; the app then re-fetches the latest route data and re-renders the current page in place. The reload script is injected before <code>&lt;/head&gt;</code> only in dev responses — it is never written into the production build.</p>
 </div>
     
   </body>

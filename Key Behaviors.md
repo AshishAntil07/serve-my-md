@@ -8,7 +8,7 @@ Set `baseRoute` in `smm.config.json` (for example `/docs`) when the site is serv
 - Output is written under `<outDir>/<baseRoute>/`, so `outDir: "dist"` and `baseRoute: "/docs"` produces `dist/docs/`.
 - The generated HTML references assets under the base route as well.
 
-Change the base in one place and every link and output file follows.
+Change the base in one place and every link and output file follows. Trailing slashes in `baseRoute` are normalized when the CLI loads config, so `/docs` and `/docs/` behave the same.
 
 ## Sorting and indexing
 
@@ -96,11 +96,12 @@ The search UI queries this index locally, so no external search service is requi
 
 ## Broken link and image markers
 
-- Unresolved internal `.md` links receive `data-invalid-reference`.
+- Unresolved internal `.md` links receive `data-invalid-reference` and render with `href="#"` so they cannot navigate to a wrong page.
 - Image sources not found under `publicPath` receive `data-invalid-source`.
+- Invalid internal links are also styled as errors in the rendered page.
 
-These attributes make broken references easy to find and style without making the build fail.
+These attributes make broken references easy to find and style without making the build fail. The in-page **Orb** uses them to show a per-page issue list in both the dev server and production builds. See [Development Server](</(1. Guide)/Development Server.md>).
 
 ## Development server live reload
 
-`serve-my-md dev` rebuilds the site in memory when watched files change, then notifies connected browsers over a WebSocket to reload. A small reload script is injected before `</head>` only in dev responses — it is never written into the production build.
+`serve-my-md dev` rebuilds the site in memory when watched files change, then notifies connected browsers over a WebSocket. Instead of reloading the whole browser tab, the injected script clears the client-side route cache and app data store; the app then re-fetches the latest route data and re-renders the current page in place. The reload script is injected before `</head>` only in dev responses — it is never written into the production build.

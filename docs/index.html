@@ -13,10 +13,17 @@
     <meta property="og:title" content="Serve My MD Docs">
 <meta property="og:description" content="Documentation for serve-my-md, a CLI tool to generate static docs sites from markdown.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://serve-my-md.ashishantil.dev">
 <meta property="og:site_name" content="Serve My MD Docs">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://serve-my-md.ashishantil.dev/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Serve My MD Docs">
     <title>Serve My MD Docs</title>
-    <link rel="stylesheet" href="/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/assets/index-B8RLIGlU.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -91,12 +98,13 @@
 </ul>
 <h2 id="whats-new-in-v2"><a href="#whats-new-in-v2" class="heading-anchor">What's new in v2</a></h2>
 <ul>
-<li><strong><code>dev</code> command</strong> — local development server with file watching and live reload.</li>
+<li><strong><code>dev</code> command</strong> — local development server with file watching and in-place data refresh.</li>
 <li><strong><code>build</code> subcommand</strong> — explicit build command: <code>serve-my-md build -d .</code></li>
 <li><strong>Build-time search index</strong> — structured, section-level search data.</li>
 <li><strong>New output layout</strong> — <code>page_data/</code> artefacts alongside pre-rendered pages.</li>
 <li><strong>baseRoute-aware output</strong> — routes and files nested under your configured base.</li>
-<li><strong>Link and image validation markers</strong> — broken references surfaced as <code>data-*</code> attributes.</li>
+<li><strong>Link and image validation markers</strong> — broken references surfaced as <code>data-*</code> attributes, with invalid links rendered as <code>href=&quot;#&quot;</code>.</li>
+<li><strong>In-page issue Orb</strong> — a floating, per-page list of broken links and images, shipped in both dev and production.</li>
 </ul>
 <h2 id="future-goals"><a href="#future-goals" class="heading-anchor">Future goals</a></h2>
 <ul>

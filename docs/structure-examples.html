@@ -13,10 +13,17 @@
     <meta property="og:title" content="Serve My MD Docs">
 <meta property="og:description" content="Documentation for serve-my-md, a CLI tool to generate static docs sites from markdown.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://serve-my-md.ashishantil.dev">
 <meta property="og:site_name" content="Serve My MD Docs">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://serve-my-md.ashishantil.dev/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Serve My MD Docs">
     <title>Serve My MD Docs</title>
-    <link rel="stylesheet" href="/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/assets/index-B8RLIGlU.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -63,7 +70,7 @@
   <body class='loading'>
     <div id="app">__smm_static_temp_content__<h1 id="structure-examples"><a href="#structure-examples" class="heading-anchor">Structure Examples</a></h1>
 <h2 id="root-landing-page"><a href="#root-landing-page" class="heading-anchor">Root landing page</a></h2>
-<pre><code class="undefinedtext">docs/
+<pre class="language-text"><code class="language-text">docs/
   index.md
   about.md
 </code></pre>
@@ -73,7 +80,7 @@
 <li><code>/about</code></li>
 </ul>
 <h2 id="normal-directory-with-landing-page"><a href="#normal-directory-with-landing-page" class="heading-anchor">Normal directory with landing page</a></h2>
-<pre><code class="undefinedtext">docs/
+<pre class="language-text"><code class="language-text">docs/
   features/
     index.md
     tea.md
@@ -84,13 +91,13 @@
 <li><code>/features/tea</code></li>
 </ul>
 <h2 id="group-directory-not-in-pathname"><a href="#group-directory-not-in-pathname" class="heading-anchor">Group directory (not in pathname)</a></h2>
-<pre><code class="undefinedtext">docs/
+<pre class="language-text"><code class="language-text">docs/
   (Category)/
     tos.md
 </code></pre>
 <p>Route: <code>/tos</code></p>
 <h2 id="ordered-files-and-directories"><a href="#ordered-files-and-directories" class="heading-anchor">Ordered files and directories</a></h2>
-<pre><code class="undefinedtext">docs/
+<pre class="language-text"><code class="language-text">docs/
   1. Getting Started.md
   2. CLI Reference.md
   (1. Guide)/
@@ -105,12 +112,12 @@
 <li><code>/rendering</code></li>
 </ul>
 <h2 id="sub-path-deployment-with-baseroute"><a href="#sub-path-deployment-with-baseroute" class="heading-anchor">Sub-path deployment with <code>baseRoute</code></a></h2>
-<pre><code class="undefinedjson">{
-  &quot;baseRoute&quot;: &quot;/docs&quot;,
-  &quot;outDir&quot;: &quot;dist&quot;
-}
+<pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"baseRoute"</span><span class="token operator">:</span> <span class="token string">"/docs"</span><span class="token punctuation">,</span>
+  <span class="token property">"outDir"</span><span class="token operator">:</span> <span class="token string">"dist"</span>
+<span class="token punctuation">}</span>
 </code></pre>
-<pre><code class="undefinedtext">docs/
+<pre class="language-text"><code class="language-text">docs/
   index.md
   about.md
 </code></pre>
@@ -120,7 +127,7 @@
 <li><code>/docs/about</code></li>
 </ul>
 <p>Output:</p>
-<pre><code class="undefinedtext">dist/
+<pre class="language-text"><code class="language-text">dist/
   docs/
     index.html
     about.html

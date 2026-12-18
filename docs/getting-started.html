@@ -13,10 +13,17 @@
     <meta property="og:title" content="Serve My MD Docs">
 <meta property="og:description" content="Documentation for serve-my-md, a CLI tool to generate static docs sites from markdown.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://serve-my-md.ashishantil.dev">
 <meta property="og:site_name" content="Serve My MD Docs">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://serve-my-md.ashishantil.dev/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Serve My MD Docs">
     <title>Serve My MD Docs</title>
-    <link rel="stylesheet" href="/assets/index-Dxm-eZbc.css" />
-             <script type="module" src="/assets/index-n-ZRnZVH.js"></script>
+    <link rel="stylesheet" href="/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/assets/index-B8RLIGlU.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -63,19 +70,19 @@
   <body class='loading'>
     <div id="app">__smm_static_temp_content__<h1 id="getting-started"><a href="#getting-started" class="heading-anchor">Getting Started</a></h1>
 <h2 id="install"><a href="#install" class="heading-anchor">Install</a></h2>
-<pre><code class="undefinedbash">npm i -g serve-my-md
+<pre class="language-bash"><code class="language-bash"><span class="token function">npm</span> i <span class="token parameter variable">-g</span> serve-my-md
 </code></pre>
 <h2 id="build-your-site"><a href="#build-your-site" class="heading-anchor">Build your site</a></h2>
-<pre><code class="undefinedbash">serve-my-md build
+<pre class="language-bash"><code class="language-bash">serve-my-md build
 </code></pre>
 <p>Run it inside (or point it at) the folder that contains your markdown docs:</p>
-<pre><code class="undefinedbash">serve-my-md build --directory ./docs
+<pre class="language-bash"><code class="language-bash">serve-my-md build <span class="token parameter variable">--directory</span> ./docs
 </code></pre>
 <p>The build scans markdown files, writes pre-rendered HTML for every route, and emits the runtime data the web app needs. The default output directory is <code>dist/</code>, configurable with <code>outDir</code> in <code>smm.config.json</code>.</p>
 <h2 id="preview-and-iterate"><a href="#preview-and-iterate" class="heading-anchor">Preview and iterate</a></h2>
-<pre><code class="undefinedbash">serve-my-md dev --directory ./docs --port 3000
+<pre class="language-bash"><code class="language-bash">serve-my-md dev <span class="token parameter variable">--directory</span> ./docs <span class="token parameter variable">--port</span> <span class="token number">3000</span>
 </code></pre>
-<p>The <code>dev</code> command serves the generated site from memory, watches your markdown, config, and asset files, and reloads open pages when something changes. Nothing is written to <code>outDir</code> while the dev server is running.</p>
+<p>The <code>dev</code> command builds your site in memory, watches your docs tree, and refreshes open pages in place when something changes — no full page reload. Nothing is written to <code>outDir</code> while the dev server is running, and no prior <code>build</code> is needed.</p>
 <p>See <a href="/development-server">Development Server</a> for details.</p>
 <h2 id="what-gets-read-automatically"><a href="#what-gets-read-automatically" class="heading-anchor">What gets read automatically</a></h2>
 <p>At the docs root:</p>
@@ -85,7 +92,7 @@
 </ul>
 <p>Both are optional. Built-in defaults are used when they are missing. See <a href="/smm-config">SMM Config</a> and <a href="/smm-ignore">SMM Ignore</a>.</p>
 <h2 id="minimal-example"><a href="#minimal-example" class="heading-anchor">Minimal example</a></h2>
-<pre><code class="undefinedtext">docs/
+<pre class="language-text"><code class="language-text">docs/
   index.md
   guides/
     index.md
