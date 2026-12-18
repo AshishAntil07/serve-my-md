@@ -20,7 +20,6 @@ export default defineConfig({
   root: fileURLToPath(new URL('.', import.meta.url)),
   build: {
     outDir: "dist",
-    sourcemap: true
   },
   resolve: {
     alias: {
