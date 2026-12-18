@@ -10,6 +10,7 @@ import type { SearchIndexPage, Route } from "@shared/index.js";
 import constants from "@shared/constants.json" with { type: "json" };
 import Token from "markdown-it/lib/token.mjs";
 import fs from "fs/promises";
+import { unescapeAll } from "markdown-it/lib/common/utils.mjs";
 
 const DataAttributes = constants.DataAttributes;
 
@@ -38,7 +39,7 @@ export async function parseMD(
     },
   });
 
-  const content = state.mdParser.renderer.render(processedTokens, {}, {});
+  const content = state.mdParser.renderer.render(processedTokens, state.mdParser.options, {});
 
   return {
     route: {
@@ -72,6 +73,7 @@ const processors: Record<
   heading_open: processHeadingOpen,
   heading_close: processHeadingClose,
   link_open: processLinkOpen,
+  // fence: processFence,
   code_inline: processCodeInline,
   em_open: processKeywordOpen,
   strong_open: processKeywordOpen,
@@ -231,6 +233,15 @@ function processLinkOpen(token: Token, _: ProcessorState) {
     }
   }
 }
+
+// function processFence(token: Token, state: ProcessorState) {
+//   const rawInfo = token.info || '';
+//   const info = unescapeAll(rawInfo).trim();
+//   const [lang = '', ...rest] = info.split(/\s+/);
+//   const meta = rest.join(' ');
+
+  
+// }
 
 function processCodeInline(token: Token, state: ProcessorState) {
   const codeContent = token.content;

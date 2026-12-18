@@ -98,13 +98,26 @@ const finalConfig: SmmConfig = {
 
 const md = new MarkdownIt({
   ...finalConfig.markdownItOptions,
-  highlight: function (str, lang): string {
-    if (!Object.hasOwn(Prism.languages, lang)) {
-      loadLanguages([lang]);
+  highlight(str, lang): string {
+    const normalizedLang = (lang || '').trim().toLowerCase();
+  
+    if (normalizedLang && !Object.hasOwn(Prism.languages, normalizedLang)) {
+      try {
+        loadLanguages([normalizedLang]);
+      } catch {
+        logger.log("Unsupported language: " + normalizedLang, "warn");
+      }
     }
-
-    const highlighted = Prism.highlight(str, Prism.languages[lang], lang);
-    return `<pre class="language-${lang}"><code class="language-${lang}">${highlighted}</code></pre>`;
+  
+    const grammar = normalizedLang ? Prism.languages[normalizedLang] : undefined;
+    if (!grammar) {
+      const escaped = md.utils.escapeHtml(str);
+      const cls = normalizedLang ? ` class="language-${normalizedLang}"` : '';
+      return `<pre${cls}><code${cls}>${escaped}</code></pre>`;
+    }
+  
+    const highlighted = Prism.highlight(str, grammar, normalizedLang);
+    return `<pre class="language-${normalizedLang}"><code class="language-${normalizedLang}">${highlighted}</code></pre>`;
   },
 })
   .use(MarkdownItFootNote)

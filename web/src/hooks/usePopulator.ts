@@ -14,8 +14,6 @@ export default function usePopulator() {
   const routesCache = useContext(routesCacheContext);
   const store = useBaseStore();
 
-  console.log(routesCache.debugId);
-
   useEffect(() => {
     if (!store.meta)
       Api.fetchMeta().then((meta) => {
