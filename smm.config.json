@@ -20,12 +20,13 @@
     }
   },
   "outDir": "docs",
+  "baseRoute": "/v2",
   "publicPath": "public",
   "og": {
     "title": "Serve My MD Docs",
     "description": "Documentation for serve-my-md, a CLI tool to generate static docs sites from markdown.",
     "type": "website",
-    "url": "https://serve-my-md.ashishantil.dev",
+    "url": "https://serve-my-md.ashishantil.dev/v2",
     "site_name": "Serve My MD Docs",
     "locale": "en_US",
     "images": [

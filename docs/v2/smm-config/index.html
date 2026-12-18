@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <meta name="theme-color" content="#000000" />
+    <meta
+    name="description"
+      content="Docs for serve-my-md."
+      />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo:ital,wght@0,100..900;1,100..900&display=swap" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@100..900&display=swap" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap" />
+    <meta property="og:title" content="Serve My MD Docs">
+<meta property="og:description" content="Documentation for serve-my-md, a CLI tool to generate static docs sites from markdown.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://serve-my-md.ashishantil.dev/v2">
+<meta property="og:site_name" content="Serve My MD Docs">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://serve-my-md.ashishantil.dev/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Serve My MD Docs">
+    <title>Serve My MD Docs</title>
+    <link rel="stylesheet" href="/v2/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/v2/assets/index-B8RLIGlU.js"></script>
+    
+    <style>
+      @keyframes keep-rotating {
+        from {
+          transform: translate(-50%, -50%) rotate(0deg);
+        }
+        to {
+          transform: translate(-50%, -50%) rotate(360deg);
+        }
+      }
+
+      body.loading {
+        overflow: hidden;
+
+        &::before {
+          content: '';
+          position: fixed;
+          inset: 0;
+          z-index: 50;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background-color: rgba(255, 255, 255, 0.8);
+          backdrop-filter: blur(4px);
+        }
+
+        &::after {
+          content: '';
+          position: fixed;
+          width: 4rem;
+          height: 4rem;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          z-index: 51;
+          border: 4px solid #3498db;
+          border-top-color: transparent;
+          border-radius: 50%;
+          animation: keep-rotating 1s linear infinite;
+        }
+      }
+    </style>
+  </head>
+  <body class='loading'>
+    <div id="app">__smm_static_temp_content__<h1 id="smmconfigjson"><a href="#smmconfigjson" class="heading-anchor">smm.config.json</a></h1>
+<p>Place <code>smm.config.json</code> at the docs root.</p>
+<p>Defaults are merged with your overrides, so you only need to specify what you want to change.</p>
+<p>Default values come from the CLI's built-in config at <code>cli/src/smm.config.json</code>.</p>
+<p>This is the complete schema:</p>
+<pre class="language-typescript"><code class="language-typescript"><span class="token keyword">export</span> <span class="token keyword">interface</span> <span class="token class-name">SmmConfig</span> <span class="token punctuation">{</span>
+  rootTitle<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
+  description<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
+  markdownItOptions<span class="token operator">?</span><span class="token operator">:</span> Record<span class="token operator">&lt;</span><span class="token builtin">string</span><span class="token punctuation">,</span> <span class="token builtin">any</span><span class="token operator">></span><span class="token punctuation">;</span>
+  baseRoute<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
+  outDir<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
+  publicPath<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
+  defaultTheme<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
+  favicon<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
+  logo<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
+  name<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
+  showNameWithLogo<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">boolean</span><span class="token punctuation">;</span>
+  og<span class="token operator">?</span><span class="token operator">:</span> OpenGraph<span class="token punctuation">;</span>
+  sortRoutes<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">boolean</span><span class="token punctuation">;</span>
+  trimIndexFromPath<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">boolean</span><span class="token punctuation">;</span>
+  version<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
+  fonts<span class="token operator">?</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+    title<span class="token operator">?</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+      name<span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
+      url<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+    body<span class="token operator">?</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+      name<span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
+      url<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+    mono<span class="token operator">?</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+      name<span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
+      url<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+  <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre>
+<h2 id="path-related-options-in-v2"><a href="#path-related-options-in-v2" class="heading-anchor">Path-related options in v2</a></h2>
+<ul>
+<li><code>baseRoute</code> prefixes routes <strong>and</strong> nests the output directory. Trailing slashes are normalized, so <code>/docs</code> and <code>/docs/</code> behave the same.</li>
+<li><code>outDir</code> is resolved relative to the docs root.</li>
+<li><code>publicPath</code> is copied directly into the output and excluded from markdown scanning.</li>
+</ul>
+<p>Read next:</p>
+<ul>
+<li><a href="/v2/smm-config/defaults-and-options">Defaults and Options</a></li>
+<li><a href="/v2/smm-config/trim-and-ordering">Trim and Ordering</a></li>
+<li><a href="/v2/smm-config/opengraph">OpenGraph</a></li>
+</ul>
+</div>
+    
+  </body>
+</html>

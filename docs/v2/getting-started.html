@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <meta name="theme-color" content="#000000" />
+    <meta
+    name="description"
+      content="Docs for serve-my-md."
+      />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo:ital,wght@0,100..900;1,100..900&display=swap" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@100..900&display=swap" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap" />
+    <meta property="og:title" content="Serve My MD Docs">
+<meta property="og:description" content="Documentation for serve-my-md, a CLI tool to generate static docs sites from markdown.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://serve-my-md.ashishantil.dev/v2">
+<meta property="og:site_name" content="Serve My MD Docs">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://serve-my-md.ashishantil.dev/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Serve My MD Docs">
+    <title>Serve My MD Docs</title>
+    <link rel="stylesheet" href="/v2/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/v2/assets/index-B8RLIGlU.js"></script>
+    
+    <style>
+      @keyframes keep-rotating {
+        from {
+          transform: translate(-50%, -50%) rotate(0deg);
+        }
+        to {
+          transform: translate(-50%, -50%) rotate(360deg);
+        }
+      }
+
+      body.loading {
+        overflow: hidden;
+
+        &::before {
+          content: '';
+          position: fixed;
+          inset: 0;
+          z-index: 50;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background-color: rgba(255, 255, 255, 0.8);
+          backdrop-filter: blur(4px);
+        }
+
+        &::after {
+          content: '';
+          position: fixed;
+          width: 4rem;
+          height: 4rem;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          z-index: 51;
+          border: 4px solid #3498db;
+          border-top-color: transparent;
+          border-radius: 50%;
+          animation: keep-rotating 1s linear infinite;
+        }
+      }
+    </style>
+  </head>
+  <body class='loading'>
+    <div id="app">__smm_static_temp_content__<h1 id="getting-started"><a href="#getting-started" class="heading-anchor">Getting Started</a></h1>
+<h2 id="install"><a href="#install" class="heading-anchor">Install</a></h2>
+<pre class="language-bash"><code class="language-bash"><span class="token function">npm</span> i <span class="token parameter variable">-g</span> serve-my-md
+</code></pre>
+<h2 id="build-your-site"><a href="#build-your-site" class="heading-anchor">Build your site</a></h2>
+<pre class="language-bash"><code class="language-bash">serve-my-md build
+</code></pre>
+<p>Run it inside (or point it at) the folder that contains your markdown docs:</p>
+<pre class="language-bash"><code class="language-bash">serve-my-md build <span class="token parameter variable">--directory</span> ./docs
+</code></pre>
+<p>The build scans markdown files, writes pre-rendered HTML for every route, and emits the runtime data the web app needs. The default output directory is <code>dist/</code>, configurable with <code>outDir</code> in <code>smm.config.json</code>.</p>
+<h2 id="preview-and-iterate"><a href="#preview-and-iterate" class="heading-anchor">Preview and iterate</a></h2>
+<pre class="language-bash"><code class="language-bash">serve-my-md dev <span class="token parameter variable">--directory</span> ./docs <span class="token parameter variable">--port</span> <span class="token number">3000</span>
+</code></pre>
+<p>The <code>dev</code> command builds your site in memory, watches your docs tree, and refreshes open pages in place when something changes — no full page reload. Nothing is written to <code>outDir</code> while the dev server is running, and no prior <code>build</code> is needed.</p>
+<p>See <a href="/v2/development-server">Development Server</a> for details.</p>
+<h2 id="what-gets-read-automatically"><a href="#what-gets-read-automatically" class="heading-anchor">What gets read automatically</a></h2>
+<p>At the docs root:</p>
+<ul>
+<li><code>smm.config.json</code> (optional)</li>
+<li><code>.smmignore</code> (optional)</li>
+</ul>
+<p>Both are optional. Built-in defaults are used when they are missing. See <a href="/v2/smm-config">SMM Config</a> and <a href="/v2/smm-ignore">SMM Ignore</a>.</p>
+<h2 id="minimal-example"><a href="#minimal-example" class="heading-anchor">Minimal example</a></h2>
+<pre class="language-text"><code class="language-text">docs/
+  index.md
+  guides/
+    index.md
+    installation.md
+</code></pre>
+<p>Routes:</p>
+<ul>
+<li><code>/</code></li>
+<li><code>/guides</code></li>
+<li><code>/guides/installation</code></li>
+</ul>
+<p><code>index.md</code> is the landing page for its directory and never appears in the URL pathname. See <a href="/v2/routing-and-sidebar-patterns">Routing and Sidebar Patterns</a> for groupers and ordering.</p>
+<h2 id="next-steps"><a href="#next-steps" class="heading-anchor">Next steps</a></h2>
+<ul>
+<li><a href="/v2/cli-reference">CLI Reference</a></li>
+<li><a href="/v2/development-server">Development Server</a></li>
+<li><a href="/v2/build-output-and-assets">Build Output and Assets</a></li>
+<li><a href="/v2/migrating-to-v2">Migrating to v2</a></li>
+<li><a href="/v2/smm-config">SMM Config</a></li>
+</ul>
+</div>
+    
+  </body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <meta name="theme-color" content="#000000" />
+    <meta
+    name="description"
+      content="Docs for serve-my-md."
+      />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo:ital,wght@0,100..900;1,100..900&display=swap" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@100..900&display=swap" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap" />
+    <meta property="og:title" content="Serve My MD Docs">
+<meta property="og:description" content="Documentation for serve-my-md, a CLI tool to generate static docs sites from markdown.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://serve-my-md.ashishantil.dev/v2">
+<meta property="og:site_name" content="Serve My MD Docs">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://serve-my-md.ashishantil.dev/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Serve My MD Docs">
+    <title>Serve My MD Docs</title>
+    <link rel="stylesheet" href="/v2/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/v2/assets/index-B8RLIGlU.js"></script>
+    
+    <style>
+      @keyframes keep-rotating {
+        from {
+          transform: translate(-50%, -50%) rotate(0deg);
+        }
+        to {
+          transform: translate(-50%, -50%) rotate(360deg);
+        }
+      }
+
+      body.loading {
+        overflow: hidden;
+
+        &::before {
+          content: '';
+          position: fixed;
+          inset: 0;
+          z-index: 50;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background-color: rgba(255, 255, 255, 0.8);
+          backdrop-filter: blur(4px);
+        }
+
+        &::after {
+          content: '';
+          position: fixed;
+          width: 4rem;
+          height: 4rem;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          z-index: 51;
+          border: 4px solid #3498db;
+          border-top-color: transparent;
+          border-radius: 50%;
+          animation: keep-rotating 1s linear infinite;
+        }
+      }
+    </style>
+  </head>
+  <body class='loading'>
+    <div id="app">__smm_static_temp_content__<h1 id="trim-and-ordering"><a href="#trim-and-ordering" class="heading-anchor">Trim and Ordering</a></h1>
+<p>Use numbered file names to force custom ordering:</p>
+<ul>
+<li><code>1. intro.md</code></li>
+<li><code>2. install.md</code></li>
+</ul>
+<p>When <code>trimIndexFromPath</code> is <code>true</code>, the numeric prefixes are removed from emitted route names while order stays controlled by your naming.</p>
+<p>Input files:</p>
+<pre class="language-text"><code class="language-text">1. blahblah.md
+2. blhalbhablah.md
+</code></pre>
+<p>Emitted routes:</p>
+<ul>
+<li><code>/blahblah</code></li>
+<li><code>/blhalbhablah</code></li>
+</ul>
+<p>If <code>trimIndexFromPath</code> is <code>false</code>, or not present, then the emitted routes would be:</p>
+<ul>
+<li><code>/1-blahblah</code></li>
+<li><code>/2-blhalbhablah</code></li>
+</ul>
+<p>When <code>baseRoute</code> is set, these paths are additionally prefixed with it (for example <code>/docs/blahblah</code>).</p>
+<p>If route sorting is enabled, routes are sorted lexicographically, with grouped <code>(Name)</code> directories ordered after regular names at the same level. Indexing can also be used for grouper directories (directories whose names are enclosed within parentheses) to determine their order.</p>
+<p>Ordering is independent of <code>outDir</code> and <code>baseRoute</code> — those only affect where the files are written and the URL prefix.</p>
+</div>
+    
+  </body>
+</html>

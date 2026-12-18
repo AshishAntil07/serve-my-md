@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <meta name="theme-color" content="#000000" />
+    <meta
+    name="description"
+      content="Docs for serve-my-md."
+      />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo:ital,wght@0,100..900;1,100..900&display=swap" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@100..900&display=swap" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap" />
+    <meta property="og:title" content="Serve My MD Docs">
+<meta property="og:description" content="Documentation for serve-my-md, a CLI tool to generate static docs sites from markdown.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://serve-my-md.ashishantil.dev/v2">
+<meta property="og:site_name" content="Serve My MD Docs">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://serve-my-md.ashishantil.dev/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Serve My MD Docs">
+    <title>Serve My MD Docs</title>
+    <link rel="stylesheet" href="/v2/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/v2/assets/index-B8RLIGlU.js"></script>
+    
+    <style>
+      @keyframes keep-rotating {
+        from {
+          transform: translate(-50%, -50%) rotate(0deg);
+        }
+        to {
+          transform: translate(-50%, -50%) rotate(360deg);
+        }
+      }
+
+      body.loading {
+        overflow: hidden;
+
+        &::before {
+          content: '';
+          position: fixed;
+          inset: 0;
+          z-index: 50;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background-color: rgba(255, 255, 255, 0.8);
+          backdrop-filter: blur(4px);
+        }
+
+        &::after {
+          content: '';
+          position: fixed;
+          width: 4rem;
+          height: 4rem;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          z-index: 51;
+          border: 4px solid #3498db;
+          border-top-color: transparent;
+          border-radius: 50%;
+          animation: keep-rotating 1s linear infinite;
+        }
+      }
+    </style>
+  </head>
+  <body class='loading'>
+    <div id="app">__smm_static_temp_content__<h1 id="markdown-and-rendering"><a href="#markdown-and-rendering" class="heading-anchor">Markdown and Rendering</a></h1>
+<p>The CLI uses <code>markdown-it</code> and includes:</p>
+<ul>
+<li>footnotes support</li>
+<li>task lists support</li>
+</ul>
+<p>Code highlighting is enabled through Prism with language classes like <code>language-js</code>. Unknown languages are loaded automatically when possible.</p>
+<p>Useful notes:</p>
+<ul>
+<li><code>linkify</code> is enabled by default in config options.</li>
+<li><code>fuzzyEmail</code> linkification is disabled.</li>
+<li>You can override markdown-it behavior via <code>markdownItOptions</code> in <code>smm.config.json</code>.</li>
+</ul>
+<h2 id="heading-anchors"><a href="#heading-anchors" class="heading-anchor">Heading anchors</a></h2>
+<p>Every heading receives a generated <code>id</code> and an anchor link (<code>.heading-anchor</code>) so sections can be linked directly. The same slug is used in the search index.</p>
+<h2 id="linking-to-other-pages"><a href="#linking-to-other-pages" class="heading-anchor">Linking to other pages</a></h2>
+<p>Always link to the <strong>markdown source file</strong>, not the generated route. Write the path exactly as it exists in your docs directory, starting with <code>/</code> and without the configured <code>baseRoute</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Write this</th>
+<th>Not this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Page in the docs root</td>
+<td><code>[CLI Reference](/2. CLI Reference.md)</code></td>
+<td><code>[CLI Reference](/cli-reference)</code></td>
+</tr>
+<tr>
+<td>Page in a directory</td>
+<td><code>[Installation](/guides/installation.md)</code></td>
+<td><code>[Installation](/guides/installation)</code></td>
+</tr>
+<tr>
+<td>Directory landing page</td>
+<td><code>[Guides](/guides/index.md)</code></td>
+<td><code>[Guides](/guides/)</code></td>
+</tr>
+<tr>
+<td>Page inside a grouper</td>
+<td><code>[Routing](/(1. Guide)/3. Routing.md)</code></td>
+<td><code>[Routing](/routing)</code></td>
+</tr>
+<tr>
+<td>Page with a section anchor</td>
+<td><code>[Options](/config/options.md#timeouts)</code></td>
+<td><code>[Options](/config/options#timeouts)</code></td>
+</tr>
+<tr>
+<td>Page with a query string</td>
+<td><code>[Search](/search.md?q=test)</code></td>
+<td><code>[Search](/search?q=test)</code></td>
+</tr>
+</tbody>
+</table>
+<p>At build time the parser recognises any non-HTTP link whose pathname ends in <code>.md</code>, resolves it against the scanned files, and rewrites it to the final route — applying <code>baseRoute</code>, <code>trimIndexFromPath</code>, and grouper rules automatically. Fragments and query strings are preserved. For example, with <code>baseRoute: &quot;/docs&quot;</code>, <code>[Routing](/(1. Guide)/3. Routing.md)</code> renders as <code>/docs/routing</code>.</p>
+<p>Rules to follow:</p>
+<ul>
+<li>Do not write the slugified or final output URL yourself. The parser produces it for you.</li>
+<li>Do not include <code>baseRoute</code> in the link. Include the grouper directory (<code>(1. Guide)</code>) and any numeric filename prefixes exactly as they appear on disk.</li>
+<li>Wrap destinations that contain spaces in angle brackets: <code>[Example](&lt;/1. Example MD.md&gt;)</code>. Without angle brackets, markdown-it does not parse the destination as a link.</li>
+<li>Always spell out <code>index.md</code> when linking to a directory landing page.</li>
+<li>Links that do not end in <code>.md</code> are treated as plain URLs and are left untouched. External links (<code>http://</code>, <code>https://</code>) and protocol-relative links (<code>//example.com/...</code>) are never rewritten.</li>
+</ul>
+<p>If the <code>.md</code> target does not resolve to a file that was scanned, the anchor is given <code>data-invalid-reference</code> and its <code>href</code> is set to <code>#</code> instead of a broken route, so clicking it cannot navigate somewhere wrong. These links are also styled as errors, and the in-page Orb lists them. See <a href="/v2/development-server">Development Server</a>.</p>
+<h2 id="images"><a href="#images" class="heading-anchor">Images</a></h2>
+<p>Images are rendered as normal markdown images. Sources that are not found under <code>publicPath</code> receive <code>data-invalid-source</code> and are surfaced by the in-page Orb together with invalid links.</p>
+<p>Remote images are not copied or transformed — host them yourself or place them under <code>publicPath</code>.</p>
+<h2 id="search-index"><a href="#search-index" class="heading-anchor">Search index</a></h2>
+<p>During parsing, the CLI builds a search index per page:</p>
+<ul>
+<li>page title</li>
+<li>section headings and anchors</li>
+<li>preview text (capped length)</li>
+<li>keywords collected from emphasis, inline code, and body text</li>
+</ul>
+<p>This index is written to <code>page_data/search_index.json</code> and consumed by the search UI. Search results can point directly at a section anchor.</p>
+<h2 id="client-side-navigation"><a href="#client-side-navigation" class="heading-anchor">Client-side navigation</a></h2>
+<p>Rendered pages are pre-rendered HTML. Once the SPA bundle loads, internal links are intercepted by the router for seamless transitions. See <a href="/v2/key-behaviors">Key Behaviors</a>.</p>
+</div>
+    
+  </body>
+</html>

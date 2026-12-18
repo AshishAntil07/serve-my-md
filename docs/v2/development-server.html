@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <meta name="theme-color" content="#000000" />
+    <meta
+    name="description"
+      content="Docs for serve-my-md."
+      />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo:ital,wght@0,100..900;1,100..900&display=swap" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@100..900&display=swap" /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap" />
+    <meta property="og:title" content="Serve My MD Docs">
+<meta property="og:description" content="Documentation for serve-my-md, a CLI tool to generate static docs sites from markdown.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://serve-my-md.ashishantil.dev/v2">
+<meta property="og:site_name" content="Serve My MD Docs">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://serve-my-md.ashishantil.dev/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Serve My MD Docs">
+    <title>Serve My MD Docs</title>
+    <link rel="stylesheet" href="/v2/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/v2/assets/index-B8RLIGlU.js"></script>
+    
+    <style>
+      @keyframes keep-rotating {
+        from {
+          transform: translate(-50%, -50%) rotate(0deg);
+        }
+        to {
+          transform: translate(-50%, -50%) rotate(360deg);
+        }
+      }
+
+      body.loading {
+        overflow: hidden;
+
+        &::before {
+          content: '';
+          position: fixed;
+          inset: 0;
+          z-index: 50;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background-color: rgba(255, 255, 255, 0.8);
+          backdrop-filter: blur(4px);
+        }
+
+        &::after {
+          content: '';
+          position: fixed;
+          width: 4rem;
+          height: 4rem;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          z-index: 51;
+          border: 4px solid #3498db;
+          border-top-color: transparent;
+          border-radius: 50%;
+          animation: keep-rotating 1s linear infinite;
+        }
+      }
+    </style>
+  </head>
+  <body class='loading'>
+    <div id="app">__smm_static_temp_content__<h1 id="development-server"><a href="#development-server" class="heading-anchor">Development Server</a></h1>
+<p><code>serve-my-md dev</code> runs a local development server for your docs site, watches your files, and refreshes open pages when something changes.</p>
+<h2 id="usage"><a href="#usage" class="heading-anchor">Usage</a></h2>
+<pre class="language-bash"><code class="language-bash">serve-my-md dev <span class="token parameter variable">--directory</span> ./docs <span class="token parameter variable">--port</span> <span class="token number">3000</span>
+</code></pre>
+<h2 id="options"><a href="#options" class="heading-anchor">Options</a></h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-d, --directory &lt;path&gt;</code></td>
+<td>Docs root path (default: <code>.</code>)</td>
+</tr>
+<tr>
+<td><code>-p, --port &lt;port&gt;</code></td>
+<td>Port to listen on (default: <code>3000</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>You do not need to run <code>serve-my-md build</code> first. The dev server uses the web assets bundled with the CLI and builds your site in memory, so it works on a fresh checkout.</p>
+<h2 id="what-it-does"><a href="#what-it-does" class="heading-anchor">What it does</a></h2>
+<ul>
+<li>Builds the site into memory instead of writing files to <code>outDir</code>.</li>
+<li>Watches the docs root for changes, respecting <code>.smmignore</code>.</li>
+<li>Debounces rapid changes (300ms), rebuilds, then notifies connected browsers.</li>
+<li>Injects a small WebSocket script into HTML responses only — the production build never contains it.</li>
+<li>Resolves requests in this order: exact path, <code>&lt;path&gt;.html</code>, <code>&lt;path&gt;/index.html</code>.</li>
+<li>Serves public assets with their proper MIME types.</li>
+<li>Serves the packaged CSS and JS bundles under <code>&lt;baseRoute&gt;/assets/</code>.</li>
+</ul>
+<h2 id="live-reload"><a href="#live-reload" class="heading-anchor">Live reload</a></h2>
+<p>A WebSocket server runs on the same port. After a rebuild, every connected client receives a <code>reload</code> message. Instead of reloading the whole browser tab, the injected script clears the client-side route cache and app data store. The app immediately re-fetches the latest <code>page_data/</code> and re-renders the current page in place.</p>
+<p>That means your browser stays on the same URL and the page updates without a full reload. If the connection drops, the injected script reconnects automatically.</p>
+<h2 id="finding-issues-with-the-orb"><a href="#finding-issues-with-the-orb" class="heading-anchor">Finding issues with the Orb</a></h2>
+<p>The dev server page includes the same <strong>Orb</strong> that ships in production builds. When the current page contains unresolved internal links or missing image sources, a small floating button appears in the bottom-right corner with the number of issues.</p>
+<ul>
+<li>Click the Orb to see a list of the issues on the page.</li>
+<li>Each entry describes the problem, for example a link target that does not exist.</li>
+<li>Click an entry to scroll to the offending element and briefly highlight it.</li>
+</ul>
+<p>The Orb only inspects the current page's rendered HTML and only renders when issues are present, so it is very lightweight. It is not a dev-only tool: the same Orb is included in every production build, so broken references stay visible even after deployment. See <a href="/v2/key-behaviors">Broken link and image markers</a> for the underlying <code>data-*</code> attributes.</p>
+<h2 id="baseroute-behavior"><a href="#baseroute-behavior" class="heading-anchor"><code>baseRoute</code> behavior</a></h2>
+<p>The dev server understands <code>baseRoute</code>. Requests outside the configured base are redirected (301) to the base-prefixed URL:</p>
+<pre class="language-text"><code class="language-text">GET /            →  301  /docs
+GET /docs/       →  200
+</code></pre>
+<p>Trailing slashes on the configured <code>baseRoute</code> are normalized, so <code>/docs</code> and <code>/docs/</code> behave the same. Pages, public assets, and the packaged CSS/JS bundles are all served under the base prefix, matching how the built site is expected to be served.</p>
+<h2 id="what-it-is-not"><a href="#what-it-is-not" class="heading-anchor">What it is not</a></h2>
+<ul>
+<li>It is not a Vite dev server and does not provide hot module replacement (HMR). Changes trigger an in-place data refresh, not a full browser reload.</li>
+<li>It does not write a deployable <code>dist/</code> directory. Use <code>serve-my-md build</code> for that.</li>
+</ul>
+<h2 id="typical-workflow"><a href="#typical-workflow" class="heading-anchor">Typical workflow</a></h2>
+<pre class="language-bash"><code class="language-bash">serve-my-md dev <span class="token parameter variable">-d</span> ./docs <span class="token parameter variable">-p</span> <span class="token number">3000</span>
+</code></pre>
+<p>Edit your markdown, save, and the open page updates. When you are ready to deploy, run <code>serve-my-md build -d ./docs</code>.</p>
+<h2 id="related"><a href="#related" class="heading-anchor">Related</a></h2>
+<ul>
+<li><a href="/v2/markdown-and-rendering">Markdown and Rendering</a></li>
+<li><a href="/v2/key-behaviors">Key Behaviors</a></li>
+<li><a href="/v2/build-output-and-assets">Build Output and Assets</a></li>
+</ul>
+</div>
+    
+  </body>
+</html>
