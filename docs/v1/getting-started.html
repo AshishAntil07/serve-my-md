@@ -15,8 +15,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Serve My MD Docs">
     <title>Serve My MD Docs</title>
-    <link rel="stylesheet" href="assets/index-wmMK9utR.css" />
-             <script type="module" src="assets/index-B0QO9QU6.js"></script>
+    <link rel="stylesheet" href="/v1/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/v1/assets/index-B8RLIGlU.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -61,53 +61,40 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__<h1>CLI Reference</h1>
-<h2>Main command</h2>
+    <div id="app">__smm_static_temp_content__<h1 id="getting-started"><a href="#getting-started" class="heading-anchor">Getting Started</a></h1>
+<h2 id="install"><a href="#install" class="heading-anchor">Install</a></h2>
+<pre class="language-bash"><code class="language-bash"><span class="token function">npm</span> i <span class="token parameter variable">-g</span> serve-my-md
+</code></pre>
+<h2 id="run"><a href="#run" class="heading-anchor">Run</a></h2>
+<pre class="language-bash"><code class="language-bash">serve-my-md <span class="token parameter variable">--directory</span> <span class="token builtin class-name">.</span>
+</code></pre>
+<p>The CLI scans markdown files in the target directory and generates a static website there. Every page is a standalone HTML file (SSG) — deploy to any static host or CDN.</p>
+<h2 id="what-gets-read-automatically"><a href="#what-gets-read-automatically" class="heading-anchor">What gets read automatically</a></h2>
 <ul>
-<li><code>serve-my-md</code>: build a static docs website from markdown files.</li>
+<li><code>smm.config.json</code> at docs root (if present)</li>
+<li><code>.smmignore</code> at docs root (if present)</li>
+<li>fallback to built-in defaults when these files are missing</li>
 </ul>
-<h2>Options</h2>
+<h2 id="important-indexmd-behavior"><a href="#important-indexmd-behavior" class="heading-anchor">Important <code>index.md</code> behavior</a></h2>
 <ul>
-<li><code>-d, --directory &lt;path&gt;</code>: docs root path (default <code>.</code>).</li>
-<li><code>-i, --interactive</code>: prompt for docs root.</li>
+<li><code>index.md</code> is the landing page for its directory.</li>
+<li><code>index</code> is never included in the pathname.</li>
+<li>Internally, an <code>index.md</code> entry is treated as <code>&quot;&quot;</code> (empty string) in route tree naming.</li>
 </ul>
-<h2>Build output (SSG)</h2>
-<p>The CLI generates a fully static site:</p>
+<p>Example:</p>
+<pre class="language-text"><code class="language-text">docs/
+  index.md
+  guides/
+    index.md
+    install.md
+</code></pre>
+<p>Routes:</p>
 <ul>
-<li>Each route gets its own <code>.html</code> file with pre-rendered markdown content in the HTML</li>
-<li>Assets (CSS, JS) are built via Vite and placed under <code>dist/assets/</code></li>
-<li>The final <code>dist/</code> directory is copied to your docs root — ready to deploy</li>
+<li><code>/</code></li>
+<li><code>/guides</code></li>
+<li><code>/guides/install</code></li>
 </ul>
-<h2>Config and ignore loading</h2>
-<ul>
-<li>Loads config from <code>./smm.config.json</code> relative to target directory.</li>
-<li>Loads ignore rules from <code>./.smmignore</code> relative to target directory.</li>
-<li>If <code>publicPath</code> is set in config, copies that directory into app public assets before build.</li>
-</ul>
-<h2>Markdown pipeline</h2>
-<ul>
-<li>Uses markdown-it with task lists and footnotes plugins enabled.</li>
-<li>Prism.js syntax highlighting with auto-loading for unknown languages.</li>
-<li>Generates OG/meta/font tags in HTML from config values.</li>
-</ul>
-<h2>Runtime/navigation behaviors</h2>
-<ul>
-<li>Markdown links with non-HTTP hrefs are intercepted and navigated client-side.</li>
-<li>Intent-based link preloading for faster navigation.</li>
-<li>Keyboard shortcuts:
-<ul>
-<li>Search: <code>Ctrl+Shift+F</code></li>
-<li>Next page: <code>Alt+Enter</code></li>
-<li>Previous page: <code>Alt+Shift+Enter</code></li>
-</ul>
-</li>
-<li>Search returns matches in current page and across other pages.</li>
-</ul>
-<h2>Test-only option</h2>
-<ul>
-<li><code>--skip-build</code> exists only in vitest mode, not in normal CLI usage.</li>
-</ul>
-<h2>Future goals</h2>
+<h2 id="future-goals"><a href="#future-goals" class="heading-anchor">Future goals</a></h2>
 <ul>
 <li><strong>Search Indexing</strong> — structured search index for smarter results</li>
 <li><strong>Config validation</strong> — Zod-based schema validation of <code>smm.config.json</code> with JSON Schema export</li>

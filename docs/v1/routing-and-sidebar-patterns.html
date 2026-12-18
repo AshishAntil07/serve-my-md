@@ -15,8 +15,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Serve My MD Docs">
     <title>Serve My MD Docs</title>
-    <link rel="stylesheet" href="assets/index-wmMK9utR.css" />
-             <script type="module" src="assets/index-B0QO9QU6.js"></script>
+    <link rel="stylesheet" href="/v1/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/v1/assets/index-B8RLIGlU.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -61,15 +61,15 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__<h1>Routing and Sidebar Patterns</h1>
-<h2><code>index.md</code> is landing page</h2>
+    <div id="app">__smm_static_temp_content__<h1 id="routing-and-sidebar-patterns"><a href="#routing-and-sidebar-patterns" class="heading-anchor">Routing and Sidebar Patterns</a></h1>
+<h2 id="indexmd-is-landing-page"><a href="#indexmd-is-landing-page" class="heading-anchor"><code>index.md</code> is landing page</a></h2>
 <ul>
 <li><code>index.md</code> represents the landing page for its directory.</li>
 <li><code>index</code> is not part of URL pathnames.</li>
 <li>In nested name handling, <code>index.md</code> maps to <code>&quot;&quot;</code> (empty string).</li>
 <li>If a directory contains only an <code>index.md</code> and no other files, the directory collapses to a leaf node (no collapsible in sidebar).</li>
 </ul>
-<h2>Grouping directories with parentheses (groupers)</h2>
+<h2 id="grouping-directories-with-parentheses-groupers"><a href="#grouping-directories-with-parentheses-groupers" class="heading-anchor">Grouping directories with parentheses (groupers)</a></h2>
 <p>Directory names wrapped in <code>()</code> act as <strong>groupers</strong>:</p>
 <ul>
 <li>shown as a labeled section in the sidebar (not collapsible)</li>
@@ -94,7 +94,7 @@
   Setup
   Usage
 </code></pre>
-<h2>Grouper ordering and index collision rules</h2>
+<h2 id="grouper-ordering-and-index-collision-rules"><a href="#grouper-ordering-and-index-collision-rules" class="heading-anchor">Grouper ordering and index collision rules</a></h2>
 <p>Numeric prefixes on groupers only control ordering among other groupers — they never collide with indexes on regular files or directories. This is because the sort algorithm always places groupers after every regular file and directory at the same level, regardless of what prefix you give them.</p>
 <p>Similarly, numeric prefixes on regular files and directories only control ordering among their own kind.</p>
 <p>In short:</p>
@@ -127,7 +127,7 @@ Configuration     ← next grouper
 Examples          ← last grouper
   Structure
 </code></pre>
-<h2>Regular directories (without parentheses)</h2>
+<h2 id="regular-directories-without-parentheses"><a href="#regular-directories-without-parentheses" class="heading-anchor">Regular directories (without parentheses)</a></h2>
 <ul>
 <li>appear as collapsible sidebar containers</li>
 <li>can have <code>index.md</code> and be clickable landing pages</li>
@@ -144,7 +144,7 @@ Examples          ← last grouper
 <li><code>/guides</code></li>
 <li><code>/guides/setup</code></li>
 </ul>
-<h2>Ordered filenames with index prefixes</h2>
+<h2 id="ordered-filenames-with-index-prefixes"><a href="#ordered-filenames-with-index-prefixes" class="heading-anchor">Ordered filenames with index prefixes</a></h2>
 <p>If you use names like:</p>
 <ul>
 <li><code>1. blahblah.md</code></li>
@@ -152,7 +152,7 @@ Examples          ← last grouper
 </ul>
 <p>and set <code>trimIndexFromPath: true</code> in config, names can be ordered while emitted as clean paths.</p>
 <p>The index prefix in filenames does not conflict with grouper indexes — they operate in separate sort tiers.</p>
-<h2>Directories vs groupers summary</h2>
+<h2 id="directories-vs-groupers-summary"><a href="#directories-vs-groupers-summary" class="heading-anchor">Directories vs groupers summary</a></h2>
 <table>
 <thead>
 <tr>
@@ -177,7 +177,7 @@ Examples          ← last grouper
 </tr>
 </tbody>
 </table>
-<h2>Slug generation rules</h2>
+<h2 id="slug-generation-rules"><a href="#slug-generation-rules" class="heading-anchor">Slug generation rules</a></h2>
 <p>Route path segments are normalized by the CLI:</p>
 <ul>
 <li>converted to lowercase</li>

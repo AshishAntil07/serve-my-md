@@ -15,8 +15,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Serve My MD Docs">
     <title>Serve My MD Docs</title>
-    <link rel="stylesheet" href="assets/index-wmMK9utR.css" />
-             <script type="module" src="assets/index-B0QO9QU6.js"></script>
+    <link rel="stylesheet" href="/v1/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/v1/assets/index-B8RLIGlU.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -61,42 +61,28 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__<h1>serve-my-md Docs</h1>
-<p>Welcome to the docs for <code>serve-my-md</code>.</p>
-<p>A tiny CLI to generate a static docs website from markdown files.</p>
+    <div id="app">__smm_static_temp_content__<h1 id="trim-and-ordering"><a href="#trim-and-ordering" class="heading-anchor">Trim and Ordering</a></h1>
+<p>Use numbered file names to force custom ordering:</p>
 <ul>
-<li><a href="/why-serve-my-md">Why serve-my-md?</a></li>
-<li><a href="/getting-started">Getting Started</a></li>
-<li><a href="/cli-reference">CLI Reference</a></li>
-<li><a href="/key-behaviors">Key Behaviors</a></li>
+<li><code>1. intro.md</code></li>
+<li><code>2. install.md</code></li>
 </ul>
-<h3>Guide</h3>
+<p>When <code>trimIndexFromPath</code> is <code>true</code>, the numeric prefixes are removed from emitted route names while order stays controlled by your naming.</p>
+<p>Input files:</p>
+<pre class="language-text"><code class="language-text">1. blahblah.md
+2. blhalbhablah.md
+</code></pre>
+<p>Emitted routes:</p>
 <ul>
-<li><a href="/routing-and-sidebar-patterns">Routing and Sidebar Patterns</a></li>
-<li><a href="/markdown-and-rendering">Markdown and Rendering</a></li>
-<li><a href="/build-output-and-assets">Build Output and Assets</a></li>
+<li><code>/blahblah</code></li>
+<li><code>/blhalbhablah</code></li>
 </ul>
-<h3>Configuration</h3>
+<p>If <code>trimIndexFromPath</code> is <code>false</code>, or not present, then the emitted routes would be:</p>
 <ul>
-<li><a href="/smm-config">SMM Config</a></li>
-<li><a href="/smm-ignore">SMM Ignore</a></li>
+<li><code>/1-blahblah</code></li>
+<li><code>/2-blhalbhablah</code></li>
 </ul>
-<h3>Examples</h3>
-<ul>
-<li><a href="/structure-examples">Structure Examples</a></li>
-<li><a href="/config-examples">Config Examples</a></li>
-</ul>
-<h2>Future goals</h2>
-<ul>
-<li><strong>Search Indexing</strong> — structured search index for smarter results</li>
-<li><strong>Config validation</strong> — Zod-based schema validation of <code>smm.config.json</code> with JSON Schema export</li>
-<li><strong>Sitemap</strong> — automatic <code>sitemap.xml</code> generation</li>
-<li><strong>Per-page Open Graph</strong> — page-level og tags from frontmatter</li>
-<li><strong>Doctor command</strong> — health checks: config validation, route discovery, broken link detection, and more</li>
-<li><strong>Link validation</strong> — flag invalid internal links at build-time</li>
-<li><strong>Optional RSS</strong> — config-enableable RSS feed for blog/changelog content</li>
-<li><strong>SchemaStore upload</strong> — publish JSON Schema to SchemaStore once stable</li>
-</ul>
+<p>If route sorting is enabled, routes are sorted lexicographically, with grouped <code>(Name)</code> directories ordered after regular names at the same level. Indexing can also be used for Grouper directories(directories whose names are enclosed within parenthesis) to determine their order.</p>
 </div>
     
   </body>

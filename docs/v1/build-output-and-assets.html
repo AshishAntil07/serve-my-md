@@ -15,8 +15,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Serve My MD Docs">
     <title>Serve My MD Docs</title>
-    <link rel="stylesheet" href="assets/index-wmMK9utR.css" />
-             <script type="module" src="assets/index-B0QO9QU6.js"></script>
+    <link rel="stylesheet" href="/v1/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/v1/assets/index-B8RLIGlU.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -61,11 +61,11 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__<h1>Build Output and Assets</h1>
-<h2>Static site generation (SSG)</h2>
+    <div id="app">__smm_static_temp_content__<h1 id="build-output-and-assets"><a href="#build-output-and-assets" class="heading-anchor">Build Output and Assets</a></h1>
+<h2 id="static-site-generation-ssg"><a href="#static-site-generation-ssg" class="heading-anchor">Static site generation (SSG)</a></h2>
 <p>The CLI generates a fully static site. Every route gets its own <code>.html</code> file with pre-rendered markdown content baked into the DOM. The site works without JavaScript — search engines see all content, and the page is immediately readable.</p>
 <p>Once the JS bundle loads, the React SPA hydrates and takes over navigation for seamless client-side transitions.</p>
-<h2>Build flow</h2>
+<h2 id="build-flow"><a href="#build-flow" class="heading-anchor">Build flow</a></h2>
 <ol>
 <li>Markdown files are scanned and parsed into route/content JSON.</li>
 <li>Generated route data is written under <code>web/src/.generated/</code>.</li>
@@ -73,7 +73,7 @@
 <li>Static HTML pages are generated for each route via <code>buildDistRoutesFromRouteTree</code>.</li>
 <li>The built <code>dist/</code> directory is copied to the target docs directory.</li>
 </ol>
-<h2>Generated files</h2>
+<h2 id="generated-files"><a href="#generated-files" class="heading-anchor">Generated files</a></h2>
 <table>
 <thead>
 <tr>
@@ -92,9 +92,9 @@
 </tr>
 </tbody>
 </table>
-<h2>Public assets</h2>
+<h2 id="public-assets"><a href="#public-assets" class="heading-anchor">Public assets</a></h2>
 <p>If <code>publicPath</code> is configured in <code>smm.config.json</code> and the directory exists, its contents are copied into the web app's <code>public/</code> directory before the Vite build. This is useful for images, fonts, or other static files.</p>
-<h2>Output structure</h2>
+<h2 id="output-structure"><a href="#output-structure" class="heading-anchor">Output structure</a></h2>
 <pre class="language-text"><code class="language-text">dist/
   index.html              ← home page (pre-rendered)
   getting-started.html    ← each route gets its own .html
@@ -107,7 +107,7 @@
     index-abc123.css       ← Vite-built CSS
     index-abc123.js        ← Vite-built JS (hydration)
 </code></pre>
-<h2>Defaults</h2>
+<h2 id="defaults"><a href="#defaults" class="heading-anchor">Defaults</a></h2>
 <p>If no <code>smm.config.json</code> or <code>.smmignore</code> exists, built-in defaults are used automatically.</p>
 </div>
     

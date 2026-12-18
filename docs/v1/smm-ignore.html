@@ -15,8 +15,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Serve My MD Docs">
     <title>Serve My MD Docs</title>
-    <link rel="stylesheet" href="assets/index-wmMK9utR.css" />
-             <script type="module" src="assets/index-B0QO9QU6.js"></script>
+    <link rel="stylesheet" href="/v1/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/v1/assets/index-B8RLIGlU.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -61,28 +61,20 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__<h1>Trim and Ordering</h1>
-<p>Use numbered file names to force custom ordering:</p>
+    <div id="app">__smm_static_temp_content__<h1 id="smmignore"><a href="#smmignore" class="heading-anchor">.smmignore</a></h1>
+<p>Create <code>.smmignore</code> at docs root to skip paths during markdown traversal.</p>
+<p>Rules are glob-like, processed top-to-bottom.</p>
 <ul>
-<li><code>1. intro.md</code></li>
-<li><code>2. install.md</code></li>
+<li>Lines starting with <code>#</code> are comments.</li>
+<li>Empty lines are ignored.</li>
+<li>Prefix with <code>!</code> to un-ignore.</li>
 </ul>
-<p>When <code>trimIndexFromPath</code> is <code>true</code>, the numeric prefixes are removed from emitted route names while order stays controlled by your naming.</p>
-<p>Input files:</p>
-<pre class="language-text"><code class="language-text">1. blahblah.md
-2. blhalbhablah.md
+<p>Example:</p>
+<pre class="language-text"><code class="language-text">drafts/**
+private/**
+!private/keep.md
 </code></pre>
-<p>Emitted routes:</p>
-<ul>
-<li><code>/blahblah</code></li>
-<li><code>/blhalbhablah</code></li>
-</ul>
-<p>If <code>trimIndexFromPath</code> is <code>false</code>, or not present, then the emitted routes would be:</p>
-<ul>
-<li><code>/1-blahblah</code></li>
-<li><code>/2-blhalbhablah</code></li>
-</ul>
-<p>If route sorting is enabled, routes are sorted lexicographically, with grouped <code>(Name)</code> directories ordered after regular names at the same level. Indexing can also be used for Grouper directories(directories whose names are enclosed within parenthesis) to determine their order.</p>
+<p>Paths are evaluated against traversal targets in the docs tree; ignored paths are skipped during route/content generation.</p>
 </div>
     
   </body>

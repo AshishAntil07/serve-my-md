@@ -15,8 +15,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Serve My MD Docs">
     <title>Serve My MD Docs</title>
-    <link rel="stylesheet" href="assets/index-wmMK9utR.css" />
-             <script type="module" src="assets/index-B0QO9QU6.js"></script>
+    <link rel="stylesheet" href="/v1/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/v1/assets/index-B8RLIGlU.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -61,27 +61,34 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__<h1>Config Examples</h1>
-<h2>Basic customization</h2>
-<pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
-  <span class="token property">"rootTitle"</span><span class="token operator">:</span> <span class="token string">"Company Docs"</span><span class="token punctuation">,</span>
-  <span class="token property">"description"</span><span class="token operator">:</span> <span class="token string">"Internal knowledge base"</span><span class="token punctuation">,</span>
-  <span class="token property">"defaultTheme"</span><span class="token operator">:</span> <span class="token string">"dark"</span><span class="token punctuation">,</span>
-  <span class="token property">"sortRoutes"</span><span class="token operator">:</span> <span class="token boolean">true</span>
-<span class="token punctuation">}</span>
+    <div id="app">__smm_static_temp_content__<h1 id="structure-examples"><a href="#structure-examples" class="heading-anchor">Structure Examples</a></h1>
+<h2 id="group-directory-not-in-pathname"><a href="#group-directory-not-in-pathname" class="heading-anchor">Group directory (not in pathname)</a></h2>
+<pre class="language-text"><code class="language-text">docs/
+  (Category)/
+    tos.md
 </code></pre>
-<h2>Ordered file naming + trimmed paths</h2>
-<pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
-  <span class="token property">"sortRoutes"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
-  <span class="token property">"trimIndexFromPath"</span><span class="token operator">:</span> <span class="token boolean">true</span>
-<span class="token punctuation">}</span>
+<p>Route: <code>/tos</code></p>
+<h2 id="normal-directory-with-landing-page"><a href="#normal-directory-with-landing-page" class="heading-anchor">Normal directory with landing page</a></h2>
+<pre class="language-text"><code class="language-text">docs/
+  features/
+    index.md
+    tea.md
 </code></pre>
-<h2>Public assets</h2>
-<pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
-  <span class="token property">"publicPath"</span><span class="token operator">:</span> <span class="token string">"public"</span>
-<span class="token punctuation">}</span>
+<p>Routes:</p>
+<ul>
+<li><code>/features</code></li>
+<li><code>/features/tea</code></li>
+</ul>
+<h2 id="root-landing-page"><a href="#root-landing-page" class="heading-anchor">Root landing page</a></h2>
+<pre class="language-text"><code class="language-text">docs/
+  index.md
+  about.md
 </code></pre>
-<p>This copies <code>public</code> from docs root into build public assets, also ignores it for routes building.</p>
+<p>Routes:</p>
+<ul>
+<li><code>/</code></li>
+<li><code>/about</code></li>
+</ul>
 </div>
     
   </body>

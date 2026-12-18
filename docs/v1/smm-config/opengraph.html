@@ -15,8 +15,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Serve My MD Docs">
     <title>Serve My MD Docs</title>
-    <link rel="stylesheet" href="assets/index-wmMK9utR.css" />
-             <script type="module" src="assets/index-B0QO9QU6.js"></script>
+    <link rel="stylesheet" href="/v1/assets/index-BM2x-zW5.css" />
+             <script type="module" src="/v1/assets/index-B8RLIGlU.js"></script>
     
     <style>
       @keyframes keep-rotating {
@@ -61,9 +61,9 @@
     </style>
   </head>
   <body class='loading'>
-    <div id="app">__smm_static_temp_content__<h1>OpenGraph</h1>
+    <div id="app">__smm_static_temp_content__<h1 id="opengraph"><a href="#opengraph" class="heading-anchor">OpenGraph</a></h1>
 <p>The <code>og</code> field in <code>smm.config.json</code> controls Open Graph meta tags in the generated HTML. These tags control how your site appears when shared on social platforms (Twitter, Discord, Telegram, etc.) and in search results.</p>
-<h2>Schema</h2>
+<h2 id="schema"><a href="#schema" class="heading-anchor">Schema</a></h2>
 <pre class="language-typescript"><code class="language-typescript"><span class="token keyword">interface</span> <span class="token class-name">OpenGraph</span> <span class="token punctuation">{</span>
   title<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
   type<span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
@@ -102,7 +102,7 @@
   <span class="token string">"audio:type"</span><span class="token operator">?</span><span class="token operator">:</span> <span class="token builtin">string</span><span class="token punctuation">;</span>
 <span class="token punctuation">}</span>
 </code></pre>
-<h2>Basic usage</h2>
+<h2 id="basic-usage"><a href="#basic-usage" class="heading-anchor">Basic usage</a></h2>
 <pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
   <span class="token property">"og"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
     <span class="token property">"title"</span><span class="token operator">:</span> <span class="token string">"My Docs"</span><span class="token punctuation">,</span>
@@ -118,7 +118,7 @@
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span> <span class="token attr-name">property</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>og:type<span class="token punctuation">"</span></span> <span class="token attr-name">content</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>website<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
 <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span> <span class="token attr-name">property</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>og:site_name<span class="token punctuation">"</span></span> <span class="token attr-name">content</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>My Docs<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
 </code></pre>
-<h2>With images</h2>
+<h2 id="with-images"><a href="#with-images" class="heading-anchor">With images</a></h2>
 <pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
   <span class="token property">"og"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
     <span class="token property">"title"</span><span class="token operator">:</span> <span class="token string">"My Docs"</span><span class="token punctuation">,</span>
@@ -134,7 +134,7 @@
   <span class="token punctuation">}</span>
 <span class="token punctuation">}</span>
 </code></pre>
-<h2>With videos and audio</h2>
+<h2 id="with-videos-and-audio"><a href="#with-videos-and-audio" class="heading-anchor">With videos and audio</a></h2>
 <pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
   <span class="token property">"og"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
     <span class="token property">"title"</span><span class="token operator">:</span> <span class="token string">"Video Docs"</span><span class="token punctuation">,</span>
@@ -153,7 +153,7 @@
   <span class="token punctuation">}</span>
 <span class="token punctuation">}</span>
 </code></pre>
-<h2>Locale</h2>
+<h2 id="locale"><a href="#locale" class="heading-anchor">Locale</a></h2>
 <pre class="language-json"><code class="language-json"><span class="token punctuation">{</span>
   <span class="token property">"og"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
     <span class="token property">"locale"</span><span class="token operator">:</span> <span class="token string">"en_US"</span><span class="token punctuation">,</span>
@@ -161,7 +161,7 @@
   <span class="token punctuation">}</span>
 <span class="token punctuation">}</span>
 </code></pre>
-<h2>How it works</h2>
+<h2 id="how-it-works"><a href="#how-it-works" class="heading-anchor">How it works</a></h2>
 <p>The CLI reads the <code>og</code> field from <code>smm.config.json</code> and renders each entry as <code>&lt;meta property=&quot;og:key&quot; content=&quot;value&quot;&gt;</code> tags in the HTML <code>&lt;head&gt;</code>. Arrays (like <code>locale:alternate</code>) produce one meta tag per value. Image, video, and audio objects render their properties as flat <code>og:*</code> meta tags.</p>
 </div>
     

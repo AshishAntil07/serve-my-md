@@ -19,6 +19,7 @@
     }
   },
   "outDir": "docs",
+  "baseRoute": "/v1",
   "og": {
     "title": "Serve My MD Docs",
     "description": "Documentation for serve-my-md, a CLI tool to generate static docs sites from markdown.",
