@@ -1,0 +1,44 @@
+{
+  "eyebrow": "02 — The fix",
+  "title": "How serve-my-md closes every gap.",
+  "description": "One small CLI. Six deliberate answers to the problems above.",
+  "solvesLabel": "Solves",
+  "items": [
+    {
+      "id": "builds",
+      "icon": "zap",
+      "title": "Seconds, not minutes",
+      "description": "A ~1,000-page docs tree builds in about 1.1 seconds. The dev server rebuilds in memory and refreshes open pages in place — no stale dist/ folder to clean up."
+    },
+    {
+      "id": "setup",
+      "icon": "file-check",
+      "title": "One optional config file",
+      "description": "Point serve-my-md at a folder of Markdown and it just works. Sensible defaults handle the rest; smm.config.json only overrides what you want."
+    },
+    {
+      "id": "search",
+      "icon": "search",
+      "title": "Search built at build time",
+      "description": "Every build emits a structured search index with headings, anchors, previews, and keywords. The UI queries it locally — no indexing service, no API key."
+    },
+    {
+      "id": "seo",
+      "icon": "file-code",
+      "title": "Pre-rendered HTML, then SPA speed",
+      "description": "Every page is a standalone HTML file with content already in the DOM. Crawlers see everything immediately; React hydrates for seamless client-side navigation."
+    },
+    {
+      "id": "broken",
+      "icon": "link",
+      "title": "Broken references, made visible",
+      "description": "Missing links and images are marked with data-* attributes and listed in a per-page issue Orb — in development and production, without failing the build."
+    },
+    {
+      "id": "paths",
+      "icon": "route",
+      "title": "Deploy anywhere, at any path",
+      "description": "Set baseRoute once and links, assets, and output folders adapt. Copy the static output to any CDN, GitHub Pages, Netlify, Vercel, or S3 bucket."
+    }
+  ]
+}

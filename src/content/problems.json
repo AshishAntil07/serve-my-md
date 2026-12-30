@@ -1,0 +1,43 @@
+{
+  "eyebrow": "01 — The gap",
+  "title": "What do current solutions lack?",
+  "description": "Publishing docs shouldn't feel like maintaining a second product. Yet most markdown-to-site tools leave you with one of these gaps.",
+  "items": [
+    {
+      "id": "builds",
+      "icon": "hourglass",
+      "title": "Slow builds on real docs trees",
+      "description": "Change one heading, wait half a minute. Large documentation sets turn tiny edits into long feedback loops."
+    },
+    {
+      "id": "setup",
+      "icon": "settings",
+      "title": "Heavy setup for a simple job",
+      "description": "Boilerplate repos, plugin stacks, and layered configuration before a single Markdown file can go live."
+    },
+    {
+      "id": "search",
+      "icon": "search",
+      "title": "Search that depends on a service",
+      "description": "Full-text search often means a separate indexer, hosted API, and another bill to keep an eye on."
+    },
+    {
+      "id": "seo",
+      "icon": "globe",
+      "title": "Blank shells that hurt first paint and SEO",
+      "description": "Client-rendered docs make crawlers and first-time visitors wait for JavaScript before they see a word."
+    },
+    {
+      "id": "broken",
+      "icon": "link",
+      "title": "Broken links that slip into production",
+      "description": "Missing pages and images go unnoticed until a reader clicks a dead link or lands on a missing image."
+    },
+    {
+      "id": "paths",
+      "icon": "route",
+      "title": "Sub-path hosting as an afterthought",
+      "description": "Serving under /docs means hand-rewriting links, assets, and output folders in several places."
+    }
+  ]
+}

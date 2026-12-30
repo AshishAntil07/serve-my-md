@@ -1,0 +1,51 @@
+{
+  "eyebrow": "03 — Speed",
+  "title": "Fast to build. Faster to serve.",
+  "description": "serve-my-md is quick in both halves of the job: turning Markdown into a site, and delivering that site to the person who opens it.",
+  "benchmark": {
+    "label": "Full build · ~1,000-page fixture",
+    "headline": "~1.1s",
+    "headlineLabel": "average across a dozen runs",
+    "averageSeconds": 1.1,
+    "minSeconds": 0.9,
+    "maxSeconds": 1.2,
+    "runs": 12,
+    "runsUnit": "runs",
+    "range": "0.9s – 1.2s",
+    "rangeTitle": "Run-to-run range",
+    "minLabel": "0.9s",
+    "maxLabel": "1.2s",
+    "markerLabel": "mean ~1.1s",
+    "caption": "Measured repeatedly on the ~1,000-page markdown fixture in cli/tests/metrics. Every run landed between 0.9 and 1.2 seconds."
+  },
+  "pillars": [
+    {
+      "id": "build",
+      "icon": "hammer",
+      "title": "Blazing fast builds",
+      "description": "Scanning, Markdown rendering, search indexing, and static HTML output happen in one tight pass.",
+      "points": [
+        "~1,000 pages in ~1.1 seconds",
+        "In-memory dev rebuilds with in-place refresh",
+        "No bundler step for your content"
+      ]
+    },
+    {
+      "id": "production",
+      "icon": "rocket",
+      "title": "Blazing fast production",
+      "description": "Visitors get plain static HTML with the content already inside, then a hydrated SPA for instant navigation.",
+      "points": [
+        "Pre-rendered HTML on the very first paint",
+        "Intent-based preloading on hover and touch",
+        "Zero server or database runtime"
+      ]
+    }
+  ],
+  "stats": [
+    { "value": "~1,000", "label": "pages in the test fixture" },
+    { "value": "12", "label": "runs to check consistency" },
+    { "value": "0", "label": "servers required in production" },
+    { "value": "100%", "label": "static, deploy-anywhere output" }
+  ]
+}

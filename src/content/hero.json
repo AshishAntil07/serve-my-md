@@ -1,0 +1,36 @@
+{
+  "eyebrow": "Tiny CLI · Static docs from Markdown",
+  "title": {
+    "lead": "Markdown in.",
+    "accent": "Docs out.",
+    "tail": "In a blink."
+  },
+  "description": "serve-my-md turns a folder of Markdown into a complete, pre-rendered documentation site — no framework setup, no search service, and no server required.",
+  "primaryCta": {
+    "label": "Read the v2 docs",
+    "href": "/v2"
+  },
+  "secondaryCta": {
+    "label": "Browse v1 docs",
+    "href": "/v1"
+  },
+  "highlights": [
+    "Pre-rendered SSG",
+    "Built-in search index",
+    "Deploy anywhere"
+  ],
+  "terminal": {
+    "title": "terminal",
+    "lines": [
+      { "prompt": "$", "text": "npm i -g serve-my-md" },
+      { "prompt": "$", "text": "serve-my-md build -d ./docs" },
+      { "output": "~1,000 pages built in ~1.1s" },
+      { "output": "static HTML + search index ready" }
+    ]
+  },
+  "quickFacts": [
+    { "value": "~1.1s", "label": "1,000-page build" },
+    { "value": "0", "label": "servers required" },
+    { "value": "1", "label": "optional config file" }
+  ]
+}

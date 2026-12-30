@@ -1,0 +1,28 @@
+{
+  "eyebrow": "04 — Docs",
+  "title": "Pick your version.",
+  "description": "Both documentation sets are live. Start with v2 for the current release, or visit v1 for the original docs.",
+  "versions": [
+    {
+      "id": "v2",
+      "version": "v2.0.0",
+      "name": "v2 docs",
+      "status": "Latest",
+      "href": "/v2",
+      "description": "Local dev server, build-time search index, issue Orb, baseRoute-aware output, broken-reference markers, and more.",
+      "cta": "Open v2 docs",
+      "featured": true
+    },
+    {
+      "id": "v1",
+      "version": "v1.0.2",
+      "name": "v1 docs",
+      "status": "Legacy",
+      "href": "/v1",
+      "description": "The original release: static site generation, full-text search, themes, groupers, and custom page ordering.",
+      "cta": "Open v1 docs",
+      "featured": false
+    }
+  ],
+  "footnote": "New major versions will show up here as they ship."
+}

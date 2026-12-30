@@ -1,0 +1,38 @@
+{
+  "name": "serve-my-md",
+  "meta": {
+    "title": "serve-my-md — Markdown in. Docs out. In a blink.",
+    "description": "serve-my-md is a tiny CLI that turns a folder of Markdown into a fast, SEO-friendly static documentation site — no framework setup, no search service, no server required."
+  },
+  "nav": {
+    "links": [
+      { "label": "The gap", "href": "#problems" },
+      { "label": "The fix", "href": "#solutions" },
+      { "label": "Speed", "href": "#performance" },
+      { "label": "Docs", "href": "#versions" }
+    ],
+    "github": {
+      "label": "GitHub",
+      "href": "https://github.com/AshishAntil07/serve-my-md"
+    }
+  },
+  "footer": {
+    "note": "Markdown in. Docs out. In a blink.",
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/AshishAntil07/serve-my-md"
+      },
+      {
+        "label": "npm",
+        "href": "https://www.npmjs.com/package/serve-my-md"
+      }
+    ],
+    "copyright": {
+      "symbol": "©",
+      "year": 2026,
+      "name": "AshishAntil07",
+      "url": "https://github.com/AshishAntil07"
+    }
+  }
+}
