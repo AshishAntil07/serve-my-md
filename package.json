@@ -27,13 +27,13 @@
     "access": "public"
   },
   "files": [
-    "bin",
-    "web",
-    "shared",
-    "index.html",
-    "README.md",
-    "LICENSE",
-    "package.json"
+    "/bin/index.js",
+    "/web/dist",
+    "/shared",
+    "/index.html",
+    "/README.md",
+    "/LICENSE",
+    "/package.json"
   ],
   "scripts": {
     "dev": "tsup cli/src/index.ts --tsconfig cli/tsconfig.json --watch",
@@ -47,7 +47,7 @@
     "lint:web": "eslint web",
     "format:web": "prettier --write web",
     "check:web": "prettier --write web && eslint web --fix",
-    "prepublishOnly": "pnpm build"
+    "prepublishOnly": "pnpm build:web && pnpm build"
   },
   "devDependencies": {
     "@types/mime-types": "^3.0.1",

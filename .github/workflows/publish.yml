@@ -27,6 +27,6 @@ jobs:
           cache: pnpm
       - run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build
+      - run: pnpm build:web && pnpm build
 
       - run: npm publish --provenance --access public
