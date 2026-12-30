@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/v1", "destination": "https://<docs-v1>.vercel.app/v1" },
+    { "source": "/v1/:path*", "destination": "https://<docs-v1>.vercel.app/v1/:path*" },
+    { "source": "/v2", "destination": "https://<docs-v2>.vercel.app/v2" },
+    { "source": "/v2/:path*", "destination": "https://<docs-v2>.vercel.app/v2/:path*" }
+  ],
+  "cleanUrls": true
+}
